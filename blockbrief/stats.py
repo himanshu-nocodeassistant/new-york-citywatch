@@ -9,11 +9,13 @@ and lift. Baselines are pinned aggregates in the snapshot manifest
 computed at ingest from full borough data — never from the stored block
 subset.
 
-Window semantics: calendar months ending at the snapshot date. Records with
-missing created_date count in totals but never in windows. Borough share =
-place housing units / borough housing units; expected = borough total *
-share; lift = actual / expected (rounded to 2 dp; None when no baseline
-exists for a label or the denominator is unknown).
+Window semantics: completed calendar months ending at the snapshot date —
+the partial snapshot month is excluded from windows and the monthly trend
+alike. Records with missing created_date count in totals but never in
+windows. Borough share = place housing units / borough housing units;
+expected = borough total * share; lift = actual / expected (rounded to
+2 dp; None when no baseline exists for a label or the denominator is
+unknown).
 """
 
 from __future__ import annotations
@@ -80,13 +82,14 @@ def _record_type_count(records: list[dict], record_type: str) -> int:
 
 def _in_window(records: list[dict], snapshot_date: str, months: int) -> list[dict]:
     start = _shift_month_start(snapshot_date, -months)
-    return [r for r in records if start <= r["created_date"] <= snapshot_date]
+    end = _shift_month_start(snapshot_date, 0)
+    return [r for r in records if start <= r["created_date"] < end]
 
 
 def _in_previous_window(records: list[dict], snapshot_date: str) -> list[dict]:
-    this_start = _shift_month_start(snapshot_date, -12)
-    prev_start = _shift_month_start(snapshot_date, -24)
-    return [r for r in records if prev_start <= r["created_date"] < this_start]
+    start = _shift_month_start(snapshot_date, -24)
+    end = _shift_month_start(snapshot_date, -12)
+    return [r for r in records if start <= r["created_date"] < end]
 
 
 def _shift_month_start(snapshot_date: str, delta_months: int) -> str:

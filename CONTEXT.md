@@ -6,7 +6,7 @@ See [PRD.md](PRD.md) for the full spec (Draft v3).
 
 ## Current status (2026-08-04)
 
-First TDD vertical slice complete; **Days 1–3 are now done** (35/35 tests
+First TDD vertical slice complete; **Days 1–3 are now done** (41/41 tests
 green). Real Socrata ingestion lives behind the Data Gateway (311 `erm2-nwe9`,
 DOB `ipu4-2q9a`, HPD `wvxf-dwi5`) with incremental sync by created date;
 the **Location Resolver** validates place keys and handles ZIPs spanning
@@ -43,6 +43,14 @@ Composer**. See PRD §0 for the build-plan progress.
   ingest-time manifest writer (Day 6 eval-block ingestion); the resolver does
   not fabricate it. Small-cell suppression (guardrail 9) is also deferred
   with the privacy pass.
+- Windows and the monthly trend use **completed calendar months ending at
+  the snapshot date** — a mid-month snapshot excludes its own partial month,
+  and missing `created_date` rows count in totals but never in windows or
+  baselines (pinned by the edge-block fixture).
+- Known gaps live in PRD §0: the ZIP→CD reference table covers only 3 ZIPs
+  (full mapping is a Phase 1 reference-data task); baseline numbers and bbox
+  are populated by the Day 6 manifest writer; small-cell suppression is
+  deferred to the privacy pass.
 
 ## Domain vocabulary
 

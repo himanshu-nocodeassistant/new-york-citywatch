@@ -1,0 +1,18 @@
+{
+  "snapshot_date": "2026-07-01",
+  "version": "fixture-empty-1",
+  "model_version": "pinned-test-model",
+  "source_files": [],
+  "place": {"housing_units": 1000},
+  "baselines": {
+    "window_months": 12,
+    "MN": {
+      "housing_units": 100000,
+      "datasets": {
+        "311": {"total": 8000, "by_label": {"NOISE": 2400}},
+        "DOB": {"total": 1500, "by_label": {}},
+        "HPD": {"total": 4000, "by_label": {}}
+      }
+    }
+  }
+}

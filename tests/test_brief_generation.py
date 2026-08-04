@@ -22,6 +22,9 @@ from tests.support import (
 RICH_MANIFEST = "fixtures/manifests/rich_block.json"
 QUIET_MANIFEST = "fixtures/manifests/quiet_block.json"
 SPANNING_MANIFEST = "fixtures/manifests/spanning_block.json"
+EDGE_MANIFEST = "fixtures/manifests/edge_block.json"
+EMPTY_MANIFEST = "fixtures/manifests/empty_block.json"
+NO_BASELINE_MANIFEST = "fixtures/manifests/no_baseline_block.json"
 RICH_RECORDS = "fixtures/rich_block.jsonl"
 QUIET_RECORDS = "fixtures/quiet_block.jsonl"
 
@@ -251,3 +254,72 @@ class SpanningZipTests(unittest.TestCase):
 
         dropped = [c for c in brief.caveats if c.startswith("Dropped finding")]
         self.assertTrue(any("Rodent complaints" in c for c in dropped))
+
+
+class EmptyBlockTests(unittest.TestCase):
+    def test_zero_record_block_reports_zeros_not_invented_numbers(self):
+        brief = generate_brief(PlaceKey(zip_code="10001", community_district="MN04"), EMPTY_MANIFEST, FakeLlm(compose_response=QUIET_COMPOSE))
+
+        table = brief.snapshot_table
+        self.assertEqual(table["total_records"], 0)
+        self.assertEqual(table["windows"]["12m"]["total"], 0)
+        self.assertEqual(table["windows"]["previous_12m"]["total"], 0)
+        self.assertTrue(all(month["total"] == 0 for month in table["monthly_trend"]))
+        self.assertEqual(table["baseline"]["by_dataset"]["311"]["lift"], 0.0)
+        self.assertEqual(table["baseline"]["by_label"], {})
+
+    def test_zero_record_block_yields_caveats_and_no_confident_findings(self):
+        brief = generate_brief(PlaceKey(zip_code="10001", community_district="MN04"), EMPTY_MANIFEST, FakeLlm(compose_response=QUIET_COMPOSE))
+
+        self.assertEqual([f for f in brief.findings if f.confidence in {"Strong", "Moderate"}], [])
+        self.assertTrue(brief.caveats)
+
+
+class EdgeRecordTests(unittest.TestCase):
+    """Stats edge behavior, hand-checked against the 4-row edge fixture:
+    one row with a missing created_date, one row inside the partial snapshot
+    month, and one DOB label with no borough baseline."""
+
+    def test_missing_date_records_count_in_totals_but_never_in_windows(self):
+        brief = generate_brief(PlaceKey(zip_code="10001", community_district="MN04"), EDGE_MANIFEST, FakeLlm(compose_response=QUIET_COMPOSE))
+
+        table = brief.snapshot_table
+        self.assertEqual(table["total_records"], 4)
+        self.assertEqual(table["by_dataset"], {"311": 3, "DOB": 1})
+        self.assertEqual(table["by_label"], {"NOISE": 1, "HEAT/HOT WATER": 1, "SIGN PERMIT": 1, "RODENT": 1})
+        self.assertEqual(table["windows"]["12m"]["total"], 2)
+        self.assertEqual(table["windows"]["12m"]["by_label"], {"NOISE": 1, "SIGN PERMIT": 1})
+
+    def test_partial_snapshot_month_is_excluded_from_windows_and_trend(self):
+        # Snapshot is 2026-07-15; the 2026-07-10 row must not leak into the
+        # completed-month windows or the trend (Jan-Jun only).
+        brief = generate_brief(PlaceKey(zip_code="10001", community_district="MN04"), EDGE_MANIFEST, FakeLlm(compose_response=QUIET_COMPOSE))
+
+        table = brief.snapshot_table
+        self.assertEqual(table["windows"]["12m"]["by_dataset"], {"311": 1, "DOB": 1})
+        self.assertEqual(
+            table["monthly_trend"],
+            [
+                {"month": "2026-01", "total": 0},
+                {"month": "2026-02", "total": 0},
+                {"month": "2026-03", "total": 0},
+                {"month": "2026-04", "total": 1},
+                {"month": "2026-05", "total": 0},
+                {"month": "2026-06", "total": 1},
+            ],
+        )
+
+    def test_label_without_borough_baseline_reports_none_instead_of_guessing(self):
+        brief = generate_brief(PlaceKey(zip_code="10001", community_district="MN04"), EDGE_MANIFEST, FakeLlm(compose_response=QUIET_COMPOSE))
+
+        table = brief.snapshot_table
+        self.assertEqual(table["baseline"]["by_label"]["DOB:SIGN PERMIT"], {"expected": None, "actual": 1, "lift": None})
+        # A label whose only records have missing dates is visible in totals
+        # but absent from the window-based baseline comparison.
+        self.assertNotIn("311:HEAT/HOT WATER", table["baseline"]["by_label"])
+
+
+class MissingBaselineManifestTests(unittest.TestCase):
+    def test_manifest_without_borough_baselines_is_refused(self):
+        with self.assertRaises(ValueError):
+            generate_brief(PlaceKey(zip_code="10001", community_district="MN04"), NO_BASELINE_MANIFEST, FakeLlm(compose_response=QUIET_COMPOSE))

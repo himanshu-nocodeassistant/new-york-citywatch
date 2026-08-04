@@ -6,7 +6,7 @@
 
 ## 0. Current Status & Resume Point
 
-**As of 2026-08-04.** Repo scaffolded; the first TDD vertical slice is complete and green, and Days 1–3 are done: **real Socrata ingestion behind the Data Gateway**, written test-first at the gateway seam; the **Location Resolver** (place-key validation + spanning ZIPs); and the **Stats Engine with borough baselines** (calendar-window aggregates, monthly trend, expected counts and lift vs. pinned borough baselines). **35/35 tests passing** (10 at the original two seams + 11 at the gateway seam + 11 at the resolver seam + 3 hand-checked stats/spanning specs at the brief seam). Run with `python3 -m unittest discover -s tests -t .`.
+**As of 2026-08-04.** Repo scaffolded; the first TDD vertical slice is complete and green, and Days 1–3 are done: **real Socrata ingestion behind the Data Gateway**, written test-first at the gateway seam; the **Location Resolver** (place-key validation + spanning ZIPs); and the **Stats Engine with borough baselines** (calendar-window aggregates, monthly trend, expected counts and lift vs. pinned borough baselines). **41/41 tests passing** (10 at the original two seams + 11 at the gateway seam + 11 at the resolver seam + 9 hand-checked stats/spanning/edge specs at the brief seam, including zero-record blocks, missing created dates, partial snapshot months, un-baselined labels, and missing-baseline refusal). Run with `python3 -m unittest discover -s tests -t .`.
 
 **What exists:**
 
@@ -27,6 +27,25 @@
 | 7 | Manual audit + README with measured numbers | Not started |
 
 **Resume from:** Day 4 — **Retriever + Composer** (structured filters + FTS5 retrieval, one real LLM call with strict JSON). Then Days 5–7 in order. The snapshot-manifest writer for fetched Socrata data lands with the Day 6 eval-block ingestion script.
+
+### Known gaps & deferred items (Day 3 close-out)
+
+- **Full ZIP → community-district mapping.** The resolver validates ZIP/CD
+  consistency only for ZIPs in `location_reference.json` (11217, 10001,
+  10025). Every other NYC ZIP passes on format validity alone, so a wrong CD
+  for an unmapped ZIP is accepted. The complete mapping (from NYC boundaries
+  data, with provenance pinned) is a reference-data task for Phase 1 — a
+  code change alone cannot close it.
+- **Real borough baselines + bounding boxes.** Baseline totals and
+  housing-unit denominators in fixture manifests are hand-written, and
+  `PlaceKey.bbox` is `None`. Both are populated by the Day 6
+  snapshot-manifest writer from full borough data; until then, lift numbers
+  are contract-correct but not grounded in real data. The writer must also
+  stamp each baseline's coverage dates so period drift is detectable.
+- **Small-cell suppression (guardrail 9).** Deferred with the privacy pass:
+  at ZIP+CD granularity with no unit-level fields, counts of 1–2 are not
+  identifying. Suppression becomes mandatory when tax-block (BBL)
+  granularity lands in Phase 1.
 
 ---
 
