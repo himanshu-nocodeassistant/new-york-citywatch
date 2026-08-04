@@ -11,8 +11,8 @@
 **What exists:**
 
 - `blockbrief/` package: `brief` (domain types), `location` (resolver: place-key validation, spanning ZIPs, membership) + `location_reference.json` (pinned NYC geography), `gateway` (Socrata adapters for 311/DOB/HPD with SoQL filters, pagination, app token, incremental sync, and canonical schema normalization — verified live), `stats` (calendar-window aggregates + borough baselines), `retriever` (top-K by recency), `composer` (one LLM call via injected client — no real client yet), `verifier` (code citation resolution + judge entailment + quote-overlap fallback), `pipeline` (`generate_brief`).
-- `tests/`: 35 tests across the confirmed seams — rich-block brief, quiet-block brief, hand-checked stats (rich + quiet), spanning-ZIP isolation, verifier categories, the Location Resolver (`place_key`), and the Data Gateway (`fetch`).
-- `fixtures/`: rich-block + quiet-block + spanning-block JSONL snapshots and manifests (with pinned borough baselines); raw Socrata responses per endpoint (`fixtures/socrata/`); `FakeLlm` + `FixtureSocrata` doubles in `tests/support.py`.
+- `tests/`: 41 tests across the confirmed seams — rich-block brief, quiet-block brief, hand-checked stats (rich + quiet), spanning-ZIP isolation, stats edge cases (zero-record block, missing dates, partial snapshot month, un-baselined labels, missing-baseline refusal), verifier categories, the Location Resolver (`place_key`), and the Data Gateway (`fetch`).
+- `fixtures/`: rich-block + quiet-block + spanning-block + edge-block JSONL snapshots and manifests (with pinned borough baselines), an empty-block manifest (zero source rows), and a no-baseline manifest; raw Socrata responses per endpoint (`fixtures/socrata/`); `FakeLlm` + `FixtureSocrata` doubles in `tests/support.py`.
 - `CONTEXT.md`: domain vocabulary, confirmed seams, mocking policy, test command.
 
 **Build-plan progress (from §8):**
@@ -27,6 +27,27 @@
 | 7 | Manual audit + README with measured numbers | Not started |
 
 **Resume from:** Day 4 — **Retriever + Composer** (structured filters + FTS5 retrieval, one real LLM call with strict JSON). Then Days 5–7 in order. The snapshot-manifest writer for fetched Socrata data lands with the Day 6 eval-block ingestion script.
+
+### Gap close-out (Day 3, 2026-08-04) — fixed
+
+Behavioral gaps found in the Day 3 review were closed test-first (41/41
+tests green; each item is pinned by a fixture spec at the brief seam):
+
+- **Zero-record blocks** now report honest zeros — empty windows, an
+  all-zero trend, baseline lift 0.0, and caveats with no confident findings —
+  instead of relying on convention (`fixtures/manifests/empty_block.json`).
+- **Missing `created_date` rows** count in totals but never in windows,
+  trends, or baseline comparisons — they cannot silently inflate a
+  "12-month" count (`fixtures/manifests/edge_block.json`).
+- **Partial snapshot months** are excluded from windows and the trend alike:
+  windows now use completed calendar months ending at the snapshot date
+  (previously windows included the partial month while the trend did not).
+  A 2026-07-15 snapshot excludes its own 2026-07-10 rows.
+- **Labels absent from the borough baseline** report `expected: None` and
+  `lift: None` rather than guessing a baseline.
+- **Manifests without borough baselines** are refused with `ValueError`
+  instead of silently computing baseline-free stats
+  (`fixtures/manifests/no_baseline_block.json`).
 
 ### Known gaps & deferred items (Day 3 close-out)
 
