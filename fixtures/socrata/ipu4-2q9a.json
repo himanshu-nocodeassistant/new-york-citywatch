@@ -1,0 +1,24 @@
+[
+  {
+    "job__": "320765432",
+    "permit_sequence__": "1",
+    "permit_type": "DM",
+    "permit_subtype": "FULL DEMOLITION",
+    "zip_code": "11217",
+    "community_board": "308",
+    "borough": "BROOKLYN",
+    "issuance_date": "06/12/2026",
+    "dobrundate": "2026-08-03T00:00:00.000"
+  },
+  {
+    "job__": "321234567",
+    "permit_sequence__": "2",
+    "permit_type": "ALT",
+    "permit_subtype": "GENERAL CONSTRUCTION",
+    "zip_code": "11217",
+    "community_board": "308",
+    "borough": "BROOKLYN",
+    "issuance_date": "05/30/2026",
+    "dobrundate": "2026-08-03T00:00:00.000"
+  }
+]

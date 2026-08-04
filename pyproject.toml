@@ -1,0 +1,5 @@
+[project]
+name = "blockbrief"
+version = "0.1.0"
+description = "Block diagnosis briefs for New York City — week-long POC"
+requires-python = ">=3.11"

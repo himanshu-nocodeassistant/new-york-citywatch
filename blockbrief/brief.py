@@ -1,0 +1,45 @@
+"""Core domain types shared across modules (see PRD section 10 vocabulary)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+
+@dataclass(frozen=True)
+class PlaceKey:
+    zip_code: str
+    community_district: str
+
+
+@dataclass(frozen=True)
+class EvidenceRef:
+    dataset: str
+    row_id: str
+    url: str
+    snippet: str
+    date: str | None = None
+
+
+@dataclass(frozen=True)
+class Finding:
+    claim: str
+    evidence_refs: list[EvidenceRef]
+    confidence: str
+    timeframe: str | None = None
+
+
+@dataclass(frozen=True)
+class Brief:
+    place_key: PlaceKey
+    snapshot_manifest: str
+    summary: str
+    snapshot_table: dict
+    findings: list[Finding]
+    caveats: list[str]
+    sources: list[EvidenceRef] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class Verdict:
+    status: str
+    reason: str = ""

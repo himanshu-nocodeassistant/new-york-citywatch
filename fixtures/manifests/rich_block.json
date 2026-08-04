@@ -1,0 +1,6 @@
+{
+  "snapshot_date": "2026-07-01",
+  "version": "fixture-rich-1",
+  "model_version": "pinned-test-model",
+  "source_files": ["../rich_block.jsonl"]
+}

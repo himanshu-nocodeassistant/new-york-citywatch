@@ -1,0 +1,20 @@
+[
+  {
+    "violationid": 99123456,
+    "boro": "BROOKLYN",
+    "zip": "11217",
+    "class": "C",
+    "novdescription": "Heat and hot water violation issued after inspection",
+    "approveddate": "2026-05-02T00:00:00.000",
+    "communityboard": "8"
+  },
+  {
+    "violationid": 99123457,
+    "boro": "BROOKLYN",
+    "zip": "11217",
+    "class": "B",
+    "novdescription": "Mold and water leakage violation in dwelling unit",
+    "approveddate": "2026-04-11T00:00:00.000",
+    "communityboard": "8"
+  }
+]

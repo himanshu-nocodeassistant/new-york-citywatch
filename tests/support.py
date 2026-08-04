@@ -1,0 +1,155 @@
+"""Test support: fixture loading and a pinned LLM double.
+
+Mocks live at system boundaries only (see PRD section 15): the LLM API is the
+boundary this fake stands in for. Fixture snapshots are real files under
+fixtures/, not mocks of internal modules.
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+
+from blockbrief.brief import PlaceKey
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def load_records(rel_path: str) -> list[dict]:
+    path = ROOT / rel_path
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def rich_place() -> PlaceKey:
+    return PlaceKey(zip_code="11217", community_district="BK08")
+
+
+def quiet_place() -> PlaceKey:
+    return PlaceKey(zip_code="10001", community_district="MN04")
+
+
+RICH_COMPOSE = {
+    "summary": "Recurring heat and hot water complaints, matching housing-code violations, and a new demolition permit point to building-level disrepair on this block.",
+    "findings": [
+        {
+            "claim": "Heat and hot water complaints recurred through spring 2026, with five complaints in six months.",
+            "evidence_refs": [
+                {
+                    "dataset": "311",
+                    "row_id": "311-1",
+                    "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-1",
+                    "snippet": "Heat and hot water not working in apartment building",
+                    "date": "2026-06-01",
+                },
+                {
+                    "dataset": "HPD",
+                    "row_id": "HPD-1",
+                    "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/HPD-1",
+                    "snippet": "Heat and hot water violation issued after inspection",
+                    "date": "2026-05-02",
+                },
+            ],
+            "confidence": "Strong",
+            "timeframe": "Jan-Jun 2026",
+        },
+        {
+            "claim": "Rodent complaints were reported twice in spring 2026.",
+            "evidence_refs": [
+                {
+                    "dataset": "311",
+                    "row_id": "311-6",
+                    "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-6",
+                    "snippet": "Rat sightings in the rear yard and basement",
+                    "date": "2026-05-20",
+                }
+            ],
+            "confidence": "Moderate",
+            "timeframe": "Mar-May 2026",
+        },
+        {
+            "claim": "A demolition permit was issued for a vacant building in June 2026.",
+            "evidence_refs": [
+                {
+                    "dataset": "DOB",
+                    "row_id": "DOB-2",
+                    "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/1/DOB-2",
+                    "snippet": "Demolition permit for vacant building",
+                    "date": "2026-06-12",
+                }
+            ],
+            "confidence": "Moderate",
+            "timeframe": "Jun 2026",
+        },
+        {
+            "claim": "Housing code violations include heat and moisture issues across multiple units.",
+            "evidence_refs": [
+                {
+                    "dataset": "HPD",
+                    "row_id": "HPD-1",
+                    "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/HPD-1",
+                    "snippet": "Heat and hot water violation issued after inspection",
+                    "date": "2026-05-02",
+                },
+                {
+                    "dataset": "HPD",
+                    "row_id": "HPD-2",
+                    "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/HPD-2",
+                    "snippet": "Mold and water leakage violation in dwelling unit",
+                    "date": "2026-04-11",
+                },
+            ],
+            "confidence": "Moderate",
+            "timeframe": "Apr-May 2026",
+        },
+    ],
+    "caveats": ["Complaints reflect who complains, not who suffers; 311 volume is not ground truth."],
+}
+
+
+QUIET_COMPOSE = {
+    "summary": "Very little data exists for this block in the snapshot, so no confident findings are warranted.",
+    "findings": [],
+    "caveats": [
+        "Fewer than five records are available for this block in the snapshot, so no confident findings are warranted.",
+        "Complaints reflect who complains, not who suffers; 311 volume is not ground truth.",
+    ],
+}
+
+
+class FakeLlm:
+    """Pinned double for the LLM API boundary (mock at system boundaries only)."""
+
+    def __init__(self, compose_response: dict | None = None, judge_status: str | None = "supported"):
+        self.compose_response = compose_response if compose_response is not None else QUIET_COMPOSE
+        self.judge_status = judge_status
+        self.compose_calls = 0
+        self.judge_calls = 0
+
+    def compose_brief(self, context: dict) -> dict:
+        self.compose_calls += 1
+        return self.compose_response
+
+    def judge_entailment(self, finding: dict) -> dict:
+        self.judge_calls += 1
+        if self.judge_status is None:
+            return {}
+        return {"status": self.judge_status}
+
+
+class FixtureSocrata:
+    """Socrata API boundary double: one raw fixture file per endpoint.
+
+    Mimics SODA pagination ($limit/$offset) and records every request so
+    tests can assert what the gateway asked the API to do.
+    """
+
+    def __init__(self):
+        self.requests = []
+
+    def get_json(self, url: str, params: dict) -> list[dict]:
+        self.requests.append({"url": url, "params": dict(params)})
+        dataset_id = url.rsplit("/", 1)[-1].split(".json")[0]
+        rows = json.loads((ROOT / "fixtures" / "socrata" / f"{dataset_id}.json").read_text())
+        limit = int(params.get("$limit", 1000))
+        offset = int(params.get("$offset", 0))
+        return rows[offset : offset + limit]
