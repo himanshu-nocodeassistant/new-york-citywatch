@@ -32,6 +32,22 @@ def quiet_place() -> PlaceKey:
 
 RICH_COMPOSE = {
     "summary": "Recurring heat and hot water complaints, matching housing-code violations, and a new demolition permit point to building-level disrepair on this block.",
+    "snapshot_refs": [
+        {
+            "dataset": "311",
+            "row_id": "311-1",
+            "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-1",
+            "snippet": "Heat and hot water not working in apartment building",
+            "date": "2026-06-01",
+        },
+        {
+            "dataset": "DOB",
+            "row_id": "DOB-2",
+            "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/1/DOB-2",
+            "snippet": "Demolition permit for vacant building",
+            "date": "2026-06-12",
+        },
+    ],
     "findings": [
         {
             "claim": "Heat and hot water complaints recurred through spring 2026, with five complaints in six months.",
@@ -110,6 +126,15 @@ RICH_COMPOSE = {
 
 QUIET_COMPOSE = {
     "summary": "Very little data exists for this block in the snapshot, so no confident findings are warranted.",
+    "snapshot_refs": [
+        {
+            "dataset": "311",
+            "row_id": "311-Q1",
+            "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-Q1",
+            "snippet": "Loud music from neighboring unit",
+            "date": "2026-06-02",
+        }
+    ],
     "findings": [],
     "caveats": [
         "Fewer than five records are available for this block in the snapshot, so no confident findings are warranted.",
@@ -120,6 +145,15 @@ QUIET_COMPOSE = {
 
 SPANNING_COMPOSE = {
     "summary": "The Upper West Side side of ZIP 10025 shows a heat complaint and an alteration permit; the Morningside Heights side is excluded from this brief.",
+    "snapshot_refs": [
+        {
+            "dataset": "311",
+            "row_id": "311-S1",
+            "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-S1",
+            "snippet": "Heat and hot water not working in apartment building",
+            "date": "2026-05-10",
+        }
+    ],
     "findings": [
         {
             "claim": "A heat complaint was reported on the Upper West Side side of ZIP 10025 in May 2026.",
@@ -162,9 +196,11 @@ class FakeLlm:
         self.judge_status = judge_status
         self.compose_calls = 0
         self.judge_calls = 0
+        self.last_context = None
 
     def compose_brief(self, context: dict) -> dict:
         self.compose_calls += 1
+        self.last_context = context
         return self.compose_response
 
     def judge_entailment(self, finding: dict) -> dict:

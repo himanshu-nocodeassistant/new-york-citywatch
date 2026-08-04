@@ -6,14 +6,16 @@ See [PRD.md](PRD.md) for the full spec (Draft v3).
 
 ## Current status (2026-08-04)
 
-First TDD vertical slice complete; **Days 1–3 are now done** (41/41 tests
+First TDD vertical slice complete; **Days 1–4 are now done** (52/52 tests
 green). Real Socrata ingestion lives behind the Data Gateway (311 `erm2-nwe9`,
 DOB `ipu4-2q9a`, HPD `wvxf-dwi5`) with incremental sync by created date;
 the **Location Resolver** validates place keys and handles ZIPs spanning
 multiple community districts; the **Stats Engine** computes calendar-window
 aggregates (3/6/12 months + previous 12 months), a monthly trend, and
-borough-baseline expected counts and lift. Next slice: **Day 4 — Retriever +
-Composer**. See PRD §0 for the build-plan progress.
+borough-baseline expected counts and lift; the **Evidence Retriever**
+filters and ranks top-K rows by recency; the **Brief Composer** enforces the
+strict-JSON contract and refuses malformed output. Next slice: **Day 5 —
+Verifier + Report Renderer**. See PRD §0 for the build-plan progress.
 
 ## Day 3 notes (Location Resolver + borough baselines)
 
@@ -52,6 +54,27 @@ Composer**. See PRD §0 for the build-plan progress.
   are populated by the Day 6 manifest writer; small-cell suppression is
   deferred to the privacy pass.
 
+## Day 4 notes (Retriever + Composer)
+
+- `retrieve(records, k=20, topic=None, dataset=None, record_type=None,
+  since=None)` (new seam, `tests/test_retriever.py`): deterministic
+  structured filters + plain-text topic match (case-insensitive, every token
+  must match) + recency ranking, top-K. Rows with missing `created_date`
+  rank last. Records are already place-key-scoped by the resolver, so the
+  PRD's `retrieve(place_key, topic, k)` is realized as records + filters.
+- `compose(context, llm)` now validates the strict JSON contract
+  (`summary`, `snapshot_refs`, `findings[{claim, evidence_refs, confidence,
+  timeframe}]`, `caveats`); malformed output raises `ComposerError` and the
+  pipeline returns a caveated brief with no findings rather than partial
+  salvage. Snapshot refs are resolved in code and merged into `Brief.sources`
+  (unresolved ones become caveats). Findings keep the model's order — the
+  ranking rubric belongs to the Stats Engine, never the composer.
+- Context gating is pinned at the brief seam: the composer receives only
+  `place`, `snapshot`, `stats`, and top-K `evidence` for the place key.
+- Deferred to PRD §0 known gaps: real LLM client wiring (needs API
+  credentials), SQLite FTS5 corpus indexer (Day 6), and the full
+  multi-factor ranking rubric (Day 6, with eval).
+
 ## Domain vocabulary
 
 - **place key** — ZIP + community district (+ bounding box); the canonical input to retrieval and stats.
@@ -67,6 +90,7 @@ Composer**. See PRD §0 for the build-plan progress.
 2. **Verifier (risk-critical):** `verify(finding) -> Verdict` — the truthfulness gate, tested with curated claim categories.
 3. **Data Gateway (Day 1–2 slice):** `fetch(dataset, filters) -> records` — SoQL filters, pagination, incremental sync, and schema normalization, tested against fixture Socrata responses (one per endpoint).
 4. **Location Resolver (Day 3 slice):** `place_key(zip, community_district) -> PlaceKey` — format/range validation and spanning-ZIP edge cases, tested against pinned reference geography (a pure public interface, like the gateway).
+5. **Evidence Retriever (Day 4 slice):** `retrieve(records, k, topic, dataset, record_type, since) -> rows` — structured filters, topic match, recency ranking, top-K, provenance preserved (a pure public interface).
 
 Tests live only at these seams. No module-internal tests, no private-method tests, no database-side assertions.
 

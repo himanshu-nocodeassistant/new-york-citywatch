@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from blockbrief import gateway, location, retriever, stats
 from blockbrief.brief import Brief, EvidenceRef, PlaceKey
-from blockbrief.composer import compose
+from blockbrief.composer import ComposerError, compose
 from blockbrief.verifier import verify
 
 
@@ -26,7 +26,18 @@ def generate_brief(place_key: PlaceKey, manifest_path: str, llm) -> Brief:
         "evidence": evidence,
     }
 
-    composed = compose(context, llm)
+    try:
+        composed = compose(context, llm)
+    except ComposerError as exc:
+        return Brief(
+            place_key=place_key,
+            snapshot_manifest=manifest["snapshot_date"],
+            summary="",
+            snapshot_table=snapshot_table,
+            findings=[],
+            caveats=[f"Composer response was invalid and no brief could be built: {exc}"],
+            sources=[],
+        )
 
     kept_findings = []
     caveats = list(composed.caveats)
@@ -37,6 +48,10 @@ def generate_brief(place_key: PlaceKey, manifest_path: str, llm) -> Brief:
         else:
             caveats.append(f"Dropped finding ({verdict.status}): {finding.claim}")
 
+    for ref in composed.snapshot_refs:
+        if not _resolves_ref(ref, local_records):
+            caveats.append(f"Dropped snapshot reference ({ref.dataset}:{ref.row_id}) — does not resolve")
+
     return Brief(
         place_key=place_key,
         snapshot_manifest=manifest["snapshot_date"],
@@ -44,13 +59,25 @@ def generate_brief(place_key: PlaceKey, manifest_path: str, llm) -> Brief:
         snapshot_table=snapshot_table,
         findings=kept_findings,
         caveats=caveats,
-        sources=_collect_sources(kept_findings),
+        sources=_collect_sources(kept_findings, composed.snapshot_refs, local_records),
     )
 
 
-def _collect_sources(findings) -> list[EvidenceRef]:
+def _collect_sources(findings, snapshot_refs: list[EvidenceRef], records) -> list[EvidenceRef]:
     seen = {}
     for finding in findings:
         for ref in finding.evidence_refs:
             seen[(ref.dataset, ref.row_id)] = ref
+    for ref in snapshot_refs:
+        if _resolves_ref(ref, records):
+            seen.setdefault((ref.dataset, ref.row_id), ref)
     return sorted(seen.values(), key=lambda r: (r.dataset, r.row_id))
+
+
+def _resolves_ref(ref: EvidenceRef, records) -> bool:
+    return any(
+        r["dataset"] == ref.dataset
+        and r["row_id"] == ref.row_id
+        and ref.snippet in r["description"]
+        for r in records
+    )

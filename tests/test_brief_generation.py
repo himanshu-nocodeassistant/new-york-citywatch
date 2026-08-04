@@ -323,3 +323,34 @@ class MissingBaselineManifestTests(unittest.TestCase):
     def test_manifest_without_borough_baselines_is_refused(self):
         with self.assertRaises(ValueError):
             generate_brief(PlaceKey(zip_code="10001", community_district="MN04"), NO_BASELINE_MANIFEST, FakeLlm(compose_response=QUIET_COMPOSE))
+
+
+class ComposerContextTests(unittest.TestCase):
+    def test_composer_receives_only_place_key_stats_and_retrieved_evidence(self):
+        llm = FakeLlm(compose_response=RICH_COMPOSE)
+        generate_brief(rich_place(), RICH_MANIFEST, llm)
+
+        context = llm.last_context
+        self.assertEqual(set(context), {"place", "snapshot", "stats", "evidence"})
+        self.assertEqual(context["place"], {"zip_code": "11217", "community_district": "BK06"})
+        self.assertEqual(context["stats"], RICH_STATS)
+        self.assertLessEqual(len(context["evidence"]), 20)
+        self.assertTrue(
+            all(r["zip_code"] == "11217" and r["community_district"] == "BK06" for r in context["evidence"])
+        )
+
+    def test_invalid_composer_response_yields_caveated_brief_not_partial_findings(self):
+        malformed = {"summary": "x", "findings": [{"claim": "no evidence refs"}], "caveats": []}
+        brief = generate_brief(rich_place(), RICH_MANIFEST, FakeLlm(compose_response=malformed))
+
+        self.assertEqual(brief.findings, [])
+        self.assertEqual(brief.summary, "")
+        self.assertEqual(brief.snapshot_table, RICH_STATS)
+        self.assertTrue(any("composer" in caveat.lower() for caveat in brief.caveats))
+
+    def test_snapshot_refs_resolve_into_sources(self):
+        brief = generate_brief(rich_place(), RICH_MANIFEST, FakeLlm(compose_response=RICH_COMPOSE))
+
+        source_ids = {(ref.dataset, ref.row_id) for ref in brief.sources}
+        self.assertIn(("311", "311-1"), source_ids)
+        self.assertIn(("DOB", "DOB-2"), source_ids)
