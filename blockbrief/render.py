@@ -29,6 +29,15 @@ BOROUGH_NAMES = {
 
 STANDING_COVERAGE_CAVEAT = "Complaints reflect who complains, not who suffers; 311 volume is not ground truth."
 
+STYLE = """<style>
+body{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#1c1c1e;line-height:1.45}
+h1{font-size:22px}h2{font-size:17px;margin-top:28px;border-bottom:1px solid #e0e0e0;padding-bottom:4px}
+p.meta{color:#666;font-size:13px}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{border:1px solid #d0d0d0;padding:6px 10px;text-align:left;font-size:14px;vertical-align:top}
+th{background:#f5f5f5}ol,ul{font-size:14px}a{color:#0a5fb4}
+</style>"""
+
 
 def render(brief: Brief) -> str:
     sections = [
@@ -40,7 +49,7 @@ def render(brief: Brief) -> str:
         _caveats(brief),
         _sources(brief),
     ]
-    return "<!doctype html>\n<html><head><meta charset=\"utf-8\">" + "\n".join(sections) + "</body></html>"
+    return "<!doctype html>\n<html><head><meta charset=\"utf-8\">" + STYLE + "\n".join(sections) + "</body></html>"
 
 
 def _header(brief: Brief) -> str:
