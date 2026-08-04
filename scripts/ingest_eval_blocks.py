@@ -29,12 +29,15 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from blockbrief import corpus, gateway, ingest, location
 from blockbrief.config import load_env
 from blockbrief.eval import load_golden_set
+from blockbrief.stats import window_bounds
 
 DATASETS = ("311", "DOB", "HPD")
+BOROUGH_NAMES = {"MN": "MANHATTAN", "BX": "BRONX", "BK": "BROOKLYN", "QN": "QUEENS", "SI": "STATEN ISLAND"}
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Ingest eval-block snapshots from Socrata.")
+    parser.add_argument("--golden-set", default="eval/golden_set.json", help="golden set JSON to ingest (use eval/golden_set_real.json for real blocks)")
     parser.add_argument("--block", default="all", help="golden block id or 'all'")
     parser.add_argument("--since", default="2026-01-01", help="inclusive incremental-sync cutoff date")
     parser.add_argument("--snapshot-date", default=date.today().isoformat(), help="manifest snapshot date")
@@ -44,15 +47,18 @@ def main(argv=None) -> int:
     parser.add_argument("--baseline-records", default=None, help="JSONL of full-borough records for baselines")
     parser.add_argument("--corpus", default=None, help="path to build an FTS5 corpus DB from fetched records")
     parser.add_argument("--skip-fetch", action="store_true", help="rebuild manifests from existing snapshots only")
+    parser.add_argument("--with-borough-baselines", action="store_true", help="compute real borough baselines via Socrata aggregation ($select/$group, no row transfer)")
     args = parser.parse_args(argv)
 
     load_env()
-    blocks = [b for b in load_golden_set() if args.block == "all" or b["id"] == args.block]
+    blocks = [b for b in load_golden_set(args.golden_set) if args.block == "all" or b["id"] == args.block]
     if not blocks:
         print(f"no golden block matching {args.block!r}", file=sys.stderr)
         return 1
 
     baseline_records = ingest.read_records(args.baseline_records) if args.baseline_records else None
+    window_start, window_end = window_bounds(args.snapshot_date, months=12)
+    borough_baselines = _fetch_borough_baselines(blocks, window_start, window_end) if args.with_borough_baselines else None
     for block in blocks:
         place_spec = block["place"]
         zip_code = place_spec["zip_code"]
@@ -72,11 +78,14 @@ def main(argv=None) -> int:
             bbox=tuple(place_spec["bbox"]) if place_spec.get("bbox") else None,
         )
         local = location.records_for(place, all_records)
-        baselines = ingest.compute_baselines(
-            baseline_records if baseline_records is not None else all_records,
-            window_months=12,
-            snapshot_date=args.snapshot_date,
-        )
+        if borough_baselines is not None:
+            baselines = borough_baselines
+        else:
+            baselines = ingest.compute_baselines(
+                baseline_records if baseline_records is not None else all_records,
+                window_months=12,
+                snapshot_date=args.snapshot_date,
+            )
         manifest = ingest.build_manifest(
             snapshot_date=args.snapshot_date,
             version=args.version,
@@ -97,6 +106,30 @@ def main(argv=None) -> int:
             f"baseline coverage {baselines.get('coverage_start')}..{baselines.get('coverage_end')}"
         )
     return 0
+
+
+def _fetch_borough_baselines(blocks: list[dict], window_start: str, window_end: str) -> dict:
+    """Real borough baselines: server-side label counts per borough/dataset."""
+    boroughs = sorted({block["place"]["community_district"][:2] for block in blocks})
+    baselines = {
+        "window_months": 12,
+        "coverage_start": window_start,
+        "coverage_end": window_end,
+    }
+    for borough in boroughs:
+        datasets = {}
+        for dataset in DATASETS:
+            counts = gateway.fetch_aggregate(
+                dataset,
+                {"since": window_start, "until": window_end, "borough": BOROUGH_NAMES[borough]},
+            )
+            datasets[dataset] = {
+                "total": sum(counts.values()),
+                "by_label": dict(sorted(counts.items())),
+            }
+            print(f"  baseline {BOROUGH_NAMES[borough]} {dataset}: {sum(counts.values())} records, {len(counts)} labels")
+        baselines[borough] = {"housing_units": None, "datasets": datasets}
+    return baselines
 
 
 if __name__ == "__main__":

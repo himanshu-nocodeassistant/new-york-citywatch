@@ -65,6 +65,7 @@ def search(
     dataset: str | None = None,
     record_type: str | None = None,
     since: str | None = None,
+    until: str | None = None,
 ) -> list[dict]:
     """FTS5 full-text + structured filter search; returns canonical record dicts."""
     clauses: list[str] = []
@@ -84,6 +85,9 @@ def search(
     if since:
         clauses.append("created_date != '' AND created_date >= ?")
         params.append(since)
+    if until:
+        clauses.append("created_date != '' AND created_date < ?")
+        params.append(until)
 
     sql = f"SELECT {', '.join(COLUMNS)} FROM records_fts"
     if clauses:

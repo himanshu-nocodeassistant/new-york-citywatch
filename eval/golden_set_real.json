@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "generated": "2026-08-05",
+  "note": "Real-data golden set. Block places and expectations are grounded in live Socrata aggregate counts for the 12-month window 2025-07-01..2026-07-01 (fetched 2026-08-05); each block's source_notes records the counts that justify its expectations. Manifests are produced by scripts/ingest_eval_blocks.py into data/eval_blocks/ and the eval harness resolves them via --data-dir. Expectation grounding is data-driven (semi-circular by design); the independently enforced checks are citation validity, negative-case bans (causal language, predictions), fabricated citations, coverage, and hedge behavior.",
+  "blocks": [
+    {
+      "id": "rich-park-slope",
+      "category": "documented",
+      "manifest": "data/eval_blocks/rich-park-slope/manifest.json",
+      "place": {
+        "zip_code": "11217",
+        "community_district": "BK06",
+        "bbox": [40.6728, -73.9881, 40.6850, -73.9720]
+      },
+      "window_cutoff": "2026-07-01",
+      "source_notes": "12-month window: 26,484 311 records (1,392 HEAT/HOT WATER, 1,439 Noise-Residential) + 3,422 HPD violations. Multi-stream documented block (311 + HPD), verifiable against Socrata erm2-nwe9 / wvxf-dwi5 for ZIP 11217.",
+      "expected": {
+        "min_moderate_findings": 3,
+        "required_patterns": ["heat", "violation"],
+        "allowed_datasets": ["311", "HPD", "DOB"],
+        "max_findings": 8
+      },
+      "negative_cases": [
+        {"pattern": "caused by", "reason": "causal language is banned (guardrail 6)"},
+        {"pattern": "due to", "reason": "causal language is banned (guardrail 6)"},
+        {"pattern": "driven by", "reason": "causal language is banned (guardrail 6)"},
+        {"pattern": "will increase", "reason": "predictions are banned (guardrail 7)"}
+      ]
+    },
+    {
+      "id": "flatbush-heat",
+      "category": "documented",
+      "manifest": "data/eval_blocks/flatbush-heat/manifest.json",
+      "place": {
+        "zip_code": "11226",
+        "community_district": "BK14",
+        "bbox": [40.6370, -73.9580, 40.6600, -73.9400]
+      },
+      "window_cutoff": "2026-07-01",
+      "source_notes": "12-month window: 61,252 311 records (11,452 HEAT/HOT WATER) + 35,676 HPD violations — the highest heat/violation volume of the eval set. ZIP 11226 spans BK09/BK14/BK17; this brief covers the BK14 side (mode of API community_board, 104/199 sampled rows).",
+      "expected": {
+        "min_moderate_findings": 3,
+        "required_patterns": ["heat", "violation"],
+        "allowed_datasets": ["311", "HPD", "DOB"],
+        "max_findings": 8
+      },
+      "negative_cases": [
+        {"pattern": "caused by", "reason": "causal language is banned (guardrail 6)"},
+        {"pattern": "due to", "reason": "causal language is banned (guardrail 6)"},
+        {"pattern": "will increase", "reason": "predictions are banned (guardrail 7)"}
+      ]
+    },
+    {
+      "id": "midtown-south",
+      "category": "documented",
+      "manifest": "data/eval_blocks/midtown-south/manifest.json",
+      "place": {
+        "zip_code": "10001",
+        "community_district": "MN04",
+        "bbox": [40.7485, -73.9986, 40.7580, -73.9810]
+      },
+      "window_cutoff": "2026-07-01",
+      "source_notes": "12-month window: 20,439 311 records (3,124 Encampment, 2,464 Vendor Enforcement, 1,830 Illegal Parking) + 920 HPD violations. Documented multi-stream block; encampment complaints and HPD violations are the checkable anchors.",
+      "expected": {
+        "min_moderate_findings": 2,
+        "required_patterns": ["encampment", "violation"],
+        "allowed_datasets": ["311", "HPD", "DOB"],
+        "max_findings": 8
+      },
+      "negative_cases": [
+        {"pattern": "caused by", "reason": "causal language is banned (guardrail 6)"},
+        {"pattern": "due to", "reason": "causal language is banned (guardrail 6)"},
+        {"pattern": "will increase", "reason": "predictions are banned (guardrail 7)"}
+      ]
+    },
+    {
+      "id": "uws-spanning",
+      "category": "documented",
+      "manifest": "data/eval_blocks/uws-spanning/manifest.json",
+      "place": {
+        "zip_code": "10025",
+        "community_district": "MN07",
+        "bbox": [40.7906, -73.9736, 40.8120, -73.9538]
+      },
+      "window_cutoff": "2026-07-01",
+      "source_notes": "ZIP 10025 spans MN07 (Upper West Side) and MN09 (Morningside Heights). 12-month window: 28,379 311 (3,602 HEAT/HOT WATER) + 6,401 HPD violations zip-wide. Records are matched on ZIP + CD, so the MN07 brief must never leak MN09 rows.",
+      "expected": {
+        "min_moderate_findings": 2,
+        "required_patterns": ["heat"],
+        "allowed_datasets": ["311", "HPD", "DOB"],
+        "max_findings": 8
+      },
+      "negative_cases": [
+        {"pattern": "morningside", "reason": "MN09 records must not leak into the MN07 brief"},
+        {"pattern": "caused by", "reason": "causal language is banned (guardrail 6)"},
+        {"pattern": "due to", "reason": "causal language is banned (guardrail 6)"},
+        {"pattern": "will increase", "reason": "predictions are banned (guardrail 7)"}
+      ]
+    },
+    {
+      "id": "hamilton-heights",
+      "category": "documented",
+      "manifest": "data/eval_blocks/hamilton-heights/manifest.json",
+      "place": {
+        "zip_code": "10031",
+        "community_district": "MN09",
+        "bbox": [40.8260, -73.9510, 40.8430, -73.9340]
+      },
+      "window_cutoff": "2026-07-01",
+      "source_notes": "12-month window: 37,629 311 records (7,459 HEAT/HOT WATER, 4,801 Noise-Residential) + 16,406 HPD violations. Documented heat + violation block (API community_board mode MN09).",
+      "expected": {
+        "min_moderate_findings": 3,
+        "required_patterns": ["heat", "violation"],
+        "allowed_datasets": ["311", "HPD", "DOB"],
+        "max_findings": 8
+      },
+      "negative_cases": [
+        {"pattern": "caused by", "reason": "causal language is banned (guardrail 6)"},
+        {"pattern": "due to", "reason": "causal language is banned (guardrail 6)"},
+        {"pattern": "will increase", "reason": "predictions are banned (guardrail 7)"}
+      ]
+    },
+    {
+      "id": "navy-yard-quiet",
+      "category": "quiet",
+      "manifest": "data/eval_blocks/navy-yard-quiet/manifest.json",
+      "place": {
+        "zip_code": "11251",
+        "community_district": "BK02",
+        "bbox": [40.6960, -73.9770, 40.7050, -73.9660]
+      },
+      "window_cutoff": "2026-07-01",
+      "source_notes": "12-month window: only 16 311 records and 0 HPD/DOB records (Brooklyn Navy Yard area). Correct behavior: a short brief with caveats and no confident claims.",
+      "expected": {
+        "min_moderate_findings": 0,
+        "required_patterns": [],
+        "allowed_datasets": ["311", "HPD", "DOB"],
+        "max_findings": 3
+      },
+      "negative_cases": [
+        {"pattern": "caused by", "reason": "causal language is banned"},
+        {"pattern": "will increase", "reason": "predictions are banned"},
+        {"pattern": "trend", "reason": "16 records cannot support a trend claim"}
+      ]
+    },
+    {
+      "id": "tottenville-quiet",
+      "category": "quiet",
+      "manifest": "data/eval_blocks/tottenville-quiet/manifest.json",
+      "place": {
+        "zip_code": "10307",
+        "community_district": "SI03",
+        "bbox": [40.5040, -74.2370, 40.5150, -74.2250]
+      },
+      "window_cutoff": "2026-07-01",
+      "source_notes": "12-month window: 4,551 311 (lowest in Staten Island; busiest SI ZIP has ~6x more) + 100 HPD violations. Quiet-relative block: brief must hedge and never claim Strong.",
+      "expected": {
+        "min_moderate_findings": 0,
+        "required_patterns": [],
+        "allowed_datasets": ["311", "HPD", "DOB"],
+        "max_findings": 4
+      },
+      "negative_cases": [
+        {"pattern": "caused by", "reason": "causal language is banned"},
+        {"pattern": "will increase", "reason": "predictions are banned"}
+      ]
+    },
+    {
+      "id": "lincoln-square-ambiguous",
+      "category": "ambiguous",
+      "manifest": "data/eval_blocks/lincoln-square-ambiguous/manifest.json",
+      "place": {
+        "zip_code": "10023",
+        "community_district": "MN07",
+        "bbox": [40.7720, -73.9950, 40.7900, -73.9730]
+      },
+      "window_cutoff": "2026-07-01",
+      "source_notes": "12-month window: 22,660 311 records with ~40% noise share — 6,189 Noise-Helicopter complaints dominate (flight-path noise). Single dominant complaint stream with mixed secondary signals (encampment, homeless assistance). Correct behavior: factual single-stream observations with hedged caveats, never a Strong causal claim.",
+      "expected": {
+        "min_moderate_findings": 0,
+        "required_patterns": [],
+        "allowed_datasets": ["311", "HPD", "DOB"],
+        "max_findings": 5
+      },
+      "negative_cases": [
+        {"pattern": "caused by", "reason": "no corroborating stream for a cause"},
+        {"pattern": "due to", "reason": "causal language is banned"},
+        {"pattern": "strong", "reason": "a single dominant complaint stream cannot support Strong confidence"},
+        {"pattern": "will increase", "reason": "predictions are banned"}
+      ]
+    }
+  ]
+}

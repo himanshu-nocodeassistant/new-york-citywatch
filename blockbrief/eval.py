@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 from blockbrief import pipeline
 from blockbrief.brief import Brief, Finding, PlaceKey
 from blockbrief.rank import rank_findings
+from blockbrief.stats import condense_stats
 
 DEFAULT_GOLDEN_SET = "eval/golden_set.json"
 DEFAULT_RESULTS_DIR = "results"
@@ -124,12 +125,13 @@ def evaluate_block(block: dict, llm, judge=None, compose_response: dict | None =
     else:
         pre_findings = composed.findings
 
-    pre_verdicts = [_judge_status(finding, judge, llm, stats=snapshot) for finding in pre_findings]
+    condensed_stats = condense_stats(snapshot)
+    pre_verdicts = [_judge_status(finding, judge, llm, stats=condensed_stats) for finding in pre_findings]
     evaluated = [finding for finding in rank_findings(pre_findings, snapshot, local_records, k=8)]
     post_verdicts = [gate_verdicts.get(id(finding), "not_evaluated") for finding in evaluated]
     # Post-verifier precision is measured on the final output: the kept
     # findings are re-judged independently so a lenient gate cannot hide.
-    kept_verdicts = [_judge_status(finding, judge, llm, stats=snapshot) for finding in brief.findings]
+    kept_verdicts = [_judge_status(finding, judge, llm, stats=condensed_stats) for finding in brief.findings]
     dropped_by_verifier = sum(1 for status in post_verdicts if status != "supported")
 
     citation = citation_validity(brief.findings, local_records)

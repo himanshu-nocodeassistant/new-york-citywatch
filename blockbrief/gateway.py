@@ -36,6 +36,8 @@ DATASETS = {
 }
 
 ZIP_FIELDS = {"311": "incident_zip", "DOB": "zip_code", "HPD": "zip"}
+BOROUGH_FIELDS = {"311": "borough", "DOB": "borough", "HPD": "boro"}
+LABEL_FIELDS = {"311": "complaint_type", "DOB": "permit_type", "HPD": "class"}
 
 BOROUGH_NAME_TO_ABBR = {
     "MANHATTAN": "MN",
@@ -92,7 +94,10 @@ def fetch(dataset: str, filters: dict | None = None, transport=None, app_token: 
     ``filters`` currently supports:
       - ``since``: ISO date lower bound (inclusive) on the dataset's
         created-date column — the incremental sync cutoff;
+      - ``until``: ISO date upper bound (exclusive) on the same column —
+        the eval-block window end;
       - ``zip``: exact ZIP filter, pushed into the SoQL ``$where`` clause.
+      - ``borough``: exact borough-name filter (e.g. ``BROOKLYN``).
 
     The cutoff day is inclusive so a re-run re-fetches that day's rows and is
     idempotent under upsert semantics. **Bound your pulls**: combine ``zip``
@@ -105,13 +110,53 @@ def fetch(dataset: str, filters: dict | None = None, transport=None, app_token: 
     spec = _spec(dataset)
     filters = dict(filters or {})
     since = filters.pop("since", None)
-    where = _where_clause(dataset, spec, filters, since)
+    until = filters.pop("until", None)
+    where = _where_clause(dataset, spec, filters, since, until)
     transport = transport or SocrataTransport(app_token=app_token)
     raw_rows = _fetch_all(transport, spec, where, page_size, sleep=_sleep)
     if since:
         raw_rows = [r for r in raw_rows if _date_only(r.get(spec["date_field"])) >= _date_only(since)]
+    if until:
+        raw_rows = [r for r in raw_rows if _date_only(r.get(spec["date_field"])) < _date_only(until)]
     records = [_normalize(dataset, row) for row in raw_rows]
     return records
+
+
+def fetch_aggregate(
+    dataset: str,
+    filters: dict | None = None,
+    transport=None,
+    app_token: str | None = None,
+    _sleep=time.sleep,
+) -> dict:
+    """Count records per canonical label for a window/borough, server-side.
+
+    Uses SODA ``$select=<label_field>,count(*)`` + ``$group=<label_field>`` so
+    only the grouped counts cross the wire (hundreds of rows instead of a full
+    borough window) — this is how the Day 6 writer computes real borough
+    baselines at ingest. Keys are the canonical labels ``_normalize`` produces
+    (HPD classes map to ``CLASS X VIOLATION``). Supports the same filters as
+    :func:`fetch`, plus ``borough`` and ``until``.
+    """
+    spec = _spec(dataset)
+    filters = dict(filters or {})
+    since = filters.pop("since", None)
+    until = filters.pop("until", None)
+    where = _where_clause(dataset, spec, filters, since, until)
+    label_field = LABEL_FIELDS[dataset]
+    params = {"$select": f"{label_field}, count(*)", "$group": label_field}
+    if where:
+        params["$where"] = where
+    transport = transport or SocrataTransport(app_token=app_token)
+    rows = _get_with_retry(transport, f"{BASE_URL}/{spec['id']}.json", params, sleep=_sleep)
+    counts: dict[str, int] = {}
+    for row in rows:
+        value = _text(row.get(label_field))
+        if not value:
+            continue
+        label = _normalize_label(dataset, value)
+        counts[label] = counts.get(label, 0) + _count_value(row)
+    return counts
 
 
 def _spec(dataset: str) -> dict:
@@ -176,13 +221,18 @@ def _row_signature(row: dict) -> str:
     return row.get(":id") or json.dumps(row, sort_keys=True)
 
 
-def _where_clause(dataset: str, spec: dict, filters: dict, since: str | None) -> str:
+def _where_clause(dataset: str, spec: dict, filters: dict, since: str | None = None, until: str | None = None) -> str:
     clauses = []
     if since:
         clauses.append(f"{spec['date_field']} >= '{since}T00:00:00'")
+    if until:
+        clauses.append(f"{spec['date_field']} < '{until}T00:00:00'")
     zip_code = filters.get("zip")
     if zip_code:
         clauses.append(f"{ZIP_FIELDS[dataset]} = '{zip_code}'")
+    borough = filters.get("borough")
+    if borough:
+        clauses.append(f"{BOROUGH_FIELDS[dataset]} = '{borough}'")
     return " AND ".join(clauses)
 
 
@@ -291,6 +341,23 @@ def _text(value) -> str:
     if value is None:
         return ""
     return str(value).strip()
+
+
+def _normalize_label(dataset: str, value: str) -> str:
+    """Aggregate keys must match the labels ``_normalize`` produces per dataset."""
+    if dataset == "HPD":
+        return f"CLASS {value} VIOLATION" if value else ""
+    return value
+
+
+def _count_value(row: dict) -> int:
+    for key, value in row.items():
+        if key.lower().startswith("count"):
+            try:
+                return int(value)
+            except (TypeError, ValueError):
+                return 0
+    return 0
 
 
 class SocrataTransport:

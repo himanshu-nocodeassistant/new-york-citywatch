@@ -39,6 +39,49 @@ def window_bounds(snapshot_date: str, months: int) -> tuple[str, str]:
     return (_shift_month_start(snapshot_date, -months), _shift_month_start(snapshot_date, 0))
 
 
+def condense_stats(stats: dict, max_labels: int = 20) -> dict:
+    """Structure-preserving trim of the stats table for LLM contexts.
+
+    The full table stays in the rendered report; the composer/judge context
+    gets the top ``max_labels`` 12-month labels across windows and the
+    baseline table, so real borough baselines (182 labels) don't exhaust the
+    token budget. For small sets the output is identical to the input.
+    """
+    kept = _top_labels(stats.get("windows", {}).get("12m", {}).get("by_label", {}), max_labels)
+    condensed = dict(stats)
+    condensed["windows"] = {
+        name: _trim_window(window, kept)
+        for name, window in stats.get("windows", {}).items()
+    }
+    baseline = stats.get("baseline")
+    if baseline:
+        condensed["baseline"] = {
+            **baseline,
+            "by_label": {
+                key: value
+                for key, value in baseline.get("by_label", {}).items()
+                if key.split(":", 1)[1] in kept
+            },
+        }
+    return condensed
+
+
+def _top_labels(by_label: dict, max_labels: int) -> set[str]:
+    ranked = sorted(by_label.items(), key=lambda item: -item[1])[:max_labels]
+    return {label for label, _ in ranked}
+
+
+def _trim_window(window: dict, kept: set[str]) -> dict:
+    if not window:
+        return window
+    return {
+        **window,
+        "by_label": {
+            label: count for label, count in window.get("by_label", {}).items() if label in kept
+        },
+    }
+
+
 def _build(records: list[dict], snapshot_date: str, manifest: dict, borough: str) -> dict:
     window_3m = _in_window(records, snapshot_date, months=3)
     window_6m = _in_window(records, snapshot_date, months=6)

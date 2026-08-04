@@ -393,24 +393,44 @@ class FixtureSocrata:
         rows = json.loads((ROOT / "fixtures" / "socrata" / f"{dataset_id}.json").read_text())
         where = params.get("$where", "")
         rows = [row for row in rows if _matches_where(row, where)]
+        if "$group" in params:
+            return _group_rows(params.get("$select", ""), params["$group"], rows)
         limit = int(params.get("$limit", 1000))
         offset = int(params.get("$offset", 0))
         return rows[offset : offset + limit]
 
 
 def _matches_where(row: dict, where: str) -> bool:
-    """Apply the simple clauses the gateway generates: ``field >= 'x'`` and ``field = 'y'``."""
-    for field, operator, value in re.findall(r"(\w+)\s*(>=|=)\s*'([^']*)'", where or ""):
+    """Apply the simple clauses the gateway generates: >=, <, and equality."""
+    for field, operator, value in re.findall(r"(\w+)\s*(>=|=|<)\s*'([^']*)'", where or ""):
         actual = row.get(field)
         if actual is None:
             return False
         if operator == ">=":
             if not (str(actual) >= value):
                 return False
+        elif operator == "<":
+            if not (str(actual) < value):
+                return False
         elif operator == "=":
             if not (str(actual) == value):
                 return False
     return True
+
+
+def _group_rows(select: str, group: str, rows: list[dict]) -> list[dict]:
+    """Simulate SODA ``$select=<field>,count(*)`` + ``$group=<field>``."""
+    group_fields = [field.strip() for field in group.split(",") if field.strip()]
+    buckets: dict[tuple, int] = {}
+    for row in rows:
+        key = tuple(row.get(field) for field in group_fields)
+        buckets[key] = buckets.get(key, 0) + 1
+    out = []
+    for key, count in sorted(buckets.items(), key=lambda item: str(item[0])):
+        entry = dict(zip(group_fields, key))
+        entry["count"] = count
+        out.append(entry)
+    return out
 
 
 class FlakySocrata:

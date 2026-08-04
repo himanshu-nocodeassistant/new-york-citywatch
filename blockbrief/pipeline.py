@@ -42,29 +42,36 @@ def build_context(
     local_records = location.records_for(place_key, records)
 
     snapshot_table = stats.snapshot_stats(place_key, manifest_path)
-    if corpus_path:
-        evidence = corpus.search(corpus_path, k=20, place_key=place_key)
-    else:
-        evidence = retriever.retrieve(local_records, k=20)
+    context_stats = stats.condense_stats(snapshot_table)
     # Findings are bounded by coverage: rows with missing dates or dates in the
     # partial snapshot month stay in stats totals but are never handed to the
     # composer as citable evidence (guardrail 10 — claims are bounded by the
     # completed-month windows the stats report).
     window_start, window_end = stats.window_bounds(manifest["snapshot_date"], months=12)
-    evidence = [
-        r
-        for r in evidence
-        if r.get("created_date") and window_start <= r["created_date"] < window_end
-    ]
+    if corpus_path:
+        evidence = corpus.search(
+            corpus_path,
+            k=10,
+            place_key=place_key,
+            since=window_start,
+            until=window_end,
+        )
+    else:
+        window_eligible = [
+            r
+            for r in local_records
+            if r.get("created_date") and window_start <= r["created_date"] < window_end
+        ]
+        evidence = retriever.retrieve_for_stats(window_eligible, context_stats, k=10)
     context = {
         "place": {"zip_code": place_key.zip_code, "community_district": place_key.community_district},
         "snapshot": {
             "snapshot_date": manifest["snapshot_date"],
             "version": manifest["version"],
             "model_version": manifest.get("model_version"),
-            "label_rank": label_rank_scores(snapshot_table),
+            "label_rank": label_rank_scores(context_stats),
         },
-        "stats": snapshot_table,
+        "stats": context_stats,
         "evidence": evidence,
     }
     return context, records, local_records, snapshot_table
@@ -113,7 +120,7 @@ def build_brief(
     # citation strength) and cap before any judge call: the composer may return
     # more than the budget, but the verifier never spends more than 8 calls.
     for finding in rank_findings(composed.findings, snapshot_table, local_records, k=max_findings):
-        verdict = verify(finding, local_records, llm, stats=snapshot_table)
+        verdict = verify(finding, local_records, llm, stats=context["stats"])
         verdicts[id(finding)] = verdict.status
         if verdict.status == "supported":
             kept_findings.append(finding)

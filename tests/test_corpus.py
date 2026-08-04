@@ -57,6 +57,12 @@ class CorpusSearchTests(unittest.TestCase):
         self.assertEqual(len(rows), 8)
         self.assertTrue(all(r["dataset"] == "311" for r in rows))
 
+    def test_search_supports_window_bounds(self):
+        rows = corpus.search(self.db, since="2026-05-01", until="2026-06-01")
+
+        self.assertEqual(len(rows), 3)
+        self.assertTrue(all("2026-05-01" <= r["created_date"] < "2026-06-01" for r in rows))
+
     def test_place_key_scoping_filters_zip_and_cd(self):
         rows = corpus.search(self.db, place_key=PlaceKey(zip_code="11217", community_district="BK06"))
 

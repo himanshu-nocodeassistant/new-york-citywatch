@@ -42,10 +42,17 @@ def main(argv=None) -> int:
     parser.add_argument("--golden-set", default=evalmod.DEFAULT_GOLDEN_SET)
     parser.add_argument("--results-dir", default=evalmod.DEFAULT_RESULTS_DIR)
     parser.add_argument("--limit", type=int, default=None, help="run only the first N golden blocks")
+    parser.add_argument("--data-dir", default=None, help="resolve block manifests under <dir>/<block_id>/manifest.json (real ingested snapshots)")
     args = parser.parse_args(argv)
 
     load_env()
     golden = evalmod.load_golden_set(args.golden_set)
+    if args.mode == "offline" and any(not block.get("llm_fixture") for block in golden):
+        print("offline mode needs pinned llm_fixture responses per block; use eval/golden_set.json", file=sys.stderr)
+        return 2
+    if args.data_dir:
+        for block in golden:
+            block["manifest"] = f"{args.data_dir.rstrip('/')}/{block['id']}/manifest.json"
     if args.mode == "offline":
         llm = _fixture_llm()
         judge = lambda finding: "supported"

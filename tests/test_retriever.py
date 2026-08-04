@@ -10,7 +10,7 @@ filters inside the pipeline).
 
 import unittest
 
-from blockbrief.retriever import retrieve
+from blockbrief.retriever import retrieve, retrieve_for_stats
 
 RECORDS = [
     {"dataset": "311", "record_type": "complaint", "label": "HEAT/HOT WATER", "description": "Heat and hot water not working in apartment building", "created_date": "2026-06-01", "row_id": "r1", "url": "u1"},
@@ -51,3 +51,38 @@ class RetrieveTests(unittest.TestCase):
 
     def test_rows_with_missing_dates_rank_last(self):
         self.assertEqual(_ids(retrieve(RECORDS, k=6))[-1], "r6")
+
+    def test_label_filter_selects_only_that_label(self):
+        self.assertEqual(_ids(retrieve(RECORDS, label="RODENT")), ["r2"])
+
+
+class StatsAwareRetrievalTests(unittest.TestCase):
+    def setUp(self):
+        self.stats = {
+            "windows": {
+                "12m": {
+                    "by_label": {
+                        "HEAT/HOT WATER": 2,
+                        "RODENT": 1,
+                        "HEAT/HOT WATER VIOLATION": 1,
+                        "ALTERATION PERMIT": 1,
+                    }
+                }
+            }
+        }
+
+    def test_retrieve_for_stats_covers_top_labels_and_datasets(self):
+        rows = retrieve_for_stats(RECORDS, self.stats, k=6)
+
+        self.assertEqual(len(rows), 5)  # r6 (missing date) is not in the top labels
+        self.assertEqual(
+            {r["label"] for r in rows},
+            {"HEAT/HOT WATER", "RODENT", "HEAT/HOT WATER VIOLATION", "ALTERATION PERMIT"},
+        )
+        self.assertEqual({r["dataset"] for r in rows}, {"311", "HPD", "DOB"})
+
+    def test_retrieve_for_stats_caps_at_k_without_duplicates(self):
+        rows = retrieve_for_stats(RECORDS, self.stats, k=3)
+
+        self.assertLessEqual(len(rows), 3)
+        self.assertEqual(len({(r["dataset"], r["row_id"]) for r in rows}), len(rows))

@@ -223,3 +223,15 @@ class CorpusBackedBriefTests(unittest.TestCase):
 
         self.assertGreaterEqual(len(brief.findings), 3)
         self.assertTrue(_citations_resolve(brief, RICH_RECORDS))
+
+
+class WindowScopedEvidenceTests(unittest.TestCase):
+    def test_evidence_excludes_partial_month_and_undated_rows_before_top_k(self):
+        llm = FakeLlm(compose_response=QUIET_COMPOSE)
+        generate_brief(PlaceKey(zip_code="10001", community_district="MN04"), EDGE_MANIFEST, llm)
+
+        evidence = llm.last_context["evidence"]
+        self.assertTrue(evidence)
+        self.assertTrue(all(r["created_date"] < "2026-07-01" for r in evidence))
+        self.assertNotIn("311-E3", {r["row_id"] for r in evidence})  # partial-month row
+        self.assertNotIn("311-E2", {r["row_id"] for r in evidence})  # undated row

@@ -118,6 +118,27 @@ class OpenAILlmTests(unittest.TestCase):
         with self.assertRaises(LLMError):
             client.compose_brief({})
 
+    def test_rate_limit_is_retried_with_backoff(self):
+        class Flaky429:
+            def __init__(self):
+                self.calls = 0
+
+            def chat_completion(self, *args, **kwargs):
+                self.calls += 1
+                if self.calls == 1:
+                    from blockbrief.llm import LLMHTTPError
+
+                    raise LLMHTTPError(429, "rate limited", retry_after=2)
+                return _completion('{"summary": "s", "snapshot_refs": [], "findings": [], "caveats": []}')
+
+        transport = Flaky429()
+        client = OpenAILlm(api_key="test-key", transport=transport, sleep=lambda seconds: None)
+
+        parsed = client.compose_brief({})
+
+        self.assertEqual(parsed["summary"], "s")
+        self.assertEqual(transport.calls, 2)
+
 
 class HttpPostTransportTests(unittest.TestCase):
     def test_request_url_and_headers_are_built_from_config(self):

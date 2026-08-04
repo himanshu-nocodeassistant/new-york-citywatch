@@ -56,6 +56,17 @@ never allowed in findings — put it in caveats.
 Confidence example: a heat claim citing two 311 rows is MODERATE (one stream); \
 the same claim citing one 311 row and one HPD row is STRONG (two streams). A \
 claim citing only DOB rows is never Strong. When in doubt, use Moderate.
+
+Hard rules for findings:
+- NEVER omit evidence_refs — a finding without at least one evidence_ref is invalid.
+- Cite ONLY rows that exist in the evidence list, copying dataset, row_id, url, \
+snippet, and date exactly.
+- Every number in a claim must be EXACTLY the number in the stats table for that \
+label and window (no rounding, no approximation). If you cannot verify the exact \
+number, describe the pattern qualitatively (e.g. "the most common complaint type") \
+without stating a number.
+- The cited snippet must be about the same subject as the claim: a claim about \
+violations must cite a violation row, a claim about heat must cite a heat row.
 - "caveats": array of strings.
 
 Order findings by the label_rank scores in the snapshot metadata when present \
@@ -98,6 +109,15 @@ class LLMError(Exception):
     """The LLM boundary failed (transport, parsing, or invalid verdict)."""
 
 
+class LLMHTTPError(LLMError):
+    """A retryable (or not) HTTP error from the LLM endpoint, with Retry-After."""
+
+    def __init__(self, status: int, message: str, retry_after: float | None = None):
+        super().__init__(f"LLM HTTP {status}: {message[:200]}")
+        self.status = status
+        self.retry_after = retry_after
+
+
 class HttpPostTransport:
     """HTTP boundary: one call shape (chat completions), injectable in tests."""
 
@@ -125,7 +145,7 @@ class HttpPostTransport:
                 return json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", "replace")[:300]
-            raise LLMError(f"LLM HTTP {exc.code}: {detail}") from exc
+            raise LLMHTTPError(exc.code, detail, _retry_after_from_llm(exc, detail)) from exc
 
     def _urlopen(self, request):
         return urllib.request.urlopen(request, timeout=self.timeout)
@@ -142,6 +162,7 @@ class OpenAILlm:
         transport=None,
         json_mode: bool = True,
         clock=time.monotonic,
+        sleep=time.sleep,
     ):
         self.api_key = api_key or os.environ.get("OPENAI_API_KEY")
         if not self.api_key:
@@ -153,6 +174,7 @@ class OpenAILlm:
         self.transport = transport or HttpPostTransport(api_key=self.api_key, base_url=base_url or env_or("LLM_BASE_URL", DEFAULT_BASE_URL))
         self.json_mode = json_mode and env_or("LLM_JSON_MODE", "on") != "off"
         self._clock = clock
+        self._sleep = sleep
         self.usage = {
             "composer_calls": 0,
             "judge_calls": 0,
@@ -183,17 +205,27 @@ class OpenAILlm:
 
     def _chat(self, messages: list[dict], kind: str) -> dict:
         started = self._clock()
-        try:
-            data = self.transport.chat_completion(
-                self.model,
-                messages,
-                temperature=0,
-                response_format={"type": "json_object"} if self.json_mode else None,
-            )
-        except LLMError:
-            raise
-        except Exception as exc:
-            raise LLMError(f"{kind} request failed: {exc}") from exc
+        last_error = None
+        for attempt in range(3):
+            try:
+                data = self.transport.chat_completion(
+                    self.model,
+                    messages,
+                    temperature=0,
+                    response_format={"type": "json_object"} if self.json_mode else None,
+                )
+                break
+            except LLMHTTPError as exc:
+                if exc.status != 429 or attempt == 2:
+                    raise
+                last_error = exc
+            except LLMError:
+                raise
+            except Exception as exc:
+                raise LLMError(f"{kind} request failed: {exc}") from exc
+            self._sleep(min(max(last_error.retry_after or 2**attempt, 1), 60))
+        else:
+            raise last_error
         self.usage["seconds"] += self._clock() - started
         self.usage["composer_calls" if kind == "composer" else "judge_calls"] += 1
         usage = (data or {}).get("usage") or {}
@@ -235,3 +267,17 @@ def _parse_json(content: str, kind: str) -> dict:
     if not isinstance(parsed, dict):
         raise LLMError(f"{kind} response JSON must be an object")
     return parsed
+
+
+def _retry_after_from_llm(exc: urllib.error.HTTPError, detail: str) -> float | None:
+    """Retry-After header, else the 'try again in Ns' hint OpenAI sends in the body."""
+    header = exc.headers.get("Retry-After") if exc.headers else None
+    if header:
+        try:
+            return float(header)
+        except ValueError:
+            pass
+    import re
+
+    match = re.search(r"in ([\d.]+)s", detail)
+    return float(match.group(1)) if match else None

@@ -157,6 +157,60 @@ class GatewayBoundingTests(unittest.TestCase):
         self.assertIn("created_date >= '2026-05-01T00:00:00'", where)
         self.assertIn("incident_zip = '11217'", where)
 
+    def test_fetch_supports_until_and_borough_filters(self):
+        gateway.fetch("311", {"since": "2026-01-01", "until": "2026-07-01", "borough": "BROOKLYN"}, transport=self.socrata)
+
+        where = self.socrata.requests[0]["params"]["$where"]
+        self.assertIn("created_date >= '2026-01-01T00:00:00'", where)
+        self.assertIn("created_date < '2026-07-01T00:00:00'", where)
+        self.assertIn("borough = 'BROOKLYN'", where)
+
+    def test_fetch_with_until_filters_rows_client_side_too(self):
+        records = gateway.fetch("311", {"until": "2026-05-01"}, transport=self.socrata)
+
+        self.assertTrue(all(r["created_date"] < "2026-05-01" for r in records))
+
+
+class GatewayAggregateTests(unittest.TestCase):
+    def setUp(self):
+        self.socrata = FixtureSocrata()
+
+    def test_fetch_aggregate_311_returns_label_counts_for_window(self):
+        counts = gateway.fetch_aggregate(
+            "311",
+            {"since": "2026-01-01", "until": "2026-07-01", "borough": "BROOKLYN"},
+            transport=self.socrata,
+        )
+
+        self.assertEqual(counts, {"HEAT/HOT WATER": 2, "RODENT": 1})
+
+    def test_fetch_aggregate_respects_window_bounds(self):
+        counts = gateway.fetch_aggregate(
+            "311",
+            {"since": "2026-05-01", "until": "2026-07-01", "borough": "BROOKLYN"},
+            transport=self.socrata,
+        )
+
+        self.assertEqual(counts, {"HEAT/HOT WATER": 1})
+
+    def test_fetch_aggregate_pushes_group_and_window_to_soql(self):
+        gateway.fetch_aggregate("311", {"since": "2026-01-01", "until": "2026-07-01", "borough": "BROOKLYN"}, transport=self.socrata)
+
+        params = self.socrata.requests[0]["params"]
+        self.assertIn("count(*)", params["$select"])
+        self.assertIn("complaint_type", params["$group"])
+        self.assertIn("borough = 'BROOKLYN'", params["$where"])
+
+    def test_fetch_aggregate_hpd_maps_class_to_normalized_label(self):
+        counts = gateway.fetch_aggregate("HPD", {"since": "2026-01-01", "borough": "BROOKLYN"}, transport=self.socrata)
+
+        self.assertEqual(counts, {"CLASS C VIOLATION": 1, "CLASS B VIOLATION": 1})
+
+    def test_fetch_aggregate_dob_groups_by_permit_type(self):
+        counts = gateway.fetch_aggregate("DOB", {"since": "2026-01-01", "borough": "BROOKLYN"}, transport=self.socrata)
+
+        self.assertEqual(counts, {"DM": 1, "ALT": 1})
+
 
 class SocrataTransportTests(unittest.TestCase):
     def test_transport_parses_success_body(self):
