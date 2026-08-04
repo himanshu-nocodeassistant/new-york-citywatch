@@ -32,6 +32,8 @@ def generate_brief(place_key: PlaceKey, manifest_path: str, llm) -> Brief:
         return Brief(
             place_key=place_key,
             snapshot_manifest=manifest["snapshot_date"],
+            snapshot_version=manifest.get("version", ""),
+            model_version=manifest.get("model_version", ""),
             summary="",
             snapshot_table=snapshot_table,
             findings=[],
@@ -55,6 +57,8 @@ def generate_brief(place_key: PlaceKey, manifest_path: str, llm) -> Brief:
     return Brief(
         place_key=place_key,
         snapshot_manifest=manifest["snapshot_date"],
+        snapshot_version=manifest.get("version", ""),
+        model_version=manifest.get("model_version", ""),
         summary=composed.summary,
         snapshot_table=snapshot_table,
         findings=kept_findings,

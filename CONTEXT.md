@@ -6,7 +6,7 @@ See [PRD.md](PRD.md) for the full spec (Draft v3).
 
 ## Current status (2026-08-04)
 
-First TDD vertical slice complete; **Days 1–4 are now done** (52/52 tests
+First TDD vertical slice complete; **Days 1–5 are now done** (60/60 tests
 green). Real Socrata ingestion lives behind the Data Gateway (311 `erm2-nwe9`,
 DOB `ipu4-2q9a`, HPD `wvxf-dwi5`) with incremental sync by created date;
 the **Location Resolver** validates place keys and handles ZIPs spanning
@@ -14,8 +14,12 @@ multiple community districts; the **Stats Engine** computes calendar-window
 aggregates (3/6/12 months + previous 12 months), a monthly trend, and
 borough-baseline expected counts and lift; the **Evidence Retriever**
 filters and ranks top-K rows by recency; the **Brief Composer** enforces the
-strict-JSON contract and refuses malformed output. Next slice: **Day 5 —
-Verifier + Report Renderer**. See PRD §0 for the build-plan progress.
+strict-JSON contract and refuses malformed output; the **Verifier** enforces
+the Strong-tier rule (≥ 2 independent evidence streams); and
+`render(brief)` emits escaped HTML with header metadata, human-readable
+source links, the standing coverage caveat, and a deterministic
+what-changed diff. Next slice: **Day 6 — Eval harness**. See PRD §0 for the
+build-plan progress.
 
 ## Day 3 notes (Location Resolver + borough baselines)
 
@@ -75,6 +79,22 @@ Verifier + Report Renderer**. See PRD §0 for the build-plan progress.
   credentials), SQLite FTS5 corpus indexer (Day 6), and the full
   multi-factor ranking rubric (Day 6, with eval).
 
+## Day 5 notes (Verifier + Report Renderer)
+
+- The verifier now enforces the Strong-tier rule: `Strong` requires ≥ 2
+  independent evidence streams (distinct datasets), else `rejected`
+  (`tests/test_verifier.py`). Ref resolution and confidence-tier checks
+  happen in code; entailment remains at the judge boundary.
+- `Brief` carries `snapshot_version` and `model_version` (from the manifest)
+  so the rendered header can date/version itself; the pipeline populates
+  both.
+- `render(brief) -> HTML` (new seam, `tests/test_renderer.py`): header
+  (ZIP + borough CD + snapshot date + versions), summary, deterministic
+  snapshot table, ranked findings with human-readable Socrata row-view
+  links, what-changed diff (12m vs previous 12m from stats), caveats, and
+  sources. The standing coverage caveat is always appended when missing,
+  and all content is HTML-escaped. Markdown variant deferred (PRD §0).
+
 ## Domain vocabulary
 
 - **place key** — ZIP + community district (+ bounding box); the canonical input to retrieval and stats.
@@ -91,6 +111,7 @@ Verifier + Report Renderer**. See PRD §0 for the build-plan progress.
 3. **Data Gateway (Day 1–2 slice):** `fetch(dataset, filters) -> records` — SoQL filters, pagination, incremental sync, and schema normalization, tested against fixture Socrata responses (one per endpoint).
 4. **Location Resolver (Day 3 slice):** `place_key(zip, community_district) -> PlaceKey` — format/range validation and spanning-ZIP edge cases, tested against pinned reference geography (a pure public interface, like the gateway).
 5. **Evidence Retriever (Day 4 slice):** `retrieve(records, k, topic, dataset, record_type, since) -> rows` — structured filters, topic match, recency ranking, top-K, provenance preserved (a pure public interface).
+6. **Report Renderer (Day 5 slice):** `render(brief) -> HTML` — header metadata, human-readable source links on every finding, standing coverage caveat, HTML escaping, deterministic what-changed diff (a pure public interface).
 
 Tests live only at these seams. No module-internal tests, no private-method tests, no database-side assertions.
 

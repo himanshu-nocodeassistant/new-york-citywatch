@@ -6,12 +6,12 @@
 
 ## 0. Current Status & Resume Point
 
-**As of 2026-08-04.** Repo scaffolded; the first TDD vertical slice is complete and green, and Days 1–4 are done: **real Socrata ingestion behind the Data Gateway**, written test-first at the gateway seam; the **Location Resolver** (place-key validation + spanning ZIPs); the **Stats Engine with borough baselines** (calendar-window aggregates, monthly trend, expected counts and lift vs. pinned borough baselines); the **Evidence Retriever** (structured filters + topic match + recency, top-K); and the **Brief Composer** (strict-JSON validation, retrieval-only context, malformed output refused as a caveated brief). **52/52 tests passing** (10 at the original two seams + 11 at the gateway seam + 11 at the resolver seam + 8 at the retriever seam + 12 at the brief seam, including hand-checked stats, spanning-ZIP isolation, zero-record blocks, missing created dates, partial snapshot months, un-baselined labels, missing-baseline refusal, context gating, and invalid-composer-response handling). Run with `python3 -m unittest discover -s tests -t .`.
+**As of 2026-08-04.** Repo scaffolded; the first TDD vertical slice is complete and green, and Days 1–5 are done: **real Socrata ingestion behind the Data Gateway**, written test-first at the gateway seam; the **Location Resolver** (place-key validation + spanning ZIPs); the **Stats Engine with borough baselines** (calendar-window aggregates, monthly trend, expected counts and lift vs. pinned borough baselines); the **Evidence Retriever** (structured filters + topic match + recency, top-K); the **Brief Composer** (strict-JSON validation, retrieval-only context, malformed output refused as a caveated brief); the **Verifier** (citation resolution + confidence-tier rules including Strong ≥ 2 independent streams); and the **Report Renderer** (escaped HTML with header metadata, human-readable source links, standing coverage caveat, deterministic what-changed diff). **60/60 tests passing** across the brief-generation, verifier, gateway, resolver, retriever, and renderer seams. Run with `python3 -m unittest discover -s tests -t .`.
 
 **What exists:**
 
-- `blockbrief/` package: `brief` (domain types), `location` (resolver: place-key validation, spanning ZIPs, membership) + `location_reference.json` (pinned NYC geography), `gateway` (Socrata adapters for 311/DOB/HPD with SoQL filters, pagination, app token, incremental sync, and canonical schema normalization — verified live), `stats` (calendar-window aggregates + borough baselines), `retriever` (structured filters + topic match + recency, top-K), `composer` (strict-JSON validation of `summary`/`snapshot_refs`/`findings`/`caveats`; `ComposerError` on malformed output; real client wiring pending credentials), `verifier` (code citation resolution + judge entailment + quote-overlap fallback), `pipeline` (`generate_brief`).
-- `tests/`: 52 tests across the confirmed seams — rich-block brief, quiet-block brief, hand-checked stats (rich + quiet), spanning-ZIP isolation, stats edge cases (zero-record block, missing dates, partial snapshot month, un-baselined labels, missing-baseline refusal), composer context gating + invalid-response handling, verifier categories, the Evidence Retriever, the Location Resolver (`place_key`), and the Data Gateway (`fetch`).
+- `blockbrief/` package: `brief` (domain types, now carrying snapshot/model version), `location` (resolver: place-key validation, spanning ZIPs, membership) + `location_reference.json` (pinned NYC geography), `gateway` (Socrata adapters for 311/DOB/HPD with SoQL filters, pagination, app token, incremental sync, and canonical schema normalization — verified live), `stats` (calendar-window aggregates + borough baselines), `retriever` (structured filters + topic match + recency, top-K), `composer` (strict-JSON validation of `summary`/`snapshot_refs`/`findings`/`caveats`; `ComposerError` on malformed output; real client wiring pending credentials), `verifier` (code citation resolution + confidence-tier rules + judge entailment + quote-overlap fallback), `render` (HTML report with header metadata, source links, standing coverage caveat, what-changed diff), `pipeline` (`generate_brief`).
+- `tests/`: 60 tests across the confirmed seams — rich-block brief, quiet-block brief, hand-checked stats (rich + quiet), spanning-ZIP isolation, stats edge cases (zero-record block, missing dates, partial snapshot month, un-baselined labels, missing-baseline refusal), composer context gating + invalid-response handling, verifier categories + Strong-tier rule, the Evidence Retriever, the Report Renderer, the Location Resolver (`place_key`), and the Data Gateway (`fetch`).
 - `fixtures/`: rich-block + quiet-block + spanning-block + edge-block JSONL snapshots and manifests (with pinned borough baselines), an empty-block manifest (zero source rows), and a no-baseline manifest; raw Socrata responses per endpoint (`fixtures/socrata/`); `FakeLlm` + `FixtureSocrata` doubles in `tests/support.py`.
 - `CONTEXT.md`: domain vocabulary, confirmed seams, mocking policy, test command.
 
@@ -22,11 +22,11 @@
 | 1–2 | Data Gateway (311/DOB/HPD) + fixtures | **Complete**: Socrata adapters, incremental sync by created date (DOB: bounded subset re-pull via `dobrundate`), canonical schema, gateway-seam tests |
 | 3 | Location Resolver + Stats Engine (baselines) | **Complete**: resolver validation + spanning ZIPs; stats with 3/6/12-month windows, monthly trend, and borough baselines matching hand-checked queries |
 | 4 | Retriever + Composer | **Complete** (contract): structured-filter + topic retriever at its own seam; composer strict-JSON validation + retrieval-only context at the brief seam; real LLM client wiring deferred pending API credentials (see known gaps) |
-| 5 | Verifier + Report Renderer | Partial: verifier green at its seam; renderer not built |
+| 5 | Verifier + Report Renderer | **Complete**: verifier green + Strong-tier rule; HTML renderer at its own seam (Markdown variant deferred) |
 | 6 | Eval harness (golden set + metric scripts) | Not started |
 | 7 | Manual audit + README with measured numbers | Not started |
 
-**Resume from:** Day 5 — **Verifier + Report Renderer** (verifier is green at its seam; the HTML renderer with filtered-view source links is not built). Then Days 6–7 in order. The snapshot-manifest writer for fetched Socrata data lands with the Day 6 eval-block ingestion script.
+**Resume from:** Day 6 — **Eval harness** (8–10 golden blocks, metric scripts, regression gate; snapshot-manifest writer for fetched Socrata data lands with the eval-block ingestion script). Then Day 7 (manual audit + README with measured numbers).
 
 ### Gap close-out (Day 3, 2026-08-04) — fixed
 
@@ -67,9 +67,10 @@ tests green; each item is pinned by a fixture spec at the brief seam):
   at ZIP+CD granularity with no unit-level fields, counts of 1–2 are not
   identifying. Suppression becomes mandatory when tax-block (BBL)
   granularity lands in Phase 1.
-- **Real LLM client wiring.** The composer contract is complete and
-  fixture-tested, but no live client is wired: production needs one call at
-  temperature 0 with strict JSON, behind the injected `llm` boundary, once
+- **Real LLM client wiring.** The composer and verifier contracts are
+  complete and fixture-tested, but no live client is wired: production needs
+  one composer call at temperature 0 with strict JSON plus one entailment
+  judge call per finding (cap 8), behind the injected `llm` boundary, once
   API credentials are available. Cost/latency exit metrics are unmeasured
   until then.
 - **SQLite FTS5 corpus indexer.** Retrieval is deterministic in-memory
@@ -79,6 +80,9 @@ tests green; each item is pinned by a fixture spec at the brief seam):
   stream diversity, severity, citation strength) is specified but not yet
   computed; retrieval ranks by recency only, and the full rubric lands with
   the Day 6 eval harness.
+- **Markdown renderer variant.** `render(brief)` emits HTML; the Markdown
+  output variant from PRD section 10 is deferred (Phase 1 — HTML is the POC
+  deliverable).
 
 ---
 

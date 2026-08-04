@@ -19,6 +19,14 @@ def verify(finding: Finding, records: list[dict], llm) -> Verdict:
         if not _resolves(ref, records):
             return Verdict(status="ref_unresolved", reason=f"evidence ref {ref.dataset}:{ref.row_id} does not resolve")
 
+    if finding.confidence == "Strong":
+        datasets = {ref.dataset for ref in finding.evidence_refs}
+        if len(datasets) < 2:
+            return Verdict(
+                status="rejected",
+                reason="Strong confidence requires >= 2 independent evidence streams (distinct datasets)",
+            )
+
     judge = llm.judge_entailment(_finding_payload(finding))
     status = (judge or {}).get("status")
     if status not in VALID_JUDGE_STATUSES:

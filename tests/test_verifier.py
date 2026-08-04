@@ -64,6 +64,18 @@ class VerifierTests(unittest.TestCase):
         verdict = verify(_finding(confidence="Speculative"), self.records, FakeLlm())
         self.assertEqual(verdict.status, "rejected")
 
+    def test_strong_requires_two_independent_evidence_streams(self):
+        verdict = verify(_finding(confidence="Strong"), self.records, FakeLlm())
+        self.assertEqual(verdict.status, "rejected")
+
+    def test_strong_with_two_datasets_passes(self):
+        refs = [
+            _ref(dataset="311"),
+            _ref(dataset="HPD", row_id="HPD-1", snippet="Heat and hot water violation issued after inspection"),
+        ]
+        verdict = verify(_finding(confidence="Strong", refs=refs), self.records, FakeLlm())
+        self.assertEqual(verdict.status, "supported")
+
     def test_judge_failure_falls_back_to_quote_overlap(self):
         finding = _finding(claim="Heat and hot water not working in apartment building")
         verdict = verify(finding, self.records, FakeLlm(judge_status=None))

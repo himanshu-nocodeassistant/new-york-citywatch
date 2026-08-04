@@ -41,6 +41,10 @@ class Brief:
     findings: list[Finding]
     caveats: list[str]
     sources: list[EvidenceRef] = field(default_factory=list)
+    # Header metadata (PRD section 11): pinned at brief generation from the
+    # snapshot manifest so the rendered report can date and version itself.
+    snapshot_version: str = ""
+    model_version: str = ""
 
 
 @dataclass(frozen=True)
