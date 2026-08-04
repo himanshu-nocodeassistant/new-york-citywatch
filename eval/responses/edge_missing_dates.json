@@ -1,0 +1,46 @@
+{
+  "summary": "Two records fall inside the completed-month windows; rows without dates and the partial snapshot month are excluded from all comparisons.",
+  "snapshot_refs": [
+    {
+      "dataset": "311",
+      "row_id": "311-E1",
+      "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-E1",
+      "snippet": "Loud music from neighboring unit",
+      "date": "2026-06-02"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "One noise complaint falls inside the completed-month window.",
+      "evidence_refs": [
+        {
+          "dataset": "311",
+          "row_id": "311-E1",
+          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-E1",
+          "snippet": "Loud music from neighboring unit",
+          "date": "2026-06-02"
+        }
+      ],
+      "confidence": "Moderate",
+      "timeframe": "Jun 2026"
+    },
+    {
+      "claim": "A sign permit was issued in April 2026.",
+      "evidence_refs": [
+        {
+          "dataset": "DOB",
+          "row_id": "DOB-E1",
+          "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/1/DOB-E1",
+          "snippet": "Sign permit for storefront awning",
+          "date": "2026-04-20"
+        }
+      ],
+      "confidence": "Moderate",
+      "timeframe": "Apr 2026"
+    }
+  ],
+  "caveats": [
+    "Two records have missing or partial-month dates and are excluded from window comparisons.",
+    "Complaints reflect who complains, not who suffers; 311 volume is not ground truth."
+  ]
+}

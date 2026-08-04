@@ -1,0 +1,18 @@
+{
+  "snapshot_date": "2026-07-01",
+  "version": "fixture-documented-demolition-1",
+  "model_version": "pinned-test-model",
+  "source_files": ["../documented_demolition_block.jsonl"],
+  "place": {"housing_units": 1000},
+  "baselines": {
+    "window_months": 12,
+    "MN": {
+      "housing_units": 100000,
+      "datasets": {
+        "311": {"total": 8000, "by_label": {"HEAT/HOT WATER": 2000, "RODENT": 600, "NOISE": 2400}},
+        "DOB": {"total": 1500, "by_label": {"ALTERATION PERMIT": 500, "DEMOLITION PERMIT": 80}},
+        "HPD": {"total": 4000, "by_label": {"HEAT/HOT WATER VIOLATION": 1200, "MOLD VIOLATION": 500, "SELF-CLOSING DOOR VIOLATION": 700}}
+      }
+    }
+  }
+}

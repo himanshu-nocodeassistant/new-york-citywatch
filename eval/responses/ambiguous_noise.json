@@ -1,0 +1,32 @@
+{
+  "summary": "Noise complaints are frequent, but no permits or violations corroborate a specific cause, so the evidence supports only a single-stream observation.",
+  "snapshot_refs": [
+    {
+      "dataset": "311",
+      "row_id": "NOISE-1",
+      "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/NOISE-1",
+      "snippet": "Loud music from neighboring unit after midnight",
+      "date": "2026-06-10"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Noise complaints were the dominant record type in the last six months.",
+      "evidence_refs": [
+        {
+          "dataset": "311",
+          "row_id": "NOISE-1",
+          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/NOISE-1",
+          "snippet": "Loud music from neighboring unit after midnight",
+          "date": "2026-06-10"
+        }
+      ],
+      "confidence": "Moderate",
+      "timeframe": "Feb-Jun 2026"
+    }
+  ],
+  "caveats": [
+    "Noise complaints are a single evidence stream with no matching permits or violations, so no causal or multi-stream claims are warranted.",
+    "Complaints reflect who complains, not who suffers; 311 volume is not ground truth."
+  ]
+}

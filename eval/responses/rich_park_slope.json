@@ -1,0 +1,92 @@
+{
+  "summary": "Recurring heat and hot water complaints, matching housing-code violations, and a new demolition permit point to building-level disrepair on this block.",
+  "snapshot_refs": [
+    {
+      "dataset": "311",
+      "row_id": "311-1",
+      "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-1",
+      "snippet": "Heat and hot water not working in apartment building",
+      "date": "2026-06-01"
+    },
+    {
+      "dataset": "DOB",
+      "row_id": "DOB-2",
+      "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/1/DOB-2",
+      "snippet": "Demolition permit for vacant building",
+      "date": "2026-06-12"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Heat and hot water complaints recurred through spring 2026, with five complaints in six months.",
+      "evidence_refs": [
+        {
+          "dataset": "311",
+          "row_id": "311-1",
+          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-1",
+          "snippet": "Heat and hot water not working in apartment building",
+          "date": "2026-06-01"
+        },
+        {
+          "dataset": "HPD",
+          "row_id": "HPD-1",
+          "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/HPD-1",
+          "snippet": "Heat and hot water violation issued after inspection",
+          "date": "2026-05-02"
+        }
+      ],
+      "confidence": "Strong",
+      "timeframe": "Jan-Jun 2026"
+    },
+    {
+      "claim": "Rodent complaints were reported twice in spring 2026.",
+      "evidence_refs": [
+        {
+          "dataset": "311",
+          "row_id": "311-6",
+          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-6",
+          "snippet": "Rat sightings in the rear yard and basement",
+          "date": "2026-05-20"
+        }
+      ],
+      "confidence": "Moderate",
+      "timeframe": "Mar-May 2026"
+    },
+    {
+      "claim": "A demolition permit was issued for a vacant building in June 2026.",
+      "evidence_refs": [
+        {
+          "dataset": "DOB",
+          "row_id": "DOB-2",
+          "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/1/DOB-2",
+          "snippet": "Demolition permit for vacant building",
+          "date": "2026-06-12"
+        }
+      ],
+      "confidence": "Moderate",
+      "timeframe": "Jun 2026"
+    },
+    {
+      "claim": "Housing code violations include heat and moisture issues across multiple units.",
+      "evidence_refs": [
+        {
+          "dataset": "HPD",
+          "row_id": "HPD-1",
+          "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/HPD-1",
+          "snippet": "Heat and hot water violation issued after inspection",
+          "date": "2026-05-02"
+        },
+        {
+          "dataset": "HPD",
+          "row_id": "HPD-2",
+          "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/HPD-2",
+          "snippet": "Mold and water leakage violation in dwelling unit",
+          "date": "2026-04-11"
+        }
+      ],
+      "confidence": "Moderate",
+      "timeframe": "Apr-May 2026"
+    }
+  ],
+  "caveats": ["Complaints reflect who complains, not who suffers; 311 volume is not ground truth."]
+}

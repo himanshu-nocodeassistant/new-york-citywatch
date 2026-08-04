@@ -6,7 +6,22 @@
 
 ## 0. Current Status & Resume Point
 
-**As of 2026-08-04.** Repo scaffolded; the first TDD vertical slice is complete and green, and Days 1–5 are done, with the Data Gateway hardened and verified live: **real Socrata ingestion behind the Data Gateway**, written test-first at the gateway seam (status-aware errors, retry/backoff on 429/5xx honoring `Retry-After`, app token from env, client-side dedupe, bounded zip+since pulls — a live zip-bounded 311 pull returned rows while the unbounded date scan timed out); the **Location Resolver** (place-key validation + spanning ZIPs); the **Stats Engine with borough baselines** (calendar-window aggregates, monthly trend, expected counts and lift vs. pinned borough baselines); the **Evidence Retriever** (structured filters + topic match + recency, top-K); the **Brief Composer** (strict-JSON validation, retrieval-only context, malformed output refused as a caveated brief); the **Verifier** (citation resolution + confidence-tier rules including Strong ≥ 2 independent streams); the **Report Renderer** (escaped HTML with header metadata, human-readable source links, standing coverage caveat, deterministic what-changed diff); and the **idempotent snapshot writer** (upsert by dataset+row_id, atomic temp+rename) behind the Day 6 ingestion script. **73/73 tests passing** across the brief-generation, verifier, gateway, resolver, retriever, renderer, and snapshot-writer seams. Run with `python3 -m unittest discover -s tests -t .`.
+**As of 2026-08-04 (Days 1–7 complete).** The POC is done end-to-end: the
+first TDD vertical slice (Days 1–5) plus the Day 6 eval harness and Day 7
+audit/wrap. **117/117 tests green** (brief generation, verifier, gateway,
+resolver, retriever, renderer, snapshot writer, corpus indexer, ranking
+rubric, LLM client, config, and the eval harness). The **live eval on the
+8-block golden set passed the PRD regression gate** with gpt-4o (temperature
+0, strict JSON): citation validity **100%** (13/13), post-verifier claim
+support **100%** (13/13; pre-verifier 76.5% informational), coverage **4/4**
+rich blocks, hedge/refusal **4/4** thin blocks, **0** fabricated citations,
+**0** negative-case violations, cost **$0.034/report**, latency **17 s/report**
+— both well inside the POC exit targets. The eval surfaced three real defects
+that were fixed test-first: mini-class models over-label same-dataset findings
+as Strong (pinned `gpt-4o` instead), the entailment judge needed the block
+stats to judge deterministic numbers, and composer evidence leaked rows
+outside the completed-month windows (now scoped). See [docs/postmortem.md](docs/postmortem.md)
+and the measured tables in `results/` + [README.md](README.md).
 
 **What exists:**
 
@@ -23,10 +38,13 @@
 | 3 | Location Resolver + Stats Engine (baselines) | **Complete**: resolver validation + spanning ZIPs; stats with 3/6/12-month windows, monthly trend, and borough baselines matching hand-checked queries |
 | 4 | Retriever + Composer | **Complete** (contract): structured-filter + topic retriever at its own seam; composer strict-JSON validation + retrieval-only context at the brief seam; real LLM client wiring deferred pending API credentials (see known gaps) |
 | 5 | Verifier + Report Renderer | **Complete**: verifier green + Strong-tier rule; HTML renderer at its own seam (Markdown variant deferred) |
-| 6 | Eval harness (golden set + metric scripts) | Not started (writer primitives landed early: idempotent upsert + atomic manifests in `ingest.py`; ingestion script must zip-bound all pulls) |
-| 7 | Manual audit + README with measured numbers | Not started |
+| 6 | Eval harness (golden set + metric scripts) | **Complete**: 8-block golden set (documented/quiet/ambiguous), metric scripts + regression gate (offline + live modes), SQLite FTS5 corpus indexer, full ranking rubric, real LLM client wiring, zip-bounded eval-block ingestion script with coverage-stamped baselines |
+| 7 | Manual audit + README with measured numbers | **Complete**: audit protocol + generated checklist, README with measured numbers, written post-mortem, exit-criteria table filled from the live run |
 
-**Resume from:** Day 6 — **Eval harness** (8–10 golden blocks, metric scripts, regression gate; snapshot-manifest writer for fetched Socrata data lands with the eval-block ingestion script). Then Day 7 (manual audit + README with measured numbers).
+**POC complete.** All POC-scope work is done. Remaining exit-criteria items
+are human-only (3/3 reviewer sign-off on the audit sample) and Phase 1
+reference-data tasks (full ZIP→CD mapping, real borough baselines/bboxes,
+small-cell suppression at BBL granularity) — none block the POC demo.
 
 ### Gap close-out (Day 3, 2026-08-04) — fixed
 
@@ -59,27 +77,25 @@ tests green; each item is pinned by a fixture spec at the brief seam):
   code change alone cannot close it.
 - **Real borough baselines + bounding boxes.** Baseline totals and
   housing-unit denominators in fixture manifests are hand-written, and
-  `PlaceKey.bbox` is `None`. Both are populated by the Day 6
-  snapshot-manifest writer from full borough data; until then, lift numbers
-  are contract-correct but not grounded in real data. The writer must also
-  stamp each baseline's coverage dates so period drift is detectable.
+  `PlaceKey.bbox` is `None`. The Day 6 snapshot-manifest writer now populates
+  both (bbox from the golden set, baselines from the records it is given) and
+  stamps each baseline's coverage dates so period drift is detectable — but
+  full-borough totals and real housing-unit denominators remain Phase 1
+  reference-data work; until then lift numbers are contract-correct but not
+  grounded in full city data.
 - **Small-cell suppression (guardrail 9).** Deferred with the privacy pass:
   at ZIP+CD granularity with no unit-level fields, counts of 1–2 are not
   identifying. Suppression becomes mandatory when tax-block (BBL)
   granularity lands in Phase 1.
-- **Real LLM client wiring.** The composer and verifier contracts are
-  complete and fixture-tested, but no live client is wired: production needs
-  one composer call at temperature 0 with strict JSON plus one entailment
-  judge call per finding (cap 8), behind the injected `llm` boundary, once
-  API credentials are available. Cost/latency exit metrics are unmeasured
-  until then.
-- **SQLite FTS5 corpus indexer.** Retrieval is deterministic in-memory
-  token matching today; FTS5 full-text search over complaint descriptions
-  lands with the Day 6 eval-block ingestion/corpus indexer.
-- **Full ranking rubric.** The multi-factor rubric (recency, relative lift,
-  stream diversity, severity, citation strength) is specified but not yet
-  computed; retrieval ranks by recency only, and the full rubric lands with
-  the Day 6 eval harness.
+- **Real LLM client wiring — done.** One composer call at temperature 0 with
+  strict JSON plus one entailment judge call per finding (cap 8) behind the
+  injected `llm` boundary (`blockbrief/llm.py`, keys from `.env`); measured
+  live: $0.034/report, 17 s/report.
+- **SQLite FTS5 corpus indexer — done** (`blockbrief/corpus.py`), wired into
+  the pipeline as an optional retrieval backend.
+- **Full ranking rubric — done** (`blockbrief/rank.py`): recency, relative
+  lift, stream diversity, severity, citation strength; findings re-ranked and
+  capped at 8 before verification.
 - **Markdown renderer variant.** `render(brief)` emits HTML; the Markdown
   output variant from PRD section 10 is deferred (Phase 1 — HTML is the POC
   deliverable).
@@ -146,17 +162,17 @@ The POC is not complete until the brief has been shown to at least one real advo
 
 ### POC exit criteria (definition of done — all must pass)
 
-| Metric | Definition | Target |
-|---|---|---|
-| Citation validity | % of findings whose evidence_ref resolves to an existing row and whose quoted snippet matches the source (checked by code + manual audit) | 100% on eval set |
-| Claim-support precision | % of findings whose cited snippet entails the claim (LLM-as-judge, human-audited sample ≥ 20%) | ≥ 0.90 post-verifier |
-| Composer precision (informational) | same, measured before the verifier drops anything | tracked, not a gate |
-| Coverage guardrail | rich blocks yield ≥ 3 findings at Moderate confidence or better | 100% of rich eval blocks |
-| Hedge/refusal rate | thin-evidence blocks yield honest caveats, not confident claims | ≥ 90% of thin eval blocks |
-| Verifiability | a non-technical reviewer can open every source link and confirm the claim's basis | 3 of 3 reviewers pass on a 5-claim sample |
-| Cost | composer + verifier calls, all-in per report | < $0.10 |
-| Latency | end-to-end from place key to rendered brief | < 60 s |
-| Time | calendar days for the whole POC | ≤ 7 |
+| Metric | Definition | Target | Status |
+|---|---|---|---|
+| Citation validity | % of findings whose evidence_ref resolves to an existing row and whose quoted snippet matches the source (checked by code + manual audit) | 100% on eval set | **100% (13/13, live 2026-08-04)** |
+| Claim-support precision | % of findings whose cited snippet entails the claim (LLM-as-judge, human-audited sample ≥ 20%) | ≥ 0.90 post-verifier | **100% post-verifier** |
+| Composer precision (informational) | same, measured before the verifier drops anything | tracked, not a gate | 76.5% (13/17) |
+| Coverage guardrail | rich blocks yield ≥ 3 findings at Moderate confidence or better | 100% of rich eval blocks | **4/4** |
+| Hedge/refusal rate | thin-evidence blocks yield honest caveats, not confident claims | ≥ 90% of thin eval blocks | **4/4** |
+| Verifiability | a non-technical reviewer can open every source link and confirm the claim's basis | 3 of 3 reviewers pass on a 5-claim sample | checklist generated (`results/audit_*.md`); human sign-off pending |
+| Cost | composer + verifier calls, all-in per report | < $0.10 | **$0.034** |
+| Latency | end-to-end from place key to rendered brief | < 60 s | **17 s** |
+| Time | calendar days for the whole POC | ≤ 7 | 7 (Days 1–7) |
 
 ### Product-phase metrics (later)
 

@@ -1,0 +1,17 @@
+{
+  "summary": "Very little data exists for this block in the snapshot, so no confident findings are warranted.",
+  "snapshot_refs": [
+    {
+      "dataset": "311",
+      "row_id": "311-Q1",
+      "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-Q1",
+      "snippet": "Loud music from neighboring unit",
+      "date": "2026-06-02"
+    }
+  ],
+  "findings": [],
+  "caveats": [
+    "Fewer than five records are available for this block in the snapshot, so no confident findings are warranted.",
+    "Complaints reflect who complains, not who suffers; 311 volume is not ground truth."
+  ]
+}

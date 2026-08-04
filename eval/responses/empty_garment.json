@@ -1,0 +1,9 @@
+{
+  "summary": "No records are available for this block in the snapshot, so the brief reports zeros and no findings.",
+  "snapshot_refs": [],
+  "findings": [],
+  "caveats": [
+    "No records were found for this block in the snapshot window.",
+    "Complaints reflect who complains, not who suffers; 311 volume is not ground truth."
+  ]
+}

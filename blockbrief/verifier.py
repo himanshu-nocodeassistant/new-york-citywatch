@@ -11,7 +11,7 @@ from blockbrief.brief import EvidenceRef, Finding, Verdict
 VALID_JUDGE_STATUSES = {"supported", "contradicted", "absent", "near_miss"}
 
 
-def verify(finding: Finding, records: list[dict], llm) -> Verdict:
+def verify(finding: Finding, records: list[dict], llm, stats: dict | None = None) -> Verdict:
     if finding.confidence == "Speculative":
         return Verdict(status="rejected", reason="speculative confidence never reaches findings")
 
@@ -27,7 +27,7 @@ def verify(finding: Finding, records: list[dict], llm) -> Verdict:
                 reason="Strong confidence requires >= 2 independent evidence streams (distinct datasets)",
             )
 
-    judge = llm.judge_entailment(_finding_payload(finding))
+    judge = llm.judge_entailment(_finding_payload(finding, stats))
     status = (judge or {}).get("status")
     if status not in VALID_JUDGE_STATUSES:
         status = "supported" if _quote_overlap(finding) else "near_miss"
@@ -50,9 +50,12 @@ def _quote_overlap(finding: Finding) -> bool:
     )
 
 
-def _finding_payload(finding: Finding) -> dict:
-    return {
+def _finding_payload(finding: Finding, stats: dict | None = None) -> dict:
+    payload = {
         "claim": finding.claim,
         "confidence": finding.confidence,
         "evidence_refs": [vars(ref) for ref in finding.evidence_refs],
     }
+    if stats is not None:
+        payload["stats"] = stats
+    return payload

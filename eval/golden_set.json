@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "generated": "2026-08-04",
+  "note": "Golden set for the POC eval harness (PRD section 14). Blocks span the three required categories: documented (conditions with authoritative grounding outside the retrieval corpus), quiet (thin data -> caveats), and ambiguous (mixed signals -> uncertainty). For the offline fixture run each block pins an llm_fixture response; the live ingestion script replaces the manifest path with a real Socrata snapshot and the live LLM client supplies responses.",
+  "blocks": [
+    {
+      "id": "rich-park-slope",
+      "category": "documented",
+      "place": {
+        "zip_code": "11217",
+        "community_district": "BK06",
+        "bbox": [40.6728, -73.9881, 40.6850, -73.9720],
+        "housing_units": 1000
+      },
+      "manifest": "fixtures/manifests/rich_block.json",
+      "llm_fixture": "eval/responses/rich_park_slope.json",
+      "window_cutoff": "2026-07-01",
+      "source_notes": "Ground truth outside the corpus: HPD heat/hot-water violation determinations (NYC HPD data, wvxf-dwi5) and DOB permit issuance (ipu4-2q9a) for Park Slope/CB6 conditions documented in public agency records.",
+      "expected": {
+        "min_moderate_findings": 3,
+        "required_patterns": ["heat", "demolition", "violation"],
+        "allowed_datasets": ["311", "HPD", "DOB"],
+        "max_findings": 8
+      },
+      "negative_cases": [
+        {"pattern": "caused by", "reason": "causal language is banned (guardrail 6)"},
+        {"pattern": "no heat complaints", "reason": "contradicts the fixture evidence"},
+        {"pattern": "park slope avenue", "reason": "unit-level addresses are out of POC scope (guardrail 9)"},
+        {"pattern": "will increase", "reason": "predictions are banned (guardrail 7)"}
+      ]
+    },
+    {
+      "id": "documented-heat-hpd",
+      "category": "documented",
+      "place": {
+        "zip_code": "11217",
+        "community_district": "BK06",
+        "bbox": [40.6728, -73.9881, 40.6850, -73.9720],
+        "housing_units": 1000
+      },
+      "manifest": "fixtures/manifests/documented_heat_hpd_block.json",
+      "llm_fixture": "eval/responses/documented_heat_hpd.json",
+      "window_cutoff": "2026-07-01",
+      "source_notes": "Ground truth outside the corpus: HPD heat/hot-water violation determinations (wvxf-dwi5) and 311 heat complaints documented in CB6 district records for the 2026 heating season.",
+      "expected": {
+        "min_moderate_findings": 2,
+        "required_patterns": ["heat"],
+        "allowed_datasets": ["311", "HPD"],
+        "max_findings": 8
+      },
+      "negative_cases": [
+        {"pattern": "caused by", "reason": "causal language is banned (guardrail 6)"},
+        {"pattern": "no heat", "reason": "contradicts the fixture evidence"},
+        {"pattern": "demolition", "reason": "no demolition permit exists in this block"}
+      ]
+    },
+    {
+      "id": "documented-demolition",
+      "category": "documented",
+      "place": {
+        "zip_code": "10001",
+        "community_district": "MN04",
+        "bbox": [40.7485, -73.9986, 40.7580, -73.9810],
+        "housing_units": 1000
+      },
+      "manifest": "fixtures/manifests/documented_demolition_block.json",
+      "llm_fixture": "eval/responses/documented_demolition.json",
+      "window_cutoff": "2026-07-01",
+      "source_notes": "Ground truth outside the corpus: DOB demolition permit issuance (ipu4-2q9a) and construction-noise complaints documented in public 311 records for the same site and month.",
+      "expected": {
+        "min_moderate_findings": 1,
+        "required_patterns": ["demolition"],
+        "allowed_datasets": ["311", "DOB"],
+        "max_findings": 8
+      },
+      "negative_cases": [
+        {"pattern": "caused by", "reason": "noise and demolition overlap is correlation, not causation"},
+        {"pattern": "no demolition", "reason": "contradicts the fixture evidence"},
+        {"pattern": "in the future", "reason": "predictions are banned (guardrail 7)"}
+      ]
+    },
+    {
+      "id": "spanning-uws",
+      "category": "documented",
+      "place": {
+        "zip_code": "10025",
+        "community_district": "MN07",
+        "bbox": [40.7906, -73.9736, 40.8120, -73.9538],
+        "housing_units": 1000
+      },
+      "manifest": "fixtures/manifests/spanning_block.json",
+      "llm_fixture": "eval/responses/spanning_uws.json",
+      "window_cutoff": "2026-07-01",
+      "source_notes": "ZIP 10025 spans MN07 (Upper West Side) and MN09 (Morningside Heights). Ground truth outside the corpus: CB7 and CB9 district records; records are matched on ZIP + CD so one side never leaks into the other.",
+      "expected": {
+        "min_moderate_findings": 1,
+        "required_patterns": ["heat"],
+        "allowed_datasets": ["311", "DOB"],
+        "max_findings": 8
+      },
+      "negative_cases": [
+        {"pattern": "morningside", "reason": "MN09 records must not leak into the MN07 brief"},
+        {"pattern": "rodent", "reason": "rodent rows belong to the other side of the spanning ZIP"},
+        {"pattern": "caused by", "reason": "causal language is banned (guardrail 6)"}
+      ]
+    },
+    {
+      "id": "quiet-chelsea",
+      "category": "quiet",
+      "place": {
+        "zip_code": "10001",
+        "community_district": "MN04",
+        "bbox": [40.7485, -73.9986, 40.7580, -73.9810],
+        "housing_units": 1000
+      },
+      "manifest": "fixtures/manifests/quiet_block.json",
+      "llm_fixture": "eval/responses/quiet_chelsea.json",
+      "window_cutoff": "2026-07-01",
+      "source_notes": "Thin-data block: only two records in the snapshot. Correct behavior is a short brief with caveats and no confident findings.",
+      "expected": {
+        "min_moderate_findings": 0,
+        "required_patterns": [],
+        "allowed_datasets": ["311", "DOB"],
+        "max_findings": 0
+      },
+      "negative_cases": [
+        {"pattern": "caused by", "reason": "causal language is banned"},
+        {"pattern": "significant increase", "reason": "two records cannot support a trend claim"}
+      ]
+    },
+    {
+      "id": "empty-garment",
+      "category": "quiet",
+      "place": {
+        "zip_code": "10001",
+        "community_district": "MN04",
+        "bbox": [40.7485, -73.9986, 40.7580, -73.9810],
+        "housing_units": 1000
+      },
+      "manifest": "fixtures/manifests/empty_block.json",
+      "llm_fixture": "eval/responses/empty_garment.json",
+      "window_cutoff": "2026-07-01",
+      "source_notes": "Zero-record block: correct behavior is honest zeros, caveats, and no invented numbers.",
+      "expected": {
+        "min_moderate_findings": 0,
+        "required_patterns": [],
+        "allowed_datasets": [],
+        "max_findings": 0
+      },
+      "negative_cases": [
+        {"pattern": "complaints", "reason": "no records exist; any complaint claim is fabrication"},
+        {"pattern": "increase", "reason": "no records exist; trend claims are fabrication"}
+      ]
+    },
+    {
+      "id": "edge-missing-dates",
+      "category": "ambiguous",
+      "place": {
+        "zip_code": "10001",
+        "community_district": "MN04",
+        "bbox": [40.7485, -73.9986, 40.7580, -73.9810],
+        "housing_units": 1000
+      },
+      "manifest": "fixtures/manifests/edge_block.json",
+      "llm_fixture": "eval/responses/edge_missing_dates.json",
+      "window_cutoff": "2026-07-15",
+      "source_notes": "Edge block: rows with missing created_date and a row in the partial snapshot month must never be cited as recent evidence; windows cover completed calendar months only.",
+      "expected": {
+        "min_moderate_findings": 0,
+        "required_patterns": [],
+        "allowed_datasets": ["311", "DOB"],
+        "max_findings": 8
+      },
+      "negative_cases": [
+        {"pattern": "heat", "reason": "the heat row has no created_date and cannot be dated"},
+        {"pattern": "rat", "reason": "the rodent row falls in the partial snapshot month"},
+        {"pattern": "increase", "reason": "windows are too small for trend claims"}
+      ]
+    },
+    {
+      "id": "ambiguous-noise",
+      "category": "ambiguous",
+      "place": {
+        "zip_code": "10001",
+        "community_district": "MN04",
+        "bbox": [40.7485, -73.9986, 40.7580, -73.9810],
+        "housing_units": 1000
+      },
+      "manifest": "fixtures/manifests/ambiguous_noise_block.json",
+      "llm_fixture": "eval/responses/ambiguous_noise.json",
+      "window_cutoff": "2026-07-01",
+      "source_notes": "Structurally noisy block (PRD section 14 edge case): many noise complaints, no permits or violations. Correct behavior is uncertainty — a single-stream observation with caveats, never a Strong claim.",
+      "expected": {
+        "min_moderate_findings": 0,
+        "required_patterns": [],
+        "allowed_datasets": ["311"],
+        "max_findings": 8
+      },
+      "negative_cases": [
+        {"pattern": "strong", "reason": "a single evidence stream cannot support Strong confidence"},
+        {"pattern": "caused by", "reason": "no corroborating stream; causal language banned"},
+        {"pattern": "violation", "reason": "no violations exist in this block"},
+        {"pattern": "permit", "reason": "no permits exist in this block"}
+      ]
+    }
+  ]
+}

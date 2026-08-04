@@ -1,0 +1,46 @@
+{
+  "summary": "A demolition permit was issued in June 2026, and construction noise complaints cluster at the same site in the same month.",
+  "snapshot_refs": [
+    {
+      "dataset": "DOB",
+      "row_id": "DEMO-1",
+      "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/1/DEMO-1",
+      "snippet": "Full demolition permit issued for vacant building",
+      "date": "2026-06-15"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "A demolition permit was issued for a vacant building in June 2026.",
+      "evidence_refs": [
+        {
+          "dataset": "DOB",
+          "row_id": "DEMO-1",
+          "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/1/DEMO-1",
+          "snippet": "Full demolition permit issued for vacant building",
+          "date": "2026-06-15"
+        }
+      ],
+      "confidence": "Moderate",
+      "timeframe": "Jun 2026"
+    },
+    {
+      "claim": "Construction noise complaints were reported at the demolition site in June 2026.",
+      "evidence_refs": [
+        {
+          "dataset": "311",
+          "row_id": "CNOISE-1",
+          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/CNOISE-1",
+          "snippet": "Construction noise reported at the demolition site",
+          "date": "2026-06-20"
+        }
+      ],
+      "confidence": "Moderate",
+      "timeframe": "Jun 2026"
+    }
+  ],
+  "caveats": [
+    "Noise and demolition overlap in time and place; the report describes correlation, not causation.",
+    "Complaints reflect who complains, not who suffers; 311 volume is not ground truth."
+  ]
+}

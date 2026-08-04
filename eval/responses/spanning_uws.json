@@ -1,0 +1,29 @@
+{
+  "summary": "The Upper West Side side of ZIP 10025 shows a heat complaint and an alteration permit; the Morningside Heights side is excluded from this brief.",
+  "snapshot_refs": [
+    {
+      "dataset": "311",
+      "row_id": "311-S1",
+      "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-S1",
+      "snippet": "Heat and hot water not working in apartment building",
+      "date": "2026-05-10"
+    }
+  ],
+  "findings": [
+    {
+      "claim": "A heat complaint was reported on the Upper West Side side of ZIP 10025 in May 2026.",
+      "evidence_refs": [
+        {
+          "dataset": "311",
+          "row_id": "311-S1",
+          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-S1",
+          "snippet": "Heat and hot water not working in apartment building",
+          "date": "2026-05-10"
+        }
+      ],
+      "confidence": "Moderate",
+      "timeframe": "May 2026"
+    }
+  ],
+  "caveats": []
+}

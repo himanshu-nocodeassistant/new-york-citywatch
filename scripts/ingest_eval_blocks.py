@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Day 6 eval-block ingestion: zip-bounded Socrata pulls -> snapshots + manifests.
+
+Always zip-bound (CONTEXT.md hardening note): full date-window scans of the
+311/DOB tables stall on the live API, while zip-bounded windows are small.
+Records upsert idempotently by (dataset, row_id); manifests are written
+atomically with coverage-stamped baselines; an optional FTS5 corpus DB is
+built from the fetched subset. Baselines are computed from the records the
+script is given — pass ``--baseline-records`` pointing at full-borough pulls
+for real borough numbers, otherwise the block subset is used with its
+coverage stamps visible in the manifest (honest, not silently full-borough).
+
+Usage:
+  python3 scripts/ingest_eval_blocks.py --block all --since 2026-01-01
+  python3 scripts/ingest_eval_blocks.py --block rich-park-slope --skip-fetch
+  python3 scripts/ingest_eval_blocks.py --block all --since 2026-01-01 \
+      --baseline-records data/borough_BK.jsonl --corpus data/corpus.db
+"""
+
+from __future__ import annotations
+
+import argparse
+import pathlib
+import sys
+from datetime import date
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+
+from blockbrief import corpus, gateway, ingest, location
+from blockbrief.config import load_env
+from blockbrief.eval import load_golden_set
+
+DATASETS = ("311", "DOB", "HPD")
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Ingest eval-block snapshots from Socrata.")
+    parser.add_argument("--block", default="all", help="golden block id or 'all'")
+    parser.add_argument("--since", default="2026-01-01", help="inclusive incremental-sync cutoff date")
+    parser.add_argument("--snapshot-date", default=date.today().isoformat(), help="manifest snapshot date")
+    parser.add_argument("--outdir", default="data/eval_blocks")
+    parser.add_argument("--version", default="live-1")
+    parser.add_argument("--model-version", default="", help="LLM model version stamped on the manifest")
+    parser.add_argument("--baseline-records", default=None, help="JSONL of full-borough records for baselines")
+    parser.add_argument("--corpus", default=None, help="path to build an FTS5 corpus DB from fetched records")
+    parser.add_argument("--skip-fetch", action="store_true", help="rebuild manifests from existing snapshots only")
+    args = parser.parse_args(argv)
+
+    load_env()
+    blocks = [b for b in load_golden_set() if args.block == "all" or b["id"] == args.block]
+    if not blocks:
+        print(f"no golden block matching {args.block!r}", file=sys.stderr)
+        return 1
+
+    baseline_records = ingest.read_records(args.baseline_records) if args.baseline_records else None
+    for block in blocks:
+        place_spec = block["place"]
+        zip_code = place_spec["zip_code"]
+        out_dir = f"{args.outdir}/{block['id']}"
+        snapshot_path = f"{out_dir}/snapshot.jsonl"
+        if not args.skip_fetch:
+            for dataset in DATASETS:
+                print(f"[{block['id']}] fetching {dataset} (zip={zip_code}, since={args.since}) ...")
+                records = gateway.fetch(dataset, {"zip": zip_code, "since": args.since})
+                ingest.upsert_records(snapshot_path, records)
+                print(f"[{block['id']}]   {dataset}: {len(records)} rows upserted")
+
+        all_records = ingest.read_records(snapshot_path)
+        place = location.place_key(
+            zip_code,
+            place_spec["community_district"],
+            bbox=tuple(place_spec["bbox"]) if place_spec.get("bbox") else None,
+        )
+        local = location.records_for(place, all_records)
+        baselines = ingest.compute_baselines(
+            baseline_records if baseline_records is not None else all_records,
+            window_months=12,
+            snapshot_date=args.snapshot_date,
+        )
+        manifest = ingest.build_manifest(
+            snapshot_date=args.snapshot_date,
+            version=args.version,
+            model_version=args.model_version,
+            source_files=["snapshot.jsonl"],
+            place=place_spec,
+            baselines=baselines,
+            bbox=tuple(place_spec["bbox"]) if place_spec.get("bbox") else None,
+        )
+        ingest.write_manifest(f"{out_dir}/manifest.json", manifest)
+        if args.corpus:
+            corpus.build_corpus(args.corpus, all_records)
+
+        dated = sum(1 for r in all_records if r.get("created_date"))
+        print(
+            f"[{block['id']}] manifest {args.outdir}/{block['id']}/manifest.json · "
+            f"{len(all_records)} records ({dated} dated, {len(local)} on place key) · "
+            f"baseline coverage {baselines.get('coverage_start')}..{baselines.get('coverage_end')}"
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

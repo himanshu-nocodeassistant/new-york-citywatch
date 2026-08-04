@@ -1,35 +1,99 @@
-"""Primary seam: generate_brief(place_key, snapshot_manifest) -> Brief."""
+"""Primary seam: generate_brief(place_key, snapshot_manifest, llm) -> Brief."""
 
 from __future__ import annotations
 
-from blockbrief import gateway, location, retriever, stats
+from blockbrief import corpus, gateway, location, retriever, stats
 from blockbrief.brief import Brief, EvidenceRef, PlaceKey
 from blockbrief.composer import ComposerError, compose
+from blockbrief.rank import label_rank_scores, rank_findings
 from blockbrief.verifier import verify
 
 
-def generate_brief(place_key: PlaceKey, manifest_path: str, llm) -> Brief:
+def generate_brief(
+    place_key: PlaceKey,
+    manifest_path: str,
+    llm,
+    corpus_path: str | None = None,
+    max_findings: int = 8,
+) -> Brief:
+    """Generate a brief from a place key + snapshot manifest.
+
+    ``llm`` is the injected boundary (composer + judge). ``corpus_path`` is an
+    optional FTS5 corpus database used as the retrieval backend; otherwise the
+    in-memory retriever runs. ``max_findings`` enforces the PRD call budget
+    (one judge call per finding, capped at 8) *before* verification.
+    """
+    return build_brief(place_key, manifest_path, llm, corpus_path=corpus_path, max_findings=max_findings)[2]
+
+
+def build_context(
+    place_key: PlaceKey,
+    manifest_path: str,
+    corpus_path: str | None = None,
+) -> tuple[dict, list[dict], list[dict], dict]:
+    """Build the retrieval-only composer context (PRD guardrail 1).
+
+    Returns ``(context, records, local_records, snapshot_table)`` so the eval
+    harness can measure pre- and post-verifier precision on exactly the same
+    context the pipeline uses, without duplicating the context construction.
+    """
     manifest = gateway.load_manifest(manifest_path)
     records = gateway.load_records(manifest_path)
     local_records = location.records_for(place_key, records)
 
     snapshot_table = stats.snapshot_stats(place_key, manifest_path)
-    evidence = retriever.retrieve(local_records, k=20)
+    if corpus_path:
+        evidence = corpus.search(corpus_path, k=20, place_key=place_key)
+    else:
+        evidence = retriever.retrieve(local_records, k=20)
+    # Findings are bounded by coverage: rows with missing dates or dates in the
+    # partial snapshot month stay in stats totals but are never handed to the
+    # composer as citable evidence (guardrail 10 — claims are bounded by the
+    # completed-month windows the stats report).
+    window_start, window_end = stats.window_bounds(manifest["snapshot_date"], months=12)
+    evidence = [
+        r
+        for r in evidence
+        if r.get("created_date") and window_start <= r["created_date"] < window_end
+    ]
     context = {
         "place": {"zip_code": place_key.zip_code, "community_district": place_key.community_district},
         "snapshot": {
             "snapshot_date": manifest["snapshot_date"],
             "version": manifest["version"],
             "model_version": manifest.get("model_version"),
+            "label_rank": label_rank_scores(snapshot_table),
         },
         "stats": snapshot_table,
         "evidence": evidence,
     }
+    return context, records, local_records, snapshot_table
+
+
+def build_brief(
+    place_key: PlaceKey,
+    manifest_path: str,
+    llm,
+    corpus_path: str | None = None,
+    max_findings: int = 8,
+    compose_response: dict | None = None,
+) -> tuple[dict, object, Brief, dict]:
+    """Full generation: context -> compose -> rank -> verify -> Brief.
+
+    Returns ``(context, composed, brief, verdicts)``; ``composed`` is None when
+    the composer response was invalid, and ``verdicts`` maps id(finding) to the
+    verifier status for every finding that was evaluated (pre-drops), so eval
+    can report post-verifier precision honestly.
+    """
+    context, records, local_records, snapshot_table = build_context(place_key, manifest_path, corpus_path=corpus_path)
+    manifest = gateway.load_manifest(manifest_path)
 
     try:
-        composed = compose(context, llm)
+        # ``compose_response`` lets the eval harness inject a pinned response
+        # per golden block (offline mode) without touching the judge boundary.
+        composed = compose(context, llm) if compose_response is None else compose(context, _PinnedLlm(compose_response))
     except ComposerError as exc:
-        return Brief(
+        brief = Brief(
             place_key=place_key,
             snapshot_manifest=manifest["snapshot_date"],
             snapshot_version=manifest.get("version", ""),
@@ -40,11 +104,17 @@ def generate_brief(place_key: PlaceKey, manifest_path: str, llm) -> Brief:
             caveats=[f"Composer response was invalid and no brief could be built: {exc}"],
             sources=[],
         )
+        return context, None, brief, {}
 
-    kept_findings = []
+    kept_findings: list = []
     caveats = list(composed.caveats)
-    for finding in composed.findings:
-        verdict = verify(finding, local_records, llm)
+    verdicts: dict[int, str] = {}
+    # Rank by the deterministic rubric (recency, lift, diversity, severity,
+    # citation strength) and cap before any judge call: the composer may return
+    # more than the budget, but the verifier never spends more than 8 calls.
+    for finding in rank_findings(composed.findings, snapshot_table, local_records, k=max_findings):
+        verdict = verify(finding, local_records, llm, stats=snapshot_table)
+        verdicts[id(finding)] = verdict.status
         if verdict.status == "supported":
             kept_findings.append(finding)
         else:
@@ -54,7 +124,7 @@ def generate_brief(place_key: PlaceKey, manifest_path: str, llm) -> Brief:
         if not _resolves_ref(ref, local_records):
             caveats.append(f"Dropped snapshot reference ({ref.dataset}:{ref.row_id}) — does not resolve")
 
-    return Brief(
+    brief = Brief(
         place_key=place_key,
         snapshot_manifest=manifest["snapshot_date"],
         snapshot_version=manifest.get("version", ""),
@@ -65,6 +135,17 @@ def generate_brief(place_key: PlaceKey, manifest_path: str, llm) -> Brief:
         caveats=caveats,
         sources=_collect_sources(kept_findings, composed.snapshot_refs, local_records),
     )
+    return context, composed, brief, verdicts
+
+
+class _PinnedLlm:
+    """Compose-only shim so eval can inject a pinned response per block."""
+
+    def __init__(self, response: dict):
+        self.response = response
+
+    def compose_brief(self, context: dict) -> dict:
+        return self.response
 
 
 def _collect_sources(findings, snapshot_refs: list[EvidenceRef], records) -> list[EvidenceRef]:

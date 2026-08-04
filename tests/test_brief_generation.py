@@ -6,12 +6,17 @@ brief contains caveats and no confident findings."
 """
 
 import unittest
+import pathlib
+import tempfile
 
 from blockbrief.brief import PlaceKey
+from blockbrief import corpus
 from blockbrief.pipeline import generate_brief
 from tests.support import (
     QUIET_COMPOSE,
+    QUIET_STATS,
     RICH_COMPOSE,
+    RICH_STATS,
     SPANNING_COMPOSE,
     FakeLlm,
     load_records,
@@ -62,168 +67,6 @@ class QuietBlockBriefTests(unittest.TestCase):
         self.assertEqual([f for f in brief.findings if f.confidence in {"Strong", "Moderate"}], [])
         self.assertTrue(brief.caveats)
         self.assertTrue(brief.summary)
-
-
-# Hand-checked by counting the 13 fixture rows by dataset/label/date and
-# working the baseline arithmetic on paper: borough share = 1000/100000 =
-# 1%, expected = borough total * 0.01, lift = actual / expected (2 dp).
-RICH_STATS = {
-    "total_records": 13,
-    "by_dataset": {"311": 8, "DOB": 2, "HPD": 3},
-    "by_label": {
-        "HEAT/HOT WATER": 5,
-        "RODENT": 2,
-        "NOISE": 1,
-        "HEAT/HOT WATER VIOLATION": 1,
-        "MOLD VIOLATION": 1,
-        "SELF-CLOSING DOOR VIOLATION": 1,
-        "ALTERATION PERMIT": 1,
-        "DEMOLITION PERMIT": 1,
-    },
-    "complaints": 8,
-    "permits": 2,
-    "violations": 3,
-    "windows": {
-        "3m": {
-            "total": 8,
-            "by_dataset": {"311": 4, "DOB": 2, "HPD": 2},
-            "complaints": 4,
-            "permits": 2,
-            "violations": 2,
-            "by_label": {
-                "HEAT/HOT WATER": 2,
-                "RODENT": 1,
-                "NOISE": 1,
-                "HEAT/HOT WATER VIOLATION": 1,
-                "MOLD VIOLATION": 1,
-                "ALTERATION PERMIT": 1,
-                "DEMOLITION PERMIT": 1,
-            },
-        },
-        "6m": {
-            "total": 13,
-            "by_dataset": {"311": 8, "DOB": 2, "HPD": 3},
-            "complaints": 8,
-            "permits": 2,
-            "violations": 3,
-            "by_label": {
-                "HEAT/HOT WATER": 5,
-                "RODENT": 2,
-                "NOISE": 1,
-                "HEAT/HOT WATER VIOLATION": 1,
-                "MOLD VIOLATION": 1,
-                "SELF-CLOSING DOOR VIOLATION": 1,
-                "ALTERATION PERMIT": 1,
-                "DEMOLITION PERMIT": 1,
-            },
-        },
-        "12m": {
-            "total": 13,
-            "by_dataset": {"311": 8, "DOB": 2, "HPD": 3},
-            "complaints": 8,
-            "permits": 2,
-            "violations": 3,
-            "by_label": {
-                "HEAT/HOT WATER": 5,
-                "RODENT": 2,
-                "NOISE": 1,
-                "HEAT/HOT WATER VIOLATION": 1,
-                "MOLD VIOLATION": 1,
-                "SELF-CLOSING DOOR VIOLATION": 1,
-                "ALTERATION PERMIT": 1,
-                "DEMOLITION PERMIT": 1,
-            },
-        },
-        "previous_12m": {"total": 0, "by_dataset": {}, "complaints": 0, "permits": 0, "violations": 0, "by_label": {}},
-    },
-    "monthly_trend": [
-        {"month": "2026-01", "total": 1},
-        {"month": "2026-02", "total": 2},
-        {"month": "2026-03", "total": 2},
-        {"month": "2026-04", "total": 2},
-        {"month": "2026-05", "total": 3},
-        {"month": "2026-06", "total": 3},
-    ],
-    "baseline": {
-        "borough": "BK",
-        "place_units": 1000,
-        "borough_units": 100000,
-        "by_dataset": {
-            "311": {"expected": 12.0, "actual": 8, "lift": 0.67},
-            "DOB": {"expected": 2.5, "actual": 2, "lift": 0.8},
-            "HPD": {"expected": 4.0, "actual": 3, "lift": 0.75},
-        },
-        "by_label": {
-            "311:HEAT/HOT WATER": {"expected": 2.4, "actual": 5, "lift": 2.08},
-            "311:RODENT": {"expected": 2.0, "actual": 2, "lift": 1.0},
-            "311:NOISE": {"expected": 4.8, "actual": 1, "lift": 0.21},
-            "HPD:HEAT/HOT WATER VIOLATION": {"expected": 0.8, "actual": 1, "lift": 1.25},
-            "HPD:MOLD VIOLATION": {"expected": 1.2, "actual": 1, "lift": 0.83},
-            "HPD:SELF-CLOSING DOOR VIOLATION": {"expected": 0.6, "actual": 1, "lift": 1.67},
-            "DOB:ALTERATION PERMIT": {"expected": 0.8, "actual": 1, "lift": 1.25},
-            "DOB:DEMOLITION PERMIT": {"expected": 0.1, "actual": 1, "lift": 10.0},
-        },
-    },
-}
-
-
-QUIET_STATS = {
-    "total_records": 2,
-    "by_dataset": {"311": 1, "DOB": 1},
-    "by_label": {"NOISE": 1, "ALTERATION PERMIT": 1},
-    "complaints": 1,
-    "permits": 1,
-    "violations": 0,
-    "windows": {
-        "3m": {
-            "total": 2,
-            "by_dataset": {"311": 1, "DOB": 1},
-            "complaints": 1,
-            "permits": 1,
-            "violations": 0,
-            "by_label": {"NOISE": 1, "ALTERATION PERMIT": 1},
-        },
-        "6m": {
-            "total": 2,
-            "by_dataset": {"311": 1, "DOB": 1},
-            "complaints": 1,
-            "permits": 1,
-            "violations": 0,
-            "by_label": {"NOISE": 1, "ALTERATION PERMIT": 1},
-        },
-        "12m": {
-            "total": 2,
-            "by_dataset": {"311": 1, "DOB": 1},
-            "complaints": 1,
-            "permits": 1,
-            "violations": 0,
-            "by_label": {"NOISE": 1, "ALTERATION PERMIT": 1},
-        },
-        "previous_12m": {"total": 0, "by_dataset": {}, "complaints": 0, "permits": 0, "violations": 0, "by_label": {}},
-    },
-    "monthly_trend": [
-        {"month": "2026-01", "total": 0},
-        {"month": "2026-02", "total": 0},
-        {"month": "2026-03", "total": 0},
-        {"month": "2026-04", "total": 1},
-        {"month": "2026-05", "total": 0},
-        {"month": "2026-06", "total": 1},
-    ],
-    "baseline": {
-        "borough": "MN",
-        "place_units": 1000,
-        "borough_units": 100000,
-        "by_dataset": {
-            "311": {"expected": 80.0, "actual": 1, "lift": 0.01},
-            "DOB": {"expected": 15.0, "actual": 1, "lift": 0.07},
-            "HPD": {"expected": 40.0, "actual": 0, "lift": 0.0},
-        },
-        "by_label": {
-            "311:NOISE": {"expected": 24.0, "actual": 1, "lift": 0.04},
-            "DOB:ALTERATION PERMIT": {"expected": 5.0, "actual": 1, "lift": 0.2},
-        },
-    },
-}
 
 
 class HandCheckedStatsTests(unittest.TestCase):
@@ -354,3 +197,29 @@ class ComposerContextTests(unittest.TestCase):
         source_ids = {(ref.dataset, ref.row_id) for ref in brief.sources}
         self.assertIn(("311", "311-1"), source_ids)
         self.assertIn(("DOB", "DOB-2"), source_ids)
+
+    def test_snapshot_context_carries_label_rank_for_composer_ordering(self):
+        llm = FakeLlm(compose_response=RICH_COMPOSE)
+        generate_brief(rich_place(), RICH_MANIFEST, llm)
+
+        label_rank = llm.last_context["snapshot"]["label_rank"]
+        self.assertIn("311:HEAT/HOT WATER", label_rank)
+        self.assertGreater(label_rank["311:HEAT/HOT WATER"], label_rank["311:NOISE"])
+
+
+class CorpusBackedBriefTests(unittest.TestCase):
+    def test_corpus_backed_retrieval_yields_the_same_verifiable_brief(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        db = str(pathlib.Path(tmp.name) / "corpus.db")
+        corpus.build_corpus(db, load_records(RICH_RECORDS))
+
+        brief = generate_brief(
+            rich_place(),
+            RICH_MANIFEST,
+            FakeLlm(compose_response=RICH_COMPOSE),
+            corpus_path=db,
+        )
+
+        self.assertGreaterEqual(len(brief.findings), 3)
+        self.assertTrue(_citations_resolve(brief, RICH_RECORDS))

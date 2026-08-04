@@ -34,6 +34,11 @@ def snapshot_stats(place_key: PlaceKey, manifest_path: str) -> dict:
     return _build(records, snapshot_date, manifest, borough)
 
 
+def window_bounds(snapshot_date: str, months: int) -> tuple[str, str]:
+    """Completed-month window bounds ``(start, end)`` for a snapshot date."""
+    return (_shift_month_start(snapshot_date, -months), _shift_month_start(snapshot_date, 0))
+
+
 def _build(records: list[dict], snapshot_date: str, manifest: dict, borough: str) -> dict:
     window_3m = _in_window(records, snapshot_date, months=3)
     window_6m = _in_window(records, snapshot_date, months=6)

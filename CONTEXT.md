@@ -6,20 +6,63 @@ See [PRD.md](PRD.md) for the full spec (Draft v3).
 
 ## Current status (2026-08-04)
 
-First TDD vertical slice complete; **Days 1–5 are now done** (73/73 tests
-green). Real Socrata ingestion lives behind the Data Gateway (311 `erm2-nwe9`,
-DOB `ipu4-2q9a`, HPD `wvxf-dwi5`) with incremental sync by created date;
-the **Location Resolver** validates place keys and handles ZIPs spanning
-multiple community districts; the **Stats Engine** computes calendar-window
-aggregates (3/6/12 months + previous 12 months), a monthly trend, and
-borough-baseline expected counts and lift; the **Evidence Retriever**
-filters and ranks top-K rows by recency; the **Brief Composer** enforces the
-strict-JSON contract and refuses malformed output; the **Verifier** enforces
-the Strong-tier rule (≥ 2 independent evidence streams); and
-`render(brief)` emits escaped HTML with header metadata, human-readable
-source links, the standing coverage caveat, and a deterministic
-what-changed diff. Next slice: **Day 6 — Eval harness**. See PRD §0 for the
-build-plan progress.
+**Days 1–7 complete — 117/117 tests green.** Real Socrata ingestion lives
+behind the Data Gateway (311 `erm2-nwe9`, DOB `ipu4-2q9a`, HPD `wvxf-dwi5`)
+with incremental sync by created date; the **Location Resolver** validates
+place keys and handles ZIPs spanning multiple community districts; the
+**Stats Engine** computes calendar-window aggregates, a monthly trend, and
+borough-baseline expected counts and lift; the **Evidence Retriever** and
+**SQLite FTS5 corpus indexer** return top-K rows; the **Brief Composer**
+enforces the strict-JSON contract; the **ranking rubric** orders findings by
+recency/lift/diversity/severity/citation strength (cap 8 before judge calls);
+the **Verifier** resolves citations in code and enforces the Strong-tier rule;
+the **Report Renderer** emits escaped HTML; and the **eval harness** runs an
+8-block golden set (documented/quiet/ambiguous) with metric scripts, a
+regression gate, and offline/live modes. The **live eval passed the gate**
+(2026-08-04, gpt-4o): citation validity 100%, post-verifier claim support
+100%, coverage 4/4, hedge 4/4, 0 fabricated citations, $0.034/report,
+17 s/report. See [README.md](README.md), [docs/postmortem.md](docs/postmortem.md),
+and `results/`.
+
+## Day 6 notes (Eval harness + live wiring)
+
+- `generate_brief(place_key, manifest, llm, corpus_path=None, max_findings=8)`
+  builds context through `build_context(...)`, composes, ranks findings by the
+  deterministic rubric, then verifies (judge cap 8). Composer evidence is
+  **window-scoped**: rows with missing dates or dates in the partial snapshot
+  month stay in stats totals but are never handed to the composer, so they
+  cannot be cited (guardrail 10).
+- The **entailment judge receives the block snapshot** (`stats` in the judge
+  payload): numeric claims are checked against deterministic stats, not just
+  snippets — a claim like "five complaints in six months" is supported only
+  when the stats agree.
+- Confidence tiers are enforced structurally: Strong requires ≥ 2 *distinct
+  datasets* in one finding's evidence_refs; two rows from one dataset is
+  Moderate at most. The prompt carries a worked example; the verifier remains
+  the enforcement point (mini-class models over-label — measured, hence the
+  `gpt-4o` default in `blockbrief/llm.py`).
+- Eval metrics follow PRD §14 exactly: citation validity, pre/post claim
+  support (post = independent re-judge of kept findings), verifier drop rate
+  (informational), coverage, hedge/refusal, fabricated citations, negative
+  cases, dataset scope, cost/latency. `regression_gate` blocks on citation
+  validity < 100%, post support < 0.90, any fabricated citation, coverage
+  failure, negative-case or dataset-scope violations, or missing expected
+  findings.
+- `scripts/ingest_eval_blocks.py` always zip-bounds pulls; records upsert by
+  (dataset, row_id); manifests are atomic with **coverage-stamped baselines**
+  (window bounds + first/last record dates). Smoke-tested live: 4,059 311 +
+  28,640 DOB + 342 HPD rows for ZIP 11217.
+
+## Day 7 notes (audit + wrap)
+
+- `scripts/audit.py` automates the PRD manual-audit checks (link shape, row
+  existence, snippet match) and emits a deterministic ≥ 20% human checklist
+  per block (`results/audit_*.md`); the 5-step protocol is in
+  `docs/audit.md`.
+- Measured numbers, the exit-criteria table, and the written post-mortem live
+  in [README.md](README.md) and [docs/postmortem.md](docs/postmortem.md);
+  PRD §0 and §6 carry the same numbers.
+- Human-only remaining item: 3/3 reviewer sign-off on the audit sample.
 
 ## Day 3 notes (Location Resolver + borough baselines)
 
@@ -135,6 +178,11 @@ build-plan progress.
 4. **Location Resolver (Day 3 slice):** `place_key(zip, community_district) -> PlaceKey` — format/range validation and spanning-ZIP edge cases, tested against pinned reference geography (a pure public interface, like the gateway).
 5. **Evidence Retriever (Day 4 slice):** `retrieve(records, k, topic, dataset, record_type, since) -> rows` — structured filters, topic match, recency ranking, top-K, provenance preserved (a pure public interface).
 6. **Report Renderer (Day 5 slice):** `render(brief) -> HTML` — header metadata, human-readable source links on every finding, standing coverage caveat, HTML escaping, deterministic what-changed diff (a pure public interface).
+7. **Eval harness (Day 6 slice):** `run_eval(llm, golden_set) -> report` + `regression_gate(metrics)` — golden-block metrics (citation validity, claim support pre/post, coverage, hedge, fabricated citations, negative cases), gate thresholds, results storage (a pure public interface; offline mode is deterministic).
+8. **Corpus indexer (Day 6 slice):** `build_corpus(db, records)` + `search(db, topic, ...) -> rows` — SQLite FTS5 full-text + structured filters returning canonical records (a pure public interface).
+9. **Ranking rubric (Day 6 slice):** `rank_findings(findings, stats, records, k) -> findings` + `label_rank_scores(stats)` — deterministic multi-factor ordering, no LLM (a pure public interface).
+10. **LLM client (Day 6 slice):** `OpenAILlm.compose_brief/judge_entailment` — temperature 0, strict JSON, usage/cost accounting, tested against a fake transport at the HTTP boundary.
+11. **Config (Day 6 slice):** `load_env` / `require_env` — dependency-free `.env` loading, existing env wins.
 
 Tests live only at these seams. No module-internal tests, no private-method tests, no database-side assertions.
 
