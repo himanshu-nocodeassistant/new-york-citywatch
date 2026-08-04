@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 
 from blockbrief.brief import PlaceKey
 
@@ -213,7 +214,9 @@ class FakeLlm:
 class FixtureSocrata:
     """Socrata API boundary double: one raw fixture file per endpoint.
 
-    Mimics SODA pagination ($limit/$offset) and records every request so
+    Mimics SODA behavior: applies the ``$where`` clause (date >= and
+    equality filters the gateway generates), paginates with
+    $limit/$offset over the stable file order, and records every request so
     tests can assert what the gateway asked the API to do.
     """
 
@@ -224,6 +227,58 @@ class FixtureSocrata:
         self.requests.append({"url": url, "params": dict(params)})
         dataset_id = url.rsplit("/", 1)[-1].split(".json")[0]
         rows = json.loads((ROOT / "fixtures" / "socrata" / f"{dataset_id}.json").read_text())
+        where = params.get("$where", "")
+        rows = [row for row in rows if _matches_where(row, where)]
         limit = int(params.get("$limit", 1000))
         offset = int(params.get("$offset", 0))
         return rows[offset : offset + limit]
+
+
+def _matches_where(row: dict, where: str) -> bool:
+    """Apply the simple clauses the gateway generates: ``field >= 'x'`` and ``field = 'y'``."""
+    for field, operator, value in re.findall(r"(\w+)\s*(>=|=)\s*'([^']*)'", where or ""):
+        actual = row.get(field)
+        if actual is None:
+            return False
+        if operator == ">=":
+            if not (str(actual) >= value):
+                return False
+        elif operator == "=":
+            if not (str(actual) == value):
+                return False
+    return True
+
+
+class FlakySocrata:
+    """Boundary double: raises on the first N calls, then delegates to an inner transport."""
+
+    def __init__(self, inner, status: int = 429, times: int = 1, connection_error: bool = False):
+        self.inner = inner
+        self.status = status
+        self.times = times
+        self.connection_error = connection_error
+        self.calls = 0
+
+    def get_json(self, url: str, params: dict) -> list[dict]:
+        self.calls += 1
+        if self.calls <= self.times:
+            if self.connection_error:
+                raise ConnectionError("network down")
+            from blockbrief.gateway import SocrataHTTPError
+
+            raise SocrataHTTPError(self.status, "rate limited")
+        return self.inner.get_json(url, params)
+
+
+class DedupeSocrata:
+    """Emulates an unstable server that returns overlapping pages across requests."""
+
+    def __init__(self, rows: list[dict]):
+        self.rows = rows
+        self.calls = 0
+
+    def get_json(self, url: str, params: dict) -> list[dict]:
+        self.calls += 1
+        if self.calls == 1:
+            return self.rows[:2]
+        return self.rows[1:]

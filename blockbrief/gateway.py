@@ -14,9 +14,11 @@ tests inject a fixture transport (see mocking policy in PRD section 15).
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import shutil
 import subprocess
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime
@@ -46,6 +48,19 @@ BOROUGH_NAME_TO_ABBR = {
 BOROUGH_CODE_TO_ABBR = {"1": "MN", "2": "BX", "3": "BK", "4": "QN", "5": "SI"}
 
 DEFAULT_PAGE_SIZE = 1000
+RETRYABLE_STATUSES = {429, 500, 502, 503, 504}
+MAX_ATTEMPTS = 3
+APP_TOKEN_ENV = "SOCRATA_APP_TOKEN"
+
+
+class SocrataHTTPError(Exception):
+    """Socrata returned an HTTP error status (>= 400)."""
+
+    def __init__(self, status: int, body: str = "", retry_after: int | None = None):
+        super().__init__(f"Socrata HTTP {status}: {body[:200]}")
+        self.status = status
+        self.body = body
+        self.retry_after = retry_after
 
 
 def load_manifest(manifest_path: str) -> dict:
@@ -71,7 +86,7 @@ def load_records(manifest_path: str) -> list[dict]:
     return records
 
 
-def fetch(dataset: str, filters: dict | None = None, transport=None, app_token: str | None = None, page_size: int = DEFAULT_PAGE_SIZE) -> list[dict]:
+def fetch(dataset: str, filters: dict | None = None, transport=None, app_token: str | None = None, page_size: int = DEFAULT_PAGE_SIZE, _sleep=time.sleep) -> list[dict]:
     """Fetch and normalize records for a Socrata dataset.
 
     ``filters`` currently supports:
@@ -80,14 +95,19 @@ def fetch(dataset: str, filters: dict | None = None, transport=None, app_token: 
       - ``zip``: exact ZIP filter, pushed into the SoQL ``$where`` clause.
 
     The cutoff day is inclusive so a re-run re-fetches that day's rows and is
-    idempotent under upsert semantics.
+    idempotent under upsert semantics. **Bound your pulls**: combine ``zip``
+    and ``since`` for eval-block ingestion — full date-window scans of the
+    311/DOB tables are slow on the live API, while zip-bounded windows are
+    small. Transient failures (429/5xx/connection) are retried with backoff,
+    honoring ``Retry-After`` when the server sends it; ``_sleep`` is a test
+    hook so retry delays never stall the suite.
     """
     spec = _spec(dataset)
     filters = dict(filters or {})
     since = filters.pop("since", None)
     where = _where_clause(dataset, spec, filters, since)
     transport = transport or SocrataTransport(app_token=app_token)
-    raw_rows = _fetch_all(transport, spec, where, page_size)
+    raw_rows = _fetch_all(transport, spec, where, page_size, sleep=_sleep)
     if since:
         raw_rows = [r for r in raw_rows if _date_only(r.get(spec["date_field"])) >= _date_only(since)]
     records = [_normalize(dataset, row) for row in raw_rows]
@@ -100,22 +120,60 @@ def _spec(dataset: str) -> dict:
     return DATASETS[dataset]
 
 
-def _fetch_all(transport, spec: dict, where: str, page_size: int) -> list[dict]:
+def _fetch_all(transport, spec: dict, where: str, page_size: int, sleep=time.sleep) -> list[dict]:
     rows: list[dict] = []
+    seen = set()
     offset = 0
     while True:
-        # No $order: sorting the 40M-row 311 table server-side stalls Socrata.
-        # The $where cutoff bounds the set; offset pagination over a
-        # since-filtered window is stable enough for eval-block pulls.
+        # No $order: sorting the 40M-row 311 table server-side stalls Socrata,
+        # so true keyset pagination is unavailable (it needs server ordering).
+        # Offset pagination over a bounded window + client-side dedupe by row
+        # identity makes overlaps harmless and is stable enough for eval-block
+        # pulls; the Day 6 writer upserts by (dataset, row_id) regardless.
         params = {"$limit": page_size, "$offset": offset}
         if where:
             params["$where"] = where
-        page = transport.get_json(f"{BASE_URL}/{spec['id']}.json", params)
-        rows.extend(page)
+        page = _get_with_retry(transport, f"{BASE_URL}/{spec['id']}.json", params, sleep=sleep)
+        new_rows = [row for row in page if _row_signature(row) not in seen]
+        for row in new_rows:
+            seen.add(_row_signature(row))
+        rows.extend(new_rows)
         if len(page) < page_size:
+            break
+        if not new_rows:
+            # A full page of already-seen rows means offset pagination is not
+            # making progress (e.g. the server re-served earlier rows); stop
+            # rather than loop forever.
             break
         offset += page_size
     return rows
+
+
+def _get_with_retry(transport, url: str, params: dict, attempts: int = MAX_ATTEMPTS, sleep=time.sleep) -> list[dict]:
+    last_error = None
+    for attempt in range(attempts):
+        try:
+            return transport.get_json(url, params)
+        except SocrataHTTPError as exc:
+            if exc.status not in RETRYABLE_STATUSES:
+                raise
+            last_error = exc
+        except ConnectionError as exc:
+            last_error = exc
+        sleep(_retry_delay(attempt, last_error))
+    raise last_error
+
+
+def _retry_delay(attempt: int, error: Exception | None) -> float:
+    retry_after = getattr(error, "retry_after", None)
+    if retry_after:
+        return min(max(retry_after, 1), 60)
+    return 2**attempt
+
+
+def _row_signature(row: dict) -> str:
+    """Stable identity for raw rows: Socrata's system :id when present, else the full row."""
+    return row.get(":id") or json.dumps(row, sort_keys=True)
 
 
 def _where_clause(dataset: str, spec: dict, filters: dict, since: str | None) -> str:
@@ -243,7 +301,7 @@ class SocrataTransport:
     """
 
     def __init__(self, app_token: str | None = None, base_url: str = BASE_URL):
-        self.app_token = app_token
+        self.app_token = app_token or os.environ.get(APP_TOKEN_ENV)
         self.base_url = base_url
 
     def get_json(self, url: str, params: dict) -> list[dict]:
@@ -253,22 +311,63 @@ class SocrataTransport:
         return self._urllib_json(target)
 
     def _curl_json(self, url: str) -> list[dict]:
-        command = ["curl", "-sS", "--max-time", "60", "-H", "Accept: application/json"]
+        command = [
+            "curl",
+            "-sS",
+            "--max-time",
+            "60",
+            "-D",
+            "-",
+            "-w",
+            "\n%{http_code}",
+            "-H",
+            "Accept: application/json",
+        ]
         if self.app_token:
             command += ["-H", f"X-App-Token: {self.app_token}"]
         command.append(url)
         result = subprocess.run(command, capture_output=True, text=True, timeout=70)
         if result.returncode != 0 or not result.stdout.strip():
             raise ConnectionError(f"Socrata request failed (curl {result.returncode}): {result.stderr.strip()[:200]}")
-        return json.loads(result.stdout)
+        headers_text, rest = _split_headers_body(result.stdout)
+        body, _, status_text = rest.rpartition("\n")
+        status = int(status_text.strip()) if status_text.strip().isdigit() else 0
+        if status >= 400:
+            raise SocrataHTTPError(status, body.strip(), _retry_after_from(headers_text))
+        return json.loads(body)
 
     def _urllib_json(self, url: str) -> list[dict]:
         request = urllib.request.Request(url, headers=self._headers())
-        with urllib.request.urlopen(request, timeout=30) as response:
-            return json.loads(response.read().decode("utf-8"))
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            raise SocrataHTTPError(
+                exc.code,
+                exc.read().decode("utf-8", "replace"),
+                int(retry_after) if retry_after and retry_after.isdigit() else None,
+            ) from exc
 
     def _headers(self) -> dict:
         headers = {"Accept": "application/json"}
         if self.app_token:
             headers["X-App-Token"] = self.app_token
         return headers
+
+
+def _retry_after_from(headers_text: str) -> int | None:
+    for line in headers_text.splitlines():
+        if line.lower().startswith("retry-after:"):
+            value = line.split(":", 1)[1].strip()
+            return int(value) if value.isdigit() else None
+    return None
+
+
+def _split_headers_body(raw: str) -> tuple[str, str]:
+    """Split curl's ``-D -`` output at the blank line, tolerating \r\n or \n endings."""
+    for separator in ("\r\n\r\n", "\n\n"):
+        if separator in raw:
+            headers, _, rest = raw.partition(separator)
+            return headers, rest
+    return raw, ""

@@ -6,9 +6,16 @@ response file per endpoint under fixtures/socrata/.
 """
 
 import unittest
+from unittest import mock
 
 from blockbrief import gateway
+from blockbrief.gateway import SocrataHTTPError
 from tests.support import FixtureSocrata
+from tests.support import DedupeSocrata, FlakySocrata
+from tests.support import ROOT
+
+import json
+import pathlib
 
 CANONICAL_KEYS = {
     "dataset",
@@ -87,3 +94,95 @@ class GatewayFetchTests(unittest.TestCase):
     def test_unknown_dataset_raises(self):
         with self.assertRaises(KeyError):
             gateway.fetch("NYPD", transport=self.socrata)
+
+
+class GatewayRetryTests(unittest.TestCase):
+    def test_fetch_retries_rate_limit_then_succeeds(self):
+        socrata = FlakySocrata(FixtureSocrata(), status=429, times=1)
+
+        records = gateway.fetch("311", transport=socrata, _sleep=lambda seconds: None)
+
+        self.assertEqual(len(records), 3)
+        self.assertEqual(socrata.calls, 2)
+
+    def test_fetch_gives_up_after_repeated_rate_limits(self):
+        socrata = FlakySocrata(FixtureSocrata(), status=429, times=99)
+
+        with self.assertRaises(SocrataHTTPError) as ctx:
+            gateway.fetch("311", transport=socrata, _sleep=lambda seconds: None)
+
+        self.assertEqual(ctx.exception.status, 429)
+        self.assertEqual(socrata.calls, 3)
+
+    def test_fetch_does_not_retry_non_retryable_status(self):
+        socrata = FlakySocrata(FixtureSocrata(), status=400, times=99)
+
+        with self.assertRaises(SocrataHTTPError) as ctx:
+            gateway.fetch("311", transport=socrata, _sleep=lambda seconds: None)
+
+        self.assertEqual(ctx.exception.status, 400)
+        self.assertEqual(socrata.calls, 1)
+
+    def test_fetch_retries_connection_errors(self):
+        socrata = FlakySocrata(FixtureSocrata(), times=1, connection_error=True)
+
+        records = gateway.fetch("311", transport=socrata, _sleep=lambda seconds: None)
+
+        self.assertEqual(len(records), 3)
+        self.assertEqual(socrata.calls, 2)
+
+    def test_fetch_deduplicates_rows_returned_twice_across_pages(self):
+        raw = json.loads((ROOT / "fixtures" / "socrata" / "erm2-nwe9.json").read_text())
+        socrata = DedupeSocrata(raw)
+
+        records = gateway.fetch("311", transport=socrata, page_size=2)
+
+        self.assertEqual(len(records), 3)
+        self.assertEqual(len({r["row_id"] for r in records}), 3)
+
+
+class GatewayBoundingTests(unittest.TestCase):
+    def setUp(self):
+        self.socrata = FixtureSocrata()
+
+    def test_fetch_with_zip_bounds_the_soql_where(self):
+        gateway.fetch("311", {"zip": "11217"}, transport=self.socrata)
+
+        self.assertIn("incident_zip = '11217'", self.socrata.requests[0]["params"]["$where"])
+
+    def test_fetch_combines_zip_and_since_clauses(self):
+        gateway.fetch("311", {"zip": "11217", "since": "2026-05-01"}, transport=self.socrata)
+
+        where = self.socrata.requests[0]["params"]["$where"]
+        self.assertIn("created_date >= '2026-05-01T00:00:00'", where)
+        self.assertIn("incident_zip = '11217'", where)
+
+
+class SocrataTransportTests(unittest.TestCase):
+    def test_transport_parses_success_body(self):
+        def fake_run(command, capture_output=True, text=True, timeout=70):
+            return mock.Mock(
+                returncode=0,
+                stdout="HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n\r\n[{\"a\": 1}]\n200",
+                stderr="",
+            )
+
+        with mock.patch("blockbrief.gateway.subprocess.run", side_effect=fake_run):
+            rows = gateway.SocrataTransport().get_json("https://example.test/x.json", {"$limit": 1})
+
+        self.assertEqual(rows, [{"a": 1}])
+
+    def test_transport_surfaces_429_with_retry_after(self):
+        def fake_run(command, capture_output=True, text=True, timeout=70):
+            return mock.Mock(
+                returncode=0,
+                stdout='HTTP/1.1 429 Too Many Requests\r\nRetry-After: 3\r\nContent-Type: application/json\r\n\r\n{"message": "rate limit"}\n429',
+                stderr="",
+            )
+
+        with mock.patch("blockbrief.gateway.subprocess.run", side_effect=fake_run):
+            with self.assertRaises(SocrataHTTPError) as ctx:
+                gateway.SocrataTransport().get_json("https://example.test/x.json", {})
+
+        self.assertEqual(ctx.exception.status, 429)
+        self.assertEqual(ctx.exception.retry_after, 3)

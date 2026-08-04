@@ -6,7 +6,7 @@ See [PRD.md](PRD.md) for the full spec (Draft v3).
 
 ## Current status (2026-08-04)
 
-First TDD vertical slice complete; **Days 1–5 are now done** (60/60 tests
+First TDD vertical slice complete; **Days 1–5 are now done** (73/73 tests
 green). Real Socrata ingestion lives behind the Data Gateway (311 `erm2-nwe9`,
 DOB `ipu4-2q9a`, HPD `wvxf-dwi5`) with incremental sync by created date;
 the **Location Resolver** validates place keys and handles ZIPs spanning
@@ -94,6 +94,29 @@ build-plan progress.
   links, what-changed diff (12m vs previous 12m from stats), caveats, and
   sources. The standing coverage caveat is always appended when missing,
   and all content is HTML-escaped. Markdown variant deferred (PRD §0).
+
+## Pipeline hardening (2026-08-04)
+
+- **Transport:** HTTP statuses >= 400 raise `SocrataHTTPError` (curl now
+  reports the status code and headers; the split tolerates `\r\n` or `\n`
+  line endings — verified live). 429/5xx and connection failures retry with
+  backoff (3 attempts, honoring `Retry-After`, capped at 60 s); non-retryable
+  statuses raise immediately. App token reads `SOCRATA_APP_TOKEN` from env.
+  All pinned at the gateway seam (`FlakySocrata` boundary double + mocked
+  curl parsing).
+- **Bound your pulls:** combine `zip` + `since` — full date-window scans of
+  311/DOB are slow on the live API; a zip-bounded 311 pull returned 138 rows
+  quickly while the unbounded scan timed out. The Day 6 ingestion script must
+  always zip-bound.
+- **Pagination:** offset pagination + client-side dedupe by row identity
+  (:id or full-row signature) + a no-progress guard. True keyset pagination
+  was deliberately **not** adopted: it needs server-side `$order`, which
+  stalls Socrata on these tables (that is why the gateway avoids it). Overlap
+  from dataset mutations is harmless because the writer upserts.
+- **Writer (Day 6 prep):** `blockbrief/ingest.py` upserts records by
+  (dataset, row_id) into a JSONL snapshot and writes manifests atomically
+  (temp file + rename), so re-pulling an inclusive cutoff day is idempotent
+  and a failed run never leaves a half-written snapshot.
 
 ## Domain vocabulary
 
