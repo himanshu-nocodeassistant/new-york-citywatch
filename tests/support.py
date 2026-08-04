@@ -21,7 +21,9 @@ def load_records(rel_path: str) -> list[dict]:
 
 
 def rich_place() -> PlaceKey:
-    return PlaceKey(zip_code="11217", community_district="BK08")
+    # Park Slope, Brooklyn is community district 6 (verified against public
+    # NYC sources); the Day 3 resolver rejects the old fictional BK08.
+    return PlaceKey(zip_code="11217", community_district="BK06")
 
 
 def quiet_place() -> PlaceKey:
@@ -113,6 +115,42 @@ QUIET_COMPOSE = {
         "Fewer than five records are available for this block in the snapshot, so no confident findings are warranted.",
         "Complaints reflect who complains, not who suffers; 311 volume is not ground truth.",
     ],
+}
+
+
+SPANNING_COMPOSE = {
+    "summary": "The Upper West Side side of ZIP 10025 shows a heat complaint and an alteration permit; the Morningside Heights side is excluded from this brief.",
+    "findings": [
+        {
+            "claim": "A heat complaint was reported on the Upper West Side side of ZIP 10025 in May 2026.",
+            "evidence_refs": [
+                {
+                    "dataset": "311",
+                    "row_id": "311-S1",
+                    "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-S1",
+                    "snippet": "Heat and hot water not working in apartment building",
+                    "date": "2026-05-10",
+                }
+            ],
+            "confidence": "Moderate",
+            "timeframe": "May 2026",
+        },
+        {
+            "claim": "Rodent complaints occurred on the Morningside Heights side of ZIP 10025.",
+            "evidence_refs": [
+                {
+                    "dataset": "311",
+                    "row_id": "311-S2",
+                    "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-S2",
+                    "snippet": "Rat sightings in the rear yard and basement",
+                    "date": "2026-06-01",
+                }
+            ],
+            "confidence": "Moderate",
+            "timeframe": "Jun 2026",
+        },
+    ],
+    "caveats": [],
 }
 
 

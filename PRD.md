@@ -6,13 +6,13 @@
 
 ## 0. Current Status & Resume Point
 
-**As of 2026-08-04.** Repo scaffolded; the first TDD vertical slice is complete and green, and Day 1–2 is done: **real Socrata ingestion behind the Data Gateway**, written test-first at the gateway seam. **21/21 tests passing** (10 at the original two seams + 11 at the gateway seam). Run with `python3 -m unittest discover -s tests -t .`.
+**As of 2026-08-04.** Repo scaffolded; the first TDD vertical slice is complete and green, and Days 1–3 are done: **real Socrata ingestion behind the Data Gateway**, written test-first at the gateway seam; the **Location Resolver** (place-key validation + spanning ZIPs); and the **Stats Engine with borough baselines** (calendar-window aggregates, monthly trend, expected counts and lift vs. pinned borough baselines). **35/35 tests passing** (10 at the original two seams + 11 at the gateway seam + 11 at the resolver seam + 3 hand-checked stats/spanning specs at the brief seam). Run with `python3 -m unittest discover -s tests -t .`.
 
 **What exists:**
 
-- `blockbrief/` package: `brief` (domain types), `gateway` (Socrata adapters for 311/DOB/HPD with SoQL filters, pagination, app token, incremental sync, and canonical schema normalization — verified live), `stats` (deterministic counts — no borough baselines yet), `retriever` (top-K by recency), `composer` (one LLM call via injected client — no real client yet), `verifier` (code citation resolution + judge entailment + quote-overlap fallback), `pipeline` (`generate_brief`).
-- `tests/`: 21 tests across the confirmed seams — rich-block brief, quiet-block brief, verifier categories, and the Data Gateway (`fetch`): normalization per dataset, incremental sync (SoQL + client-side), pagination, canonical schema, unknown-dataset rejection.
-- `fixtures/`: rich-block + quiet-block JSONL snapshots and manifests; raw Socrata responses per endpoint (`fixtures/socrata/`); `FakeLlm` + `FixtureSocrata` doubles in `tests/support.py`.
+- `blockbrief/` package: `brief` (domain types), `location` (resolver: place-key validation, spanning ZIPs, membership) + `location_reference.json` (pinned NYC geography), `gateway` (Socrata adapters for 311/DOB/HPD with SoQL filters, pagination, app token, incremental sync, and canonical schema normalization — verified live), `stats` (calendar-window aggregates + borough baselines), `retriever` (top-K by recency), `composer` (one LLM call via injected client — no real client yet), `verifier` (code citation resolution + judge entailment + quote-overlap fallback), `pipeline` (`generate_brief`).
+- `tests/`: 35 tests across the confirmed seams — rich-block brief, quiet-block brief, hand-checked stats (rich + quiet), spanning-ZIP isolation, verifier categories, the Location Resolver (`place_key`), and the Data Gateway (`fetch`).
+- `fixtures/`: rich-block + quiet-block + spanning-block JSONL snapshots and manifests (with pinned borough baselines); raw Socrata responses per endpoint (`fixtures/socrata/`); `FakeLlm` + `FixtureSocrata` doubles in `tests/support.py`.
 - `CONTEXT.md`: domain vocabulary, confirmed seams, mocking policy, test command.
 
 **Build-plan progress (from §8):**
@@ -20,13 +20,13 @@
 | Day | Work | Status |
 |---|---|---|
 | 1–2 | Data Gateway (311/DOB/HPD) + fixtures | **Complete**: Socrata adapters, incremental sync by created date (DOB: bounded subset re-pull via `dobrundate`), canonical schema, gateway-seam tests |
-| 3 | Location Resolver + Stats Engine (baselines) | Partial: minimal stats; resolver edge cases and borough baselines not built |
+| 3 | Location Resolver + Stats Engine (baselines) | **Complete**: resolver validation + spanning ZIPs; stats with 3/6/12-month windows, monthly trend, and borough baselines matching hand-checked queries |
 | 4 | Retriever + Composer | Partial: minimal retriever; composer needs a real LLM client |
 | 5 | Verifier + Report Renderer | Partial: verifier green at its seam; renderer not built |
 | 6 | Eval harness (golden set + metric scripts) | Not started |
 | 7 | Manual audit + README with measured numbers | Not started |
 
-**Resume from:** Day 3 — **Location Resolver edge cases + borough baselines** (ZIPs spanning multiple community districts; SQL aggregates vs. borough baseline). Then Days 4–7 in order. The Day 1–2 snapshot-manifest writer for fetched Socrata data lands with the eval-block ingestion script.
+**Resume from:** Day 4 — **Retriever + Composer** (structured filters + FTS5 retrieval, one real LLM call with strict JSON). Then Days 5–7 in order. The snapshot-manifest writer for fetched Socrata data lands with the Day 6 eval-block ingestion script.
 
 ---
 

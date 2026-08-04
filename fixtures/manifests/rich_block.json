@@ -1,6 +1,18 @@
 {
   "snapshot_date": "2026-07-01",
-  "version": "fixture-rich-1",
+  "version": "fixture-rich-2",
   "model_version": "pinned-test-model",
-  "source_files": ["../rich_block.jsonl"]
+  "source_files": ["../rich_block.jsonl"],
+  "place": {"housing_units": 1000},
+  "baselines": {
+    "window_months": 12,
+    "BK": {
+      "housing_units": 100000,
+      "datasets": {
+        "311": {"total": 1200, "by_label": {"HEAT/HOT WATER": 240, "RODENT": 200, "NOISE": 480}},
+        "DOB": {"total": 250, "by_label": {"ALTERATION PERMIT": 80, "DEMOLITION PERMIT": 10}},
+        "HPD": {"total": 400, "by_label": {"HEAT/HOT WATER VIOLATION": 80, "MOLD VIOLATION": 120, "SELF-CLOSING DOOR VIOLATION": 60}}
+      }
+    }
+  }
 }

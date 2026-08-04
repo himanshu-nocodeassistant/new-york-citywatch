@@ -9,6 +9,10 @@ from dataclasses import dataclass, field
 class PlaceKey:
     zip_code: str
     community_district: str
+    # (min_lat, min_lon, max_lat, max_lon). Reserved for the ingest-time
+    # snapshot-manifest writer (Day 6 eval-block ingestion); the resolver
+    # does not fabricate geometry, so Day 3 keys carry bbox=None.
+    bbox: tuple | None = None
 
 
 @dataclass(frozen=True)

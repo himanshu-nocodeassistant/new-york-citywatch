@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from blockbrief import gateway, retriever, stats
+from blockbrief import gateway, location, retriever, stats
 from blockbrief.brief import Brief, EvidenceRef, PlaceKey
 from blockbrief.composer import compose
 from blockbrief.verifier import verify
@@ -11,13 +11,9 @@ from blockbrief.verifier import verify
 def generate_brief(place_key: PlaceKey, manifest_path: str, llm) -> Brief:
     manifest = gateway.load_manifest(manifest_path)
     records = gateway.load_records(manifest_path)
-    local_records = [
-        r
-        for r in records
-        if r["zip_code"] == place_key.zip_code and r["community_district"] == place_key.community_district
-    ]
+    local_records = location.records_for(place_key, records)
 
-    snapshot_table = stats.snapshot_stats(local_records)
+    snapshot_table = stats.snapshot_stats(place_key, manifest_path)
     evidence = retriever.retrieve(local_records, k=20)
     context = {
         "place": {"zip_code": place_key.zip_code, "community_district": place_key.community_district},

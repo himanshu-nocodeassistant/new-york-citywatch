@@ -6,12 +6,43 @@ See [PRD.md](PRD.md) for the full spec (Draft v3).
 
 ## Current status (2026-08-04)
 
-First TDD vertical slice complete, and **Day 1–2 is now done**: real Socrata
-ingestion lives behind the Data Gateway (311 `erm2-nwe9`, DOB `ipu4-2q9a`,
-HPD `wvxf-dwi5`) with incremental sync by created date, written test-first at
-the gateway seam (21/21 tests green). Next slice: **Day 3 — Location Resolver
-edge cases + borough baselines**. See PRD §0 for the resume point and
-build-plan progress.
+First TDD vertical slice complete; **Days 1–3 are now done** (35/35 tests
+green). Real Socrata ingestion lives behind the Data Gateway (311 `erm2-nwe9`,
+DOB `ipu4-2q9a`, HPD `wvxf-dwi5`) with incremental sync by created date;
+the **Location Resolver** validates place keys and handles ZIPs spanning
+multiple community districts; the **Stats Engine** computes calendar-window
+aggregates (3/6/12 months + previous 12 months), a monthly trend, and
+borough-baseline expected counts and lift. Next slice: **Day 4 — Retriever +
+Composer**. See PRD §0 for the build-plan progress.
+
+## Day 3 notes (Location Resolver + borough baselines)
+
+- `place_key(zip, community_district) -> PlaceKey` (in `blockbrief/location.py`)
+  normalizes input and **errors rather than guesses**: 5-digit NYC-prefix ZIPs
+  only (100–104, 110–114, 116), `^(MN|BX|BK|QN|SI)\d{2}$` CDs, district ranges
+  per borough (BX 12, BK 18, MN 12, QN 14, SI 3), and — for ZIPs in the
+  reference table — the CD must be one of the ZIP's known districts. 10025
+  spans MN07 + MN09; each side is a distinct place key and `records_for`
+  matches ZIP + CD exactly, so one side never leaks into the other.
+- Reference geography is pinned in `blockbrief/location_reference.json` and
+  was verified against public NYC sources (CB6 ZIP list for 11217 → BK06,
+  CB4 statement for 10001 → MN04, UWS/CD7 + Morningside Heights/CD9 for
+  10025). The rich-block fixture was corrected from the fictional BK08 to
+  the real BK06.
+- `snapshot_stats(place_key, manifest) -> Stats` now returns `total_records`,
+  `by_dataset`, `by_label`, record-type counts, `windows` (3m/6m/12m +
+  previous_12m, calendar months ending at the snapshot date), `monthly_trend`
+  (six completed months), and `baseline`. Baselines are **pinned aggregates in
+  the manifest** (borough totals per dataset/label + housing-unit
+  denominators, `window_months: 12`), computed at ingest from full borough
+  data — never from the stored block subset. Expected = borough total ×
+  place/borough housing-unit share; lift = actual/expected (2 dp; `None`
+  when no baseline exists). Label-level baselines are keyed
+  `dataset:label` because labels are not unique across datasets.
+- `PlaceKey.bbox` exists but is `None` in Day 3: geometry is reserved for the
+  ingest-time manifest writer (Day 6 eval-block ingestion); the resolver does
+  not fabricate it. Small-cell suppression (guardrail 9) is also deferred
+  with the privacy pass.
 
 ## Domain vocabulary
 
@@ -27,6 +58,7 @@ build-plan progress.
 1. **Brief generation (primary):** `generate_brief(place_key, snapshot_manifest) -> Brief` — the whole pipeline, end-to-end against fixture snapshots.
 2. **Verifier (risk-critical):** `verify(finding) -> Verdict` — the truthfulness gate, tested with curated claim categories.
 3. **Data Gateway (Day 1–2 slice):** `fetch(dataset, filters) -> records` — SoQL filters, pagination, incremental sync, and schema normalization, tested against fixture Socrata responses (one per endpoint).
+4. **Location Resolver (Day 3 slice):** `place_key(zip, community_district) -> PlaceKey` — format/range validation and spanning-ZIP edge cases, tested against pinned reference geography (a pure public interface, like the gateway).
 
 Tests live only at these seams. No module-internal tests, no private-method tests, no database-side assertions.
 
