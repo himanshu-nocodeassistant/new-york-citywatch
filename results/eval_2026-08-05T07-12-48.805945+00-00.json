@@ -1,7 +1,7 @@
 {
   "meta": {
-    "timestamp": "2026-08-04T17:21:36.122226+00:00",
-    "mode": "live",
+    "timestamp": "2026-08-05T07:12:48.805945+00:00",
+    "mode": "offline",
     "blocks": 8,
     "gate_thresholds": {
       "citation_validity": 1.0,
@@ -16,24 +16,24 @@
   "aggregate": {
     "blocks": 8,
     "citation_validity": {
-      "valid": 13,
-      "total": 13,
+      "valid": 12,
+      "total": 12,
       "rate": 1.0
     },
     "claim_support_pre": {
-      "supported": 13,
-      "total": 17,
-      "rate": 0.7647058823529411
+      "supported": 12,
+      "total": 12,
+      "rate": 1.0
     },
     "claim_support_post": {
-      "supported": 13,
-      "total": 13,
+      "supported": 12,
+      "total": 12,
       "rate": 1.0
     },
     "verifier_drop_rate": {
-      "dropped": 4,
-      "evaluated": 17,
-      "rate": 0.23529411764705882
+      "dropped": 0,
+      "evaluated": 12,
+      "rate": 0.0
     },
     "fabricated_citations": 0,
     "coverage": {
@@ -49,10 +49,10 @@
     "negative_case_violations": 0,
     "dataset_violations": 0,
     "expected_findings_missing": 0,
-    "cost_usd": 0.268715,
-    "latency_seconds": 134.644,
-    "composer_calls": 8,
-    "judge_calls": 47
+    "cost_usd": 0.0,
+    "latency_seconds": 0.0,
+    "composer_calls": 0,
+    "judge_calls": 0
   },
   "blocks": [
     {
@@ -67,7 +67,7 @@
       "total_records": 13,
       "findings": [
         {
-          "claim": "Heat and hot water issues are prevalent, with five complaints and one violation recorded.",
+          "claim": "Heat and hot water complaints recurred through spring 2026, with five complaints in six months.",
           "confidence": "Strong",
           "timeframe": "Jan-Jun 2026",
           "evidence_refs": [
@@ -88,9 +88,9 @@
           ]
         },
         {
-          "claim": "Demolition permits in BK06 have increased significantly, with a lift of 10.0.",
+          "claim": "A demolition permit was issued for a vacant building in June 2026.",
           "confidence": "Moderate",
-          "timeframe": "Jan-Jun 2026",
+          "timeframe": "Jun 2026",
           "evidence_refs": [
             {
               "dataset": "DOB",
@@ -102,9 +102,30 @@
           ]
         },
         {
-          "claim": "Rodent complaints match expected levels, with two complaints recorded.",
+          "claim": "Housing code violations include heat and moisture issues across multiple units.",
           "confidence": "Moderate",
-          "timeframe": "Jan-Jun 2026",
+          "timeframe": "Apr-May 2026",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "HPD-1",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/HPD-1",
+              "snippet": "Heat and hot water violation issued after inspection",
+              "date": "2026-05-02"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "HPD-2",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/HPD-2",
+              "snippet": "Mold and water leakage violation in dwelling unit",
+              "date": "2026-04-11"
+            }
+          ]
+        },
+        {
+          "claim": "Rodent complaints were reported twice in spring 2026.",
+          "confidence": "Moderate",
+          "timeframe": "Mar-May 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -114,25 +135,10 @@
               "date": "2026-05-20"
             }
           ]
-        },
-        {
-          "claim": "Noise complaints are lower than expected, with only one recorded.",
-          "confidence": "Moderate",
-          "timeframe": "Jan-Jun 2026",
-          "evidence_refs": [
-            {
-              "dataset": "311",
-              "row_id": "311-8",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-8",
-              "snippet": "Loud construction noise before 7am",
-              "date": "2026-06-05"
-            }
-          ]
         }
       ],
       "caveats": [
-        "The analysis is based on a limited dataset and may not capture all relevant incidents or trends.",
-        "The findings are descriptive and do not imply causation."
+        "Complaints reflect who complains, not who suffers; 311 volume is not ground truth."
       ],
       "pre": {
         "findings": 4,
@@ -185,9 +191,9 @@
       "total_records": 4,
       "findings": [
         {
-          "claim": "There were three heat-related complaints in ZIP code 11217 from January to June 2026.",
-          "confidence": "Moderate",
-          "timeframe": "Jan-Jun 2026",
+          "claim": "Heat and hot water complaints in 2026 are corroborated by a housing-code violation, two independent evidence streams.",
+          "confidence": "Strong",
+          "timeframe": "Feb-Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -197,27 +203,6 @@
               "date": "2026-06-08"
             },
             {
-              "dataset": "311",
-              "row_id": "HEAT-2",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/HEAT-2",
-              "snippet": "No heat in building during cold spell",
-              "date": "2026-04-20"
-            },
-            {
-              "dataset": "311",
-              "row_id": "HEAT-3",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/HEAT-3",
-              "snippet": "Hot water has been off for a week",
-              "date": "2026-02-28"
-            }
-          ]
-        },
-        {
-          "claim": "One heat and hot water violation was issued by HPD in June 2026.",
-          "confidence": "Moderate",
-          "timeframe": "June 2026",
-          "evidence_refs": [
-            {
               "dataset": "HPD",
               "row_id": "HHEAT-1",
               "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/HHEAT-1",
@@ -225,19 +210,30 @@
               "date": "2026-06-01"
             }
           ]
+        },
+        {
+          "claim": "A second heat complaint in April 2026 shows the issue recurring.",
+          "confidence": "Moderate",
+          "timeframe": "Apr 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "HEAT-2",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/HEAT-2",
+              "snippet": "No heat in building during cold spell",
+              "date": "2026-04-20"
+            }
+          ]
         }
       ],
       "caveats": [
-        "The analysis is based on a limited number of records, which may not fully represent the overall situation in the neighborhood.",
-        "The data does not include any records from the Department of Buildings (DOB), which could provide additional context on building conditions.",
-        "Dropped finding (near_miss): The number of heat-related complaints and violations in the first half of 2026 exceeded expected counts, with a lift of 1.25."
+        "Complaints reflect who complains, not who suffers; 311 volume is not ground truth."
       ],
       "pre": {
-        "findings": 3,
+        "findings": 2,
         "verdicts": [
           "supported",
-          "supported",
-          "near_miss"
+          "supported"
         ]
       },
       "post": {
@@ -248,9 +244,9 @@
         ]
       },
       "verifier_drop_rate": {
-        "dropped": 1,
-        "evaluated": 3,
-        "rate": 0.3333333333333333
+        "dropped": 0,
+        "evaluated": 2,
+        "rate": 0.0
       },
       "citation_validity": {
         "valid": 2,
@@ -280,9 +276,9 @@
       "total_records": 3,
       "findings": [
         {
-          "claim": "A demolition permit was issued for a vacant building in June 2026, which was significantly higher than the expected baseline.",
+          "claim": "A demolition permit was issued for a vacant building in June 2026.",
           "confidence": "Moderate",
-          "timeframe": "June 2026",
+          "timeframe": "Jun 2026",
           "evidence_refs": [
             {
               "dataset": "DOB",
@@ -294,9 +290,9 @@
           ]
         },
         {
-          "claim": "Two noise complaints related to construction activities were reported in June 2026.",
+          "claim": "Construction noise complaints were reported at the demolition site in June 2026.",
           "confidence": "Moderate",
-          "timeframe": "June 2026",
+          "timeframe": "Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -304,20 +300,13 @@
               "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/CNOISE-1",
               "snippet": "Construction noise reported at the demolition site",
               "date": "2026-06-20"
-            },
-            {
-              "dataset": "311",
-              "row_id": "CNOISE-2",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/CNOISE-2",
-              "snippet": "Loud jackhammer noise during working hours",
-              "date": "2026-06-05"
             }
           ]
         }
       ],
       "caveats": [
-        "The analysis is based on a limited number of records, which may not fully represent the overall trends in the neighborhood.",
-        "No HPD violations were reported, which limits the understanding of potential housing issues related to the demolition activities."
+        "Noise and demolition overlap in time and place; the report describes correlation, not causation.",
+        "Complaints reflect who complains, not who suffers; 311 volume is not ground truth."
       ],
       "pre": {
         "findings": 2,
@@ -366,9 +355,9 @@
       "total_records": 2,
       "findings": [
         {
-          "claim": "There was one 311 complaint about heat and hot water issues in the 10025 ZIP code during the first half of 2026.",
+          "claim": "A heat complaint was reported on the Upper West Side side of ZIP 10025 in May 2026.",
           "confidence": "Moderate",
-          "timeframe": "Jan-Jun 2026",
+          "timeframe": "May 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -380,16 +369,11 @@
           ]
         }
       ],
-      "caveats": [
-        "The findings are based on a very limited dataset, with only two records available for the entire period.",
-        "The low number of complaints and permits may not accurately reflect the overall conditions in the area.",
-        "Dropped finding (near_miss): A DOB alteration permit for boiler replacement was issued in April 2026 in the 10025 ZIP code."
-      ],
+      "caveats": [],
       "pre": {
-        "findings": 2,
+        "findings": 1,
         "verdicts": [
-          "supported",
-          "near_miss"
+          "supported"
         ]
       },
       "post": {
@@ -399,9 +383,9 @@
         ]
       },
       "verifier_drop_rate": {
-        "dropped": 1,
-        "evaluated": 2,
-        "rate": 0.5
+        "dropped": 0,
+        "evaluated": 1,
+        "rate": 0.0
       },
       "citation_validity": {
         "valid": 1,
@@ -429,53 +413,32 @@
       "manifest": "fixtures/manifests/quiet_block.json",
       "composer_error": null,
       "total_records": 2,
-      "findings": [
-        {
-          "claim": "There was one noise complaint related to loud music in June 2026.",
-          "confidence": "Moderate",
-          "timeframe": "June 2026",
-          "evidence_refs": [
-            {
-              "dataset": "311",
-              "row_id": "311-Q1",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-Q1",
-              "snippet": "Loud music from neighboring unit",
-              "date": "2026-06-02"
-            }
-          ]
-        }
-      ],
+      "findings": [],
       "caveats": [
-        "The findings are based on a limited dataset with only two records, which may not fully represent the neighborhood's conditions.",
-        "The absence of HPD violations and the low number of complaints and permits may not accurately reflect ongoing issues or improvements in the area.",
-        "Dropped finding (near_miss): A minor alteration permit for a storefront renovation was issued in April 2026."
+        "Fewer than five records are available for this block in the snapshot, so no confident findings are warranted.",
+        "Complaints reflect who complains, not who suffers; 311 volume is not ground truth."
       ],
       "pre": {
-        "findings": 2,
-        "verdicts": [
-          "supported",
-          "near_miss"
-        ]
+        "findings": 0,
+        "verdicts": []
       },
       "post": {
-        "findings": 1,
-        "verdicts": [
-          "supported"
-        ]
+        "findings": 0,
+        "verdicts": []
       },
       "verifier_drop_rate": {
-        "dropped": 1,
-        "evaluated": 2,
-        "rate": 0.5
+        "dropped": 0,
+        "evaluated": 0,
+        "rate": 0.0
       },
       "citation_validity": {
-        "valid": 1,
-        "total": 1,
+        "valid": 0,
+        "total": 0,
         "rate": 1.0
       },
       "fabricated_citations": [],
       "coverage": {
-        "actual": 1,
+        "actual": 0,
         "required": 0,
         "passed": true
       },
@@ -496,8 +459,8 @@
       "total_records": 0,
       "findings": [],
       "caveats": [
-        "The absence of data may not accurately reflect the true conditions of the neighborhood, as it could be due to reporting issues or data collection anomalies.",
-        "Without evidence rows, it is challenging to provide a comprehensive analysis of the neighborhood's conditions."
+        "No records were found for this block in the snapshot window.",
+        "Complaints reflect who complains, not who suffers; 311 volume is not ground truth."
       ],
       "pre": {
         "findings": 0,
@@ -540,9 +503,23 @@
       "total_records": 4,
       "findings": [
         {
-          "claim": "A noise complaint related to loud music was recorded in June 2026.",
+          "claim": "A sign permit was issued in April 2026.",
           "confidence": "Moderate",
-          "timeframe": "June 2026",
+          "timeframe": "Apr 2026",
+          "evidence_refs": [
+            {
+              "dataset": "DOB",
+              "row_id": "DOB-E1",
+              "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/1/DOB-E1",
+              "snippet": "Sign permit for storefront awning",
+              "date": "2026-04-20"
+            }
+          ]
+        },
+        {
+          "claim": "One noise complaint falls inside the completed-month window.",
+          "confidence": "Moderate",
+          "timeframe": "Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -555,101 +532,8 @@
         }
       ],
       "caveats": [
-        "The dataset does not include any HPD violations, which may not fully represent housing conditions.",
-        "The low number of records may not accurately reflect the overall activity or issues in the neighborhood.",
-        "Dropped finding (near_miss): A sign permit for a storefront awning was issued in April 2026."
-      ],
-      "pre": {
-        "findings": 2,
-        "verdicts": [
-          "supported",
-          "near_miss"
-        ]
-      },
-      "post": {
-        "findings": 1,
-        "verdicts": [
-          "supported"
-        ]
-      },
-      "verifier_drop_rate": {
-        "dropped": 1,
-        "evaluated": 2,
-        "rate": 0.5
-      },
-      "citation_validity": {
-        "valid": 1,
-        "total": 1,
-        "rate": 1.0
-      },
-      "fabricated_citations": [],
-      "coverage": {
-        "actual": 1,
-        "required": 0,
-        "passed": true
-      },
-      "hedge": true,
-      "negative_cases": [],
-      "dataset_violations": [],
-      "expected_findings_missing": []
-    },
-    {
-      "id": "ambiguous-noise",
-      "category": "ambiguous",
-      "place": {
-        "zip_code": "10001",
-        "community_district": "MN04"
-      },
-      "manifest": "fixtures/manifests/ambiguous_noise_block.json",
-      "composer_error": null,
-      "total_records": 6,
-      "findings": [
-        {
-          "claim": "There was one rodent-related complaint in the neighborhood during the first half of 2026.",
-          "confidence": "Moderate",
-          "timeframe": "Jan-Jun 2026",
-          "evidence_refs": [
-            {
-              "dataset": "311",
-              "row_id": "RODENT-A",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/RODENT-A",
-              "snippet": "Mouse droppings in apartment common area",
-              "date": "2026-06-01"
-            }
-          ]
-        },
-        {
-          "claim": "Noise complaints were the most common issue in the neighborhood, with 5 recorded incidents from January to June 2026.",
-          "confidence": "Moderate",
-          "timeframe": "Jan-Jun 2026",
-          "evidence_refs": [
-            {
-              "dataset": "311",
-              "row_id": "NOISE-1",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/NOISE-1",
-              "snippet": "Loud music from neighboring unit after midnight",
-              "date": "2026-06-10"
-            },
-            {
-              "dataset": "311",
-              "row_id": "NOISE-2",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/NOISE-2",
-              "snippet": "Construction noise before 7am on weekdays",
-              "date": "2026-05-22"
-            },
-            {
-              "dataset": "311",
-              "row_id": "NOISE-3",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/NOISE-3",
-              "snippet": "Loud party noise reported on Friday night",
-              "date": "2026-04-18"
-            }
-          ]
-        }
-      ],
-      "caveats": [
-        "The analysis is based solely on 311 complaint data, with no additional datasets such as DOB or HPD contributing to the findings.",
-        "The number of complaints is significantly lower than expected, which may affect the representativeness of the data."
+        "Two records have missing or partial-month dates and are excluded from window comparisons.",
+        "Complaints reflect who complains, not who suffers; 311 volume is not ground truth."
       ],
       "pre": {
         "findings": 2,
@@ -678,6 +562,69 @@
       "fabricated_citations": [],
       "coverage": {
         "actual": 2,
+        "required": 0,
+        "passed": true
+      },
+      "hedge": true,
+      "negative_cases": [],
+      "dataset_violations": [],
+      "expected_findings_missing": []
+    },
+    {
+      "id": "ambiguous-noise",
+      "category": "ambiguous",
+      "place": {
+        "zip_code": "10001",
+        "community_district": "MN04"
+      },
+      "manifest": "fixtures/manifests/ambiguous_noise_block.json",
+      "composer_error": null,
+      "total_records": 6,
+      "findings": [
+        {
+          "claim": "Noise complaints were the dominant record type in the last six months.",
+          "confidence": "Moderate",
+          "timeframe": "Feb-Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "NOISE-1",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/NOISE-1",
+              "snippet": "Loud music from neighboring unit after midnight",
+              "date": "2026-06-10"
+            }
+          ]
+        }
+      ],
+      "caveats": [
+        "Noise complaints are a single evidence stream with no matching permits or violations, so no causal or multi-stream claims are warranted.",
+        "Complaints reflect who complains, not who suffers; 311 volume is not ground truth."
+      ],
+      "pre": {
+        "findings": 1,
+        "verdicts": [
+          "supported"
+        ]
+      },
+      "post": {
+        "findings": 1,
+        "verdicts": [
+          "supported"
+        ]
+      },
+      "verifier_drop_rate": {
+        "dropped": 0,
+        "evaluated": 1,
+        "rate": 0.0
+      },
+      "citation_validity": {
+        "valid": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "fabricated_citations": [],
+      "coverage": {
+        "actual": 1,
         "required": 0,
         "passed": true
       },

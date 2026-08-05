@@ -6,23 +6,43 @@ See [PRD.md](PRD.md) for the full spec (Draft v3).
 
 ## Current status (2026-08-04)
 
-**Days 1–7 complete — 117/117 tests green.** Real Socrata ingestion lives
-behind the Data Gateway (311 `erm2-nwe9`, DOB `ipu4-2q9a`, HPD `wvxf-dwi5`)
-with incremental sync by created date; the **Location Resolver** validates
-place keys and handles ZIPs spanning multiple community districts; the
-**Stats Engine** computes calendar-window aggregates, a monthly trend, and
-borough-baseline expected counts and lift; the **Evidence Retriever** and
-**SQLite FTS5 corpus indexer** return top-K rows; the **Brief Composer**
-enforces the strict-JSON contract; the **ranking rubric** orders findings by
-recency/lift/diversity/severity/citation strength (cap 8 before judge calls);
-the **Verifier** resolves citations in code and enforces the Strong-tier rule;
-the **Report Renderer** emits escaped HTML; and the **eval harness** runs an
-8-block golden set (documented/quiet/ambiguous) with metric scripts, a
-regression gate, and offline/live modes. The **live eval passed the gate**
-(2026-08-04, gpt-4o): citation validity 100%, post-verifier claim support
-100%, coverage 4/4, hedge 4/4, 0 fabricated citations, $0.034/report,
-17 s/report. See [README.md](README.md), [docs/postmortem.md](docs/postmortem.md),
-and `results/`.
+**Days 1–7 complete + real-data eval — 144/144 tests green.** Real Socrata
+ingestion lives behind the Data Gateway (311 `erm2-nwe9`, DOB `ipu4-2q9a`,
+HPD `wvxf-dwi5`); the **Location Resolver** validates place keys and handles
+spanning ZIPs; the **Stats Engine** computes calendar-window aggregates, a
+monthly trend, and borough-baseline counts/lift; the **Evidence Retriever** is
+now stats-aware (top labels across datasets each contribute rows); the **Brief
+Composer** enforces strict JSON with exact `top_facts` counts; the **Verifier**
+checks claim numbers deterministically against stats before the entailment
+judge; the **Report Renderer** emits escaped HTML; and the **eval harness**
+runs an 8-block golden set with a regression gate in offline/live modes. The
+**real-data eval passed the gate on 2026-08-05** (DeepSeek deepseek-chat, 8
+blocks, ~395k ingested records): citation validity 100% (31/31), post-verifier
+claim support 100%, coverage 4/4, hedge 4/4, 0 fabricated citations,
+$0.008/report production, 18 s/report. See [README.md](README.md),
+[docs/postmortem.md](docs/postmortem.md), and `results/`.
+
+## Real-data eval notes (2026-08-05)
+
+- **Data:** `data/eval_blocks/` holds zip-bounded snapshots for 8 real blocks
+  (gitignored; ~395k records). Borough baselines are real — computed
+  server-side via `gateway.fetch_aggregate` (`$select/$group`; Brooklyn 311:
+  1,168,675 in the 12-month window) — and coverage-stamped. Housing-unit
+  denominators are `None` (Phase 1), so `expected`/`lift` are `None`.
+- **Golden set:** `eval/golden_set_real.json` — blocks grounded in the actual
+  counts (documented: 11217/BK06, 11226/BK14, 10025/MN07, 10031/MN09; quiet:
+  11251/BK02, 10307/SI03; ambiguous: 10001/MN04, 10023/MN07). Categories were
+  adjusted to the data (e.g., midtown-south is ambiguous, not documented).
+- **Fixes the real run forced:** (1) the LLM judge rubber-stamped wrong counts
+  ("8,449 Class B" vs stats 7,741) — the verifier now checks every claim
+  number against the stats deterministically before the judge; (2) recency-only
+  evidence was parking-dominated — retrieval is stats-aware; (3) 311
+  descriptors like "Other"/"N/A" broke snippet matching — a snippet matching
+  the row's label now resolves; (4) quiet blocks over-produced findings —
+  golden `max_findings` is enforced at generation; (5) ZIP codes in claims
+  ("ZIP 10025") were misread as counts — now skipped.
+- **Models:** DeepSeek `deepseek-chat` (via `DEEPSEEK_API_KEY` in `.env`)
+  passes the gate at $0.008/report production; gpt-4o passes at ~6× the cost.
 
 ## Day 6 notes (Eval harness + live wiring)
 

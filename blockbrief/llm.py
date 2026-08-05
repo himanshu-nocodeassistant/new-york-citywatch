@@ -62,7 +62,11 @@ claim citing only DOB rows is never Strong. When in doubt, use Moderate.
 Hard rules for findings:
 - NEVER omit evidence_refs — a finding without at least one evidence_ref is invalid.
 - Cite ONLY rows that exist in the evidence list, copying dataset, row_id, url, \
-snippet, and date exactly.
+snippet, and date exactly. The "snippet" must be copied VERBATIM from the \
+evidence row's "description" (which may be short, like "Other" or "N/A"); if \
+the description is generic, you may copy the row's label instead.
+- NEVER invent a row_id, url, or snippet. If no evidence row supports a claim, \
+do not write the claim — the verifier rejects every citation that does not resolve.
 - Every number in a claim must be EXACTLY the number in the stats table for that \
 label and window (no rounding, no approximation). If you cannot verify the exact \
 number, describe the pattern qualitatively (e.g. "the most common complaint type") \
@@ -71,6 +75,8 @@ without stating a number.
 - Prefer writing findings from a top_facts "suggested_claim", copying the count verbatim (with commas); you may adjust only the label wording, and you must attach matching evidence rows. A wrong number is rejected by the verifier, so when in doubt, omit the number.
 - The cited snippet must be about the same subject as the claim: a claim about \
 violations must cite a violation row, a claim about heat must cite a heat row.
+- If the snapshot total_records is very small (fewer than 20 records), write at \
+most 2-3 findings and lead with caveats about thin data.
 - "caveats": array of strings.
 
 Order findings by the label_rank scores in the snapshot metadata when present \

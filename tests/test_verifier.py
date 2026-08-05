@@ -117,6 +117,15 @@ class DeterministicNumberCheckTests(unittest.TestCase):
         self.assertEqual(verdict.status, "supported")
         self.assertEqual(llm.judge_calls, 1)
 
+    def test_zip_codes_in_claims_are_not_checked_as_counts(self):
+        llm = FakeLlm(judge_status="supported")
+        finding = _finding(claim="A heat complaint was reported on the Upper West Side side of ZIP 10025 in May 2026.")
+
+        verdict = verify(finding, self.records, llm, stats=self.stats)
+
+        self.assertEqual(verdict.status, "supported")
+        self.assertEqual(llm.judge_calls, 1)
+
     def test_without_stats_number_check_is_skipped(self):
         llm = FakeLlm(judge_status="supported")
         finding = _finding(claim="There were 8,449 Class B violations in the past year.")
@@ -125,3 +134,21 @@ class DeterministicNumberCheckTests(unittest.TestCase):
 
         self.assertEqual(verdict.status, "supported")
         self.assertEqual(llm.judge_calls, 1)
+
+    def test_snippet_matching_label_resolves_generic_description_rows(self):
+        record = {
+            "dataset": "311",
+            "row_id": "69544566",
+            "url": "u",
+            "zip_code": "10023",
+            "community_district": "MN07",
+            "record_type": "complaint",
+            "label": "Noise - Helicopter",
+            "description": "Other",
+            "created_date": "2026-06-30",
+        }
+        finding = _finding(refs=[_ref(snippet="Noise - Helicopter", row_id="69544566")])
+
+        verdict = verify(finding, [record], FakeLlm(judge_status="supported"))
+
+        self.assertEqual(verdict.status, "supported")

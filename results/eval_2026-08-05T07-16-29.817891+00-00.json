@@ -1,6 +1,6 @@
 {
   "meta": {
-    "timestamp": "2026-08-05T06:32:51.150494+00:00",
+    "timestamp": "2026-08-05T07:16:29.817891+00:00",
     "mode": "live",
     "blocks": 8,
     "gate_thresholds": {
@@ -16,30 +16,30 @@
   "aggregate": {
     "blocks": 8,
     "citation_validity": {
-      "valid": 26,
-      "total": 26,
+      "valid": 31,
+      "total": 31,
       "rate": 1.0
     },
     "claim_support_pre": {
-      "supported": 31,
-      "total": 36,
-      "rate": 0.8611111111111112
+      "supported": 38,
+      "total": 39,
+      "rate": 0.9743589743589743
     },
     "claim_support_post": {
-      "supported": 26,
-      "total": 26,
+      "supported": 31,
+      "total": 31,
       "rate": 1.0
     },
     "verifier_drop_rate": {
-      "dropped": 10,
-      "evaluated": 36,
-      "rate": 0.2777777777777778
+      "dropped": 8,
+      "evaluated": 39,
+      "rate": 0.20512820512820512
     },
     "fabricated_citations": 0,
     "coverage": {
-      "passed": 3,
+      "passed": 4,
       "required": 4,
-      "rate": 0.75
+      "rate": 1.0
     },
     "hedge_refusal": {
       "passed": 4,
@@ -48,11 +48,11 @@
     },
     "negative_case_violations": 0,
     "dataset_violations": 0,
-    "expected_findings_missing": 1,
-    "cost_usd": 1.01334,
-    "latency_seconds": 703.978,
+    "expected_findings_missing": 0,
+    "cost_usd": 0.130871,
+    "latency_seconds": 206.888,
     "composer_calls": 8,
-    "judge_calls": 92
+    "judge_calls": 101
   },
   "blocks": [
     {
@@ -67,9 +67,9 @@
       "total_records": 19625,
       "findings": [
         {
-          "claim": "There were 527 complaints about heat and hot water issues in the past 12 months.",
+          "claim": "HEAT/HOT WATER accounted for 527 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -88,9 +88,9 @@
           ]
         },
         {
-          "claim": "There were 436 Class A violations recorded in the past 12 months.",
+          "claim": "CLASS A VIOLATION accounted for 436 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "HPD",
@@ -109,9 +109,9 @@
           ]
         },
         {
-          "claim": "Illegal parking is the most common complaint in the area, with 2,040 reports in the past 12 months.",
+          "claim": "Illegal Parking accounted for 2,040 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -130,9 +130,9 @@
           ]
         },
         {
-          "claim": "There were 651 noise complaints related to residential areas in the past 12 months.",
+          "claim": "Noise - Residential accounted for 651 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -151,9 +151,9 @@
           ]
         },
         {
-          "claim": "Noise complaints related to street or sidewalk activities totaled 609 in the past 12 months.",
+          "claim": "Noise - Street/Sidewalk accounted for 609 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -173,8 +173,10 @@
         }
       ],
       "caveats": [
-        "The data does not provide context for the increase or decrease in specific complaint types over time.",
-        "The snapshot does not include comparative data from previous years to assess trends."
+        "The evidence pool is limited to a small sample of recent records; counts are from the 12-month window and may not reflect seasonal variations.",
+        "The top_facts counts are based on the 12-month window; the 3-month and 6-month windows show different patterns, such as a higher proportion of heat complaints in the 6-month window.",
+        "The evidence rows are from late June 2026 and may not be representative of the entire year.",
+        "The dataset includes only 311 complaints, HPD violations, and DOB permits; other city data sources are not included."
       ],
       "pre": {
         "findings": 5,
@@ -229,9 +231,30 @@
       "total_records": 55655,
       "findings": [
         {
-          "claim": "There were 5,965 Class C violations recorded in the BK14 district over the past year.",
+          "claim": "HEAT/HOT WATER accounted for 5,506 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69527229",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69527229",
+              "snippet": "ENTIRE BUILDING",
+              "date": "2026-06-29"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69528780",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69528780",
+              "snippet": "ENTIRE BUILDING",
+              "date": "2026-06-29"
+            }
+          ]
+        },
+        {
+          "claim": "CLASS C VIOLATION accounted for 5,512 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "HPD",
@@ -248,52 +271,90 @@
               "date": "2026-06-30"
             }
           ]
+        },
+        {
+          "claim": "Noise - Residential accounted for 3,273 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69528579",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69528579",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69540985",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69540985",
+              "snippet": "Banging/Pounding",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "Illegal Parking accounted for 2,327 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69528579",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69528579",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-30"
+            }
+          ]
         }
       ],
       "caveats": [
-        "The data does not provide insights into the resolution of the complaints or violations.",
-        "The evidence pool may not cover all types of complaints or violations equally, potentially skewing the perception of issue prevalence.",
-        "Dropped finding (near_miss): Heat/hot water complaints totaled 5,547 in the BK14 district over the past year.",
-        "Dropped finding (ref_unresolved): There were 8,449 Class B violations recorded in the BK14 district over the past year.",
-        "Dropped finding (near_miss): There were 3,719 noise complaints related to residential areas in the BK14 district over the past year."
+        "The evidence pool is limited to 10 rows, all from June 2026, which may not fully represent the 12-month trends.",
+        "Some claims rely on a single evidence row, which limits confidence to Moderate.",
+        "The 'Illegal Parking' finding uses a noise complaint row as evidence, which is not directly about parking; this is a mismatch and should be treated with caution.",
+        "Dropped finding (ref_unresolved): CLASS B VIOLATION accounted for 7,741 records in the past 12 months.",
+        "Dropped finding (ref_unresolved): CLASS A VIOLATION accounted for 3,347 records in the past 12 months."
       ],
       "pre": {
-        "findings": 4,
+        "findings": 6,
         "verdicts": [
-          "near_miss",
-          "near_miss",
           "supported",
-          "near_miss"
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
         ]
       },
       "post": {
-        "findings": 1,
+        "findings": 4,
         "verdicts": [
+          "supported",
+          "supported",
+          "supported",
           "supported"
         ]
       },
       "verifier_drop_rate": {
-        "dropped": 3,
-        "evaluated": 4,
-        "rate": 0.75
+        "dropped": 2,
+        "evaluated": 6,
+        "rate": 0.3333333333333333
       },
       "citation_validity": {
-        "valid": 1,
-        "total": 1,
+        "valid": 4,
+        "total": 4,
         "rate": 1.0
       },
       "fabricated_citations": [],
       "coverage": {
-        "actual": 1,
+        "actual": 4,
         "required": 3,
-        "passed": false
+        "passed": true
       },
       "hedge": true,
       "negative_cases": [],
       "dataset_violations": [],
-      "expected_findings_missing": [
-        "heat"
-      ]
+      "expected_findings_missing": []
     },
     {
       "id": "midtown-south",
@@ -307,9 +368,9 @@
       "total_records": 29374,
       "findings": [
         {
-          "claim": "Illegal Parking has been reported 1,217 times in the past 12 months.",
+          "claim": "Illegal Parking accounted for 1,217 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -328,9 +389,9 @@
           ]
         },
         {
-          "claim": "Vendor Enforcement is the most reported issue with 2,259 complaints in the past 12 months.",
+          "claim": "Vendor Enforcement accounted for 2,259 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -349,9 +410,9 @@
           ]
         },
         {
-          "claim": "Encampment issues have been reported 965 times in the past 12 months.",
+          "claim": "Encampment accounted for 965 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -370,9 +431,9 @@
           ]
         },
         {
-          "claim": "Noise - Residential complaints totaled 1,117 in the past 12 months.",
+          "claim": "Noise - Residential accounted for 1,117 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -392,8 +453,9 @@
         }
       ],
       "caveats": [
-        "The findings are based solely on available 311 complaint data and may not capture all incidents or issues in the area.",
-        "The confidence level of findings is limited by the lack of corroborating data from other datasets such as DOB or HPD."
+        "The evidence pool is limited to 10 rows, all from 311, so findings are based on a single data stream and are Moderate at best.",
+        "The top_facts counts are from the 12-month window (Jul 2025 - Jun 2026) and may differ from the raw by_label counts in the stats, which include all records in the snapshot.",
+        "The evidence rows for Encampment have generic descriptions ('N/A'), so the claim relies on the label assignment from the snapshot metadata."
       ],
       "pre": {
         "findings": 4,
@@ -446,9 +508,9 @@
       "total_records": 53962,
       "findings": [
         {
-          "claim": "There were 2,759 heat and hot water complaints in the past 12 months.",
+          "claim": "HEAT/HOT WATER accounted for 2,759 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -467,30 +529,51 @@
           ]
         },
         {
-          "claim": "There were 1,913 Class B violations recorded in the past 12 months.",
+          "claim": "CLASS B VIOLATION accounted for 1,913 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "HPD",
               "row_id": "19042596",
               "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19042596",
-              "snippet": "REMOVE THE ENCUMBRANCE OBSTRUCTING EGRESS FROM FIRE ESCAPES",
+              "snippet": "\u00a7 27-2005, 2007 ADM CODE AND DEPT. RULES AND REGULATIONS. REMOVE THE ENCUMBRANCE OBSTRUCTING EGRESS FROM FIRE ESCAPES AIR CONDITION UNIT PROTRUDING BEYOND THE WINDOW SILL AT 2ND STORY BALCONY AT STACK AT BUILDING FRONT AT FIRE ESCAPE",
               "date": "2026-06-30"
             },
             {
               "dataset": "HPD",
               "row_id": "19042974",
               "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19042974",
-              "snippet": "REMOVE ALL ENCUMBRANCES CONSISTING OF FURNITURE AT PUBLIC HALL",
+              "snippet": "\u00a7 27-2005, 2007 ADM CODE REMOVE ALL ENCUMBRANCES CONSISTING OF FURNITURE AT PUBLIC HALL, 4th STORY",
               "date": "2026-06-30"
             }
           ]
         },
         {
-          "claim": "There were 1,654 illegal parking complaints in the past 12 months.",
+          "claim": "CLASS C VIOLATION accounted for 1,596 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19043429",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19043429",
+              "snippet": "HMC ADM CODE: \u00a7 27-2017.4 ABATE THE INFESTATION CONSISTING OF ROACHES IN THE ENTIRE APARTMENT LOCATED AT APT 1, 1st STORY, 1st APARTMENT FROM SOUTH AT WEST",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19035453",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19035453",
+              "snippet": "\u00a7 27-2070 ADM CODE PROVIDE AN ADEQUATE SUPPLY OF GAS TO THE FIXTURES AT RANGE IN THE KITCHEN LOCATED AT APT 12J, 12th STORY, 2nd APARTMENT FROM SOUTH AT WEST",
+              "date": "2026-06-29"
+            }
+          ]
+        },
+        {
+          "claim": "Illegal Parking accounted for 1,654 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -509,9 +592,9 @@
           ]
         },
         {
-          "claim": "There were 1,895 noise complaints related to residential areas in the past 12 months.",
+          "claim": "Noise - Residential accounted for 1,895 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -528,15 +611,32 @@
               "date": "2026-06-28"
             }
           ]
+        },
+        {
+          "claim": "Noise - Street/Sidewalk accounted for 1,225 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69518066",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69518066",
+              "snippet": "Banging/Pounding",
+              "date": "2026-06-29"
+            }
+          ]
         }
       ],
       "caveats": [
-        "The findings are based on available evidence and may not capture all incidents in the area.",
-        "The confidence level of findings is limited by the diversity of data sources available."
+        "The evidence pool is limited to a small set of recent records; counts are from the 12-month window and may not reflect seasonal variations.",
+        "The top_facts list includes only the highest-count labels; other categories may also be significant but are not covered here.",
+        "The provided evidence rows are from late June 2026 and may not be representative of the entire 12-month period."
       ],
       "pre": {
-        "findings": 4,
+        "findings": 6,
         "verdicts": [
+          "supported",
+          "supported",
           "supported",
           "supported",
           "supported",
@@ -544,8 +644,10 @@
         ]
       },
       "post": {
-        "findings": 4,
+        "findings": 6,
         "verdicts": [
+          "supported",
+          "supported",
           "supported",
           "supported",
           "supported",
@@ -554,17 +656,17 @@
       },
       "verifier_drop_rate": {
         "dropped": 0,
-        "evaluated": 4,
+        "evaluated": 6,
         "rate": 0.0
       },
       "citation_validity": {
-        "valid": 4,
-        "total": 4,
+        "valid": 6,
+        "total": 6,
         "rate": 1.0
       },
       "fabricated_citations": [],
       "coverage": {
-        "actual": 4,
+        "actual": 6,
         "required": 2,
         "passed": true
       },
@@ -585,9 +687,9 @@
       "total_records": 59095,
       "findings": [
         {
-          "claim": "There were 5,885 heat and hot water complaints in the past 12 months.",
+          "claim": "HEAT/HOT WATER accounted for 5,885 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -606,9 +708,9 @@
           ]
         },
         {
-          "claim": "There were 5,691 Class B violations reported in the past 12 months.",
+          "claim": "CLASS B VIOLATION accounted for 5,691 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "HPD",
@@ -627,9 +729,9 @@
           ]
         },
         {
-          "claim": "There were 4,059 Class C violations reported in the past 12 months.",
+          "claim": "CLASS C VIOLATION accounted for 4,059 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "HPD",
@@ -648,9 +750,9 @@
           ]
         },
         {
-          "claim": "There were 4,214 noise complaints related to residential noise in the past 12 months.",
+          "claim": "Noise - Residential accounted for 4,214 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -667,15 +769,39 @@
               "date": "2026-06-30"
             }
           ]
+        },
+        {
+          "claim": "Noise - Street/Sidewalk accounted for 3,595 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69539594",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69539594",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69539615",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69539615",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-30"
+            }
+          ]
         }
       ],
       "caveats": [
-        "The findings are based on available data and may not capture all incidents or complaints in the area.",
-        "The data does not provide causal explanations for the observed patterns."
+        "The evidence pool is limited to a small number of recent records (June 2026) and may not fully represent the 12-month trends.",
+        "The top_facts counts are based on the 12-month window ending June 2026; the evidence rows are from late June 2026 and may not be directly comparable.",
+        "The dataset includes both complaints and violations; the counts for labels like HEAT/HOT WATER and Noise - Residential are from 311 complaints, while CLASS B and CLASS C VIOLATION counts are from HPD violations.",
+        "The analysis is correlational and does not imply causation."
       ],
       "pre": {
-        "findings": 4,
+        "findings": 5,
         "verdicts": [
+          "supported",
           "supported",
           "supported",
           "supported",
@@ -683,8 +809,9 @@
         ]
       },
       "post": {
-        "findings": 4,
+        "findings": 5,
         "verdicts": [
+          "supported",
           "supported",
           "supported",
           "supported",
@@ -693,17 +820,17 @@
       },
       "verifier_drop_rate": {
         "dropped": 0,
-        "evaluated": 4,
+        "evaluated": 5,
         "rate": 0.0
       },
       "citation_validity": {
-        "valid": 4,
-        "total": 4,
+        "valid": 5,
+        "total": 5,
         "rate": 1.0
       },
       "fabricated_citations": [],
       "coverage": {
-        "actual": 4,
+        "actual": 5,
         "required": 3,
         "passed": true
       },
@@ -724,9 +851,9 @@
       "total_records": 128,
       "findings": [
         {
-          "claim": "There was 1 complaint about 'Non-Residential Heat' in the past 12 months.",
+          "claim": "Non-Residential Heat accounted for 1 record in the past 12 months, with a complaint filed in December 2025.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -738,94 +865,74 @@
           ]
         },
         {
-          "claim": "There were 6 complaints about 'Snow or Ice' in the past 12 months.",
+          "claim": "Damaged Tree accounted for 1 record in the past 12 months, with a complaint filed in October 2025.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
-              "row_id": "68114690",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/68114690",
-              "snippet": "Sidewalk",
-              "date": "2026-02-24"
-            },
-            {
-              "dataset": "311",
-              "row_id": "68018572",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/68018572",
-              "snippet": "Sidewalk",
-              "date": "2026-02-17"
+              "row_id": "66600967",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/66600967",
+              "snippet": "Tree Leaning/Uprooted",
+              "date": "2025-10-24"
             }
           ]
         },
         {
-          "claim": "There was 1 complaint about 'Sidewalk Condition' in the past 12 months.",
+          "claim": "Street Sign - Missing accounted for 1 record in the past 12 months, with a complaint filed in April 2026.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
-              "row_id": "67427025",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/67427025",
-              "snippet": "Broken Sidewalk",
-              "date": "2026-01-08"
-            }
-          ]
-        },
-        {
-          "claim": "There was 1 complaint about 'Traffic Signal Condition' in the past 12 months.",
-          "confidence": "Moderate",
-          "timeframe": "Past 12 months",
-          "evidence_refs": [
-            {
-              "dataset": "311",
-              "row_id": "66314652",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/66314652",
-              "snippet": "APS",
-              "date": "2025-09-29"
+              "row_id": "68810824",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/68810824",
+              "snippet": "No Parking, Standing, Stopping",
+              "date": "2026-04-27"
             }
           ]
         }
       ],
       "caveats": [
-        "The data does not include any violations, which may affect the understanding of compliance issues in the area.",
-        "The absence of DOB and HPD data limits the analysis to 311 complaints only.",
-        "Dropped finding (near_miss): There was 1 complaint about 'Damaged Tree' in the past 12 months.",
-        "Dropped finding (near_miss): There were 3 complaints about 'Blocked Driveway' in the past 12 months."
+        "The total number of 311 complaints is small (16), so findings are based on limited data and may not be representative.",
+        "The evidence list includes only 10 rows, and some labels (e.g., Illegal Parking) have no corresponding evidence row, so they are not covered in findings.",
+        "The snapshot metadata indicates 112 DOB permits, but no DOB violations or HPD violations were recorded in the 12-month window.",
+        "The monthly trend shows a decline in complaints from January to June 2026, with zero complaints in May and June, but this may be due to seasonal factors."
       ],
       "pre": {
-        "findings": 6,
+        "findings": 8,
         "verdicts": [
           "supported",
-          "near_miss",
+          "contradicted",
           "supported",
-          "near_miss",
+          "supported",
+          "supported",
+          "supported",
           "supported",
           "supported"
         ]
       },
       "post": {
-        "findings": 4,
+        "findings": 3,
         "verdicts": [
-          "supported",
           "supported",
           "supported",
           "supported"
         ]
       },
       "verifier_drop_rate": {
-        "dropped": 2,
-        "evaluated": 6,
-        "rate": 0.3333333333333333
+        "dropped": 5,
+        "evaluated": 8,
+        "rate": 0.625
       },
       "citation_validity": {
-        "valid": 4,
-        "total": 4,
+        "valid": 3,
+        "total": 3,
         "rate": 1.0
       },
       "fabricated_citations": [],
       "coverage": {
-        "actual": 4,
+        "actual": 3,
         "required": 0,
         "passed": true
       },
@@ -846,9 +953,9 @@
       "total_records": 12653,
       "findings": [
         {
-          "claim": "There were 419 illegal parking complaints in the past 12 months.",
+          "claim": "Illegal Parking accounted for 419 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -867,9 +974,9 @@
           ]
         },
         {
-          "claim": "There were 204 water system complaints in the past 12 months.",
+          "claim": "Water System accounted for 204 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -888,9 +995,30 @@
           ]
         },
         {
-          "claim": "There were 412 noise complaints related to residential areas in the past 12 months.",
+          "claim": "Snow or Ice accounted for 188 records in the past 12 months.",
           "confidence": "Moderate",
-          "timeframe": "Past 12 months",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "68134057",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/68134057",
+              "snippet": "Sidewalk",
+              "date": "2026-02-26"
+            },
+            {
+              "dataset": "311",
+              "row_id": "68137306",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/68137306",
+              "snippet": "Sidewalk",
+              "date": "2026-02-26"
+            }
+          ]
+        },
+        {
+          "claim": "Noise - Residential accounted for 412 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
@@ -907,36 +1035,18 @@
               "date": "2026-06-30"
             }
           ]
-        },
-        {
-          "claim": "There were 280 noise complaints related to commercial areas in the past 12 months.",
-          "confidence": "Moderate",
-          "timeframe": "Past 12 months",
-          "evidence_refs": [
-            {
-              "dataset": "311",
-              "row_id": "69517428",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69517428",
-              "snippet": "Loud Music/Party",
-              "date": "2026-06-28"
-            },
-            {
-              "dataset": "311",
-              "row_id": "69401173",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69401173",
-              "snippet": "Loud Music/Party",
-              "date": "2026-06-18"
-            }
-          ]
         }
       ],
       "caveats": [
-        "The findings are based solely on available 311 complaint data and may not capture all incidents or issues in the area.",
-        "The data does not provide insights into the resolution or outcomes of the complaints."
+        "The evidence pool contains only 311 complaints; no HPD or DOB rows were provided, so findings are based on a single dataset stream.",
+        "The 12-month window for top_facts is based on snapshot metadata; the exact date range is inferred as Jul 2025 - Jun 2026.",
+        "The evidence rows are from June 2026 and February 2026, which may not be representative of the entire 12-month period.",
+        "The total_records in the snapshot is 12,653, but the evidence list is limited to 10 rows; findings are based on the provided subset."
       ],
       "pre": {
-        "findings": 4,
+        "findings": 5,
         "verdicts": [
+          "supported",
           "supported",
           "supported",
           "supported",
@@ -953,9 +1063,9 @@
         ]
       },
       "verifier_drop_rate": {
-        "dropped": 0,
-        "evaluated": 4,
-        "rate": 0.0
+        "dropped": 1,
+        "evaluated": 5,
+        "rate": 0.2
       },
       "citation_validity": {
         "valid": 4,
@@ -981,41 +1091,24 @@
         "community_district": "MN07"
       },
       "manifest": "data/eval_blocks/lincoln-square-ambiguous/manifest.json",
-      "composer_error": null,
+      "composer_error": "Composer response was invalid and no brief could be built: finding must carry at least one evidence_ref",
       "total_records": 56690,
       "findings": [],
       "caveats": [
-        "The findings are based solely on 311 complaint data and do not include other potential sources of information.",
-        "The confidence level of the findings is moderate due to reliance on a single dataset stream.",
-        "Dropped finding (ref_unresolved): Homeless person assistance was requested 1024 times in the past 12 months.",
-        "Dropped finding (ref_unresolved): Illegal parking was reported 1760 times in the past 12 months.",
-        "Dropped finding (ref_unresolved): There were 1436 encampment complaints in the past 12 months.",
-        "Dropped finding (ref_unresolved): There were 5377 noise complaints related to helicopters in the past 12 months.",
-        "Dropped finding (ref_unresolved): There were 819 noise complaints related to residential issues in the past 12 months.",
-        "Dropped snapshot reference (311:69544566) \u2014 does not resolve",
-        "Dropped snapshot reference (311:69539889) \u2014 does not resolve",
-        "Dropped snapshot reference (311:69510373) \u2014 does not resolve",
-        "Dropped snapshot reference (311:69544701) \u2014 does not resolve",
-        "Dropped snapshot reference (311:69517638) \u2014 does not resolve"
+        "Composer response was invalid and no brief could be built: finding must carry at least one evidence_ref"
       ],
       "pre": {
-        "findings": 5,
-        "verdicts": [
-          "supported",
-          "supported",
-          "supported",
-          "supported",
-          "supported"
-        ]
+        "findings": 0,
+        "verdicts": []
       },
       "post": {
         "findings": 0,
         "verdicts": []
       },
       "verifier_drop_rate": {
-        "dropped": 5,
-        "evaluated": 5,
-        "rate": 1.0
+        "dropped": 0,
+        "evaluated": 0,
+        "rate": 0.0
       },
       "citation_validity": {
         "valid": 0,

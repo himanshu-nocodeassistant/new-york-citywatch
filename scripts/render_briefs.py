@@ -37,13 +37,18 @@ DEFAULT_BLOCKS = [
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Render live sample briefs to HTML.")
+    parser.add_argument("--golden-set", default="eval/golden_set.json", help="golden set JSON (use eval/golden_set_real.json for real blocks)")
+    parser.add_argument("--data-dir", default=None, help="resolve block manifests under <dir>/<block_id>/manifest.json (real ingested snapshots)")
     parser.add_argument("--block", action="append", default=None, help="golden block id (repeatable)")
     parser.add_argument("--all", action="store_true", help="render every golden block")
     parser.add_argument("--outdir", default="docs/briefs")
     args = parser.parse_args(argv)
 
     load_env()
-    golden = {block["id"]: block for block in load_golden_set()}
+    golden = {block["id"]: block for block in load_golden_set(args.golden_set)}
+    if args.data_dir:
+        for block in golden.values():
+            block["manifest"] = f"{args.data_dir.rstrip('/')}/{block['id']}/manifest.json"
     requested = list(golden) if args.all else (args.block or DEFAULT_BLOCKS)
     missing = [block_id for block_id in requested if block_id not in golden]
     if missing:
@@ -63,7 +68,12 @@ def main(argv=None) -> int:
             community_district=place_spec["community_district"],
             bbox=tuple(place_spec["bbox"]) if place_spec.get("bbox") else None,
         )
-        brief = generate_brief(place, block["manifest"], llm)
+        brief = generate_brief(
+            place,
+            block["manifest"],
+            llm,
+            max_findings=block.get("expected", {}).get("max_findings", 8),
+        )
         html = render(brief)
         target = out / f"{block_id}.html"
         target.write_text(html)

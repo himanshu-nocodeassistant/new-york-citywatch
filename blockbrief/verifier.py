@@ -50,9 +50,20 @@ def _resolves(ref: EvidenceRef, records: list[dict]) -> bool:
     return any(
         r["dataset"] == ref.dataset
         and r["row_id"] == ref.row_id
-        and ref.snippet in r["description"]
+        and _snippet_matches(ref.snippet, r)
         for r in records
     )
+
+
+def _snippet_matches(snippet: str, record: dict) -> bool:
+    """The quoted snippet must appear in the row's citable text.
+
+    311 descriptors are often generic ("Other", "N/A"); the label is part of
+    the source too, so a snippet that matches either field counts as a match.
+    """
+    if snippet in record["description"]:
+        return True
+    return bool(record.get("label")) and snippet in record["label"]
 
 
 def _quote_overlap(finding: Finding) -> bool:
@@ -75,7 +86,12 @@ def _claim_numbers_match_stats(finding: Finding, stats: dict) -> bool:
 
 def _claim_numbers(claim: str) -> set:
     numbers = set()
-    for raw in re.findall(r"\d+(?:,\d{3})*(?:\.\d+)?", claim or ""):
+    text = claim or ""
+    for match in re.finditer(r"\d+(?:,\d{3})*(?:\.\d+)?", text):
+        prefix = text[max(0, match.start() - 40) : match.start()]
+        if re.search(r"\bzip\b", prefix, re.IGNORECASE):
+            continue  # "ZIP 10025" style codes are not claim counts
+        raw = match.group(0)
         value = float(raw.replace(",", ""))
         if value.is_integer():
             value = int(value)

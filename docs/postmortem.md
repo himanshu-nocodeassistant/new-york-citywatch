@@ -106,3 +106,42 @@ Both cost and latency pass the POC exit targets with a wide margin.
   with provenance; the writer and resolver are ready for them.
 - Automation: wire the offline eval into CI so every PR runs the gate.
 - Eval set: expand to 40+ real blocks once live ingestion is routine.
+
+## Addendum — real-data eval (2026-08-05)
+
+After the fixture-based POC, the full pipeline ran against **real Socrata
+data**: 8 blocks across Manhattan/Brooklyn/Staten Island (~395k records
+ingested zip-bounded), real borough baselines via server-side aggregation, and
+the eval **passed the regression gate with DeepSeek deepseek-chat** — citation
+validity 100% (31/31), post-verifier claim support 100%, coverage 4/4, hedge
+4/4, 0 fabricated citations, $0.008/report production, 18 s/report.
+
+What the real-data run found (all fixed test-first):
+
+1. **The LLM judge rubber-stamped wrong counts.** gpt-4o/DeepSeek wrote
+   claims like "8,449 Class B violations" when the stats say 7,741, and the
+   judge approved them. The verifier now checks every claim number against the
+   stats table deterministically (before the judge); counts below 100 and
+   years/ZIP codes are excluded as non-counts.
+2. **Recency-only retrieval starved the composer.** The newest rows in real
+   data are parking-dominated; findings about heat or violations had no
+   citable evidence. Retrieval is now stats-aware: the top 12-month labels
+   each contribute rows across datasets.
+3. **Generic 311 descriptors broke snippet verification.** Rows with
+   description "Other"/"N/A" failed `snippet in description`; a snippet
+   matching the row's label now resolves (the label is part of the source).
+4. **Quiet blocks over-produced findings.** A 16-record block got 8 findings;
+   golden-set `max_findings` is now enforced at generation.
+5. **Contexts were too big for rate limits.** Full borough baselines (182
+   labels) blew the token budget; the LLM context is now condensed to the top
+   20 labels (12× smaller) with `top_facts` giving the composer verbatim exact
+   counts.
+6. **Model choice measured, not assumed.** gpt-4o-mini failed the tier
+   discipline; gpt-4o passed at ~$0.03/report; DeepSeek `deepseek-chat` passes
+   at $0.008/report with 100% post-verifier precision and is now the measured
+   default config.
+
+Remaining honest gaps: housing-unit denominators (lift stays `None` until
+Phase 1 reference data), DOB permit activity rarely lands in 12-month windows
+(issuance dates are stale), the human audit checklist is generated but not
+reviewed, and no advocate/journalist reaction has been captured yet.

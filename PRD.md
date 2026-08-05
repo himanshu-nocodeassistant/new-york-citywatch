@@ -6,22 +6,23 @@
 
 ## 0. Current Status & Resume Point
 
-**As of 2026-08-04 (Days 1–7 complete).** The POC is done end-to-end: the
-first TDD vertical slice (Days 1–5) plus the Day 6 eval harness and Day 7
-audit/wrap. **117/117 tests green** (brief generation, verifier, gateway,
-resolver, retriever, renderer, snapshot writer, corpus indexer, ranking
-rubric, LLM client, config, and the eval harness). The **live eval on the
-8-block golden set passed the PRD regression gate** with gpt-4o (temperature
-0, strict JSON): citation validity **100%** (13/13), post-verifier claim
-support **100%** (13/13; pre-verifier 76.5% informational), coverage **4/4**
-rich blocks, hedge/refusal **4/4** thin blocks, **0** fabricated citations,
-**0** negative-case violations, cost **$0.034/report**, latency **17 s/report**
-— both well inside the POC exit targets. The eval surfaced three real defects
-that were fixed test-first: mini-class models over-label same-dataset findings
-as Strong (pinned `gpt-4o` instead), the entailment judge needed the block
-stats to judge deterministic numbers, and composer evidence leaked rows
-outside the completed-month windows (now scoped). See [docs/postmortem.md](docs/postmortem.md)
-and the measured tables in `results/` + [README.md](README.md).
+**As of 2026-08-05 (POC build complete + real-data eval).** Days 1–7 built the
+system; the eval now runs on **real Socrata data** — 8 blocks across
+Manhattan/Brooklyn/Staten Island, ~395k records ingested zip-bounded with real
+borough baselines computed server-side — and **passed the PRD regression gate
+with DeepSeek deepseek-chat** (temperature 0, strict JSON): citation validity
+**100%** (31/31), post-verifier claim support **100%** (31/31; pre-verifier
+97.4% informational), coverage **4/4** rich blocks, hedge/refusal **4/4** thin
+blocks, **0** fabricated citations, **0** negative-case violations, cost
+**$0.016/report** eval-inclusive (**$0.008** production), latency **26 s/report**
+(**18 s** production) — all inside the POC exit targets. **144/144 tests
+green.** The real-data run surfaced and fixed test-first: an LLM judge that
+rubber-stamped wrong counts (numbers are now checked deterministically against
+the stats before the judge), evidence that omitted the prominent labels
+(retrieval is now stats-aware), citation mismatches on generic 311 descriptors
+(label accepted as part of the source), and quiet blocks over-producing
+findings (golden-set `max_findings` enforced). See
+[docs/postmortem.md](docs/postmortem.md), `results/`, and [README.md](README.md).
 
 **What exists:**
 
@@ -75,22 +76,20 @@ tests green; each item is pinned by a fixture spec at the brief seam):
   for an unmapped ZIP is accepted. The complete mapping (from NYC boundaries
   data, with provenance pinned) is a reference-data task for Phase 1 — a
   code change alone cannot close it.
-- **Real borough baselines + bounding boxes.** Baseline totals and
-  housing-unit denominators in fixture manifests are hand-written, and
-  `PlaceKey.bbox` is `None`. The Day 6 snapshot-manifest writer now populates
-  both (bbox from the golden set, baselines from the records it is given) and
-  stamps each baseline's coverage dates so period drift is detectable — but
-  full-borough totals and real housing-unit denominators remain Phase 1
-  reference-data work; until then lift numbers are contract-correct but not
-  grounded in full city data.
+- **Real borough baselines — done; housing units still Phase 1.** Borough
+  totals per dataset/label are now real, computed server-side via Socrata
+  aggregation (`$select/$group`, no row transfer) and stamped with coverage
+  dates. Housing-unit denominators (place/borough shares) and true bounding
+  boxes remain Phase 1 reference-data work; until then `expected`/`lift` are
+  `None` and briefs report actual counts against borough totals.
 - **Small-cell suppression (guardrail 9).** Deferred with the privacy pass:
   at ZIP+CD granularity with no unit-level fields, counts of 1–2 are not
   identifying. Suppression becomes mandatory when tax-block (BBL)
   granularity lands in Phase 1.
 - **Real LLM client wiring — done.** One composer call at temperature 0 with
   strict JSON plus one entailment judge call per finding (cap 8) behind the
-  injected `llm` boundary (`blockbrief/llm.py`, keys from `.env`); measured
-  live: $0.034/report, 17 s/report.
+  injected `llm` boundary (`blockbrief/llm.py`, keys from `.env`); measured on
+  real data with DeepSeek: $0.008/report production, 18 s/report.
 - **SQLite FTS5 corpus indexer — done** (`blockbrief/corpus.py`), wired into
   the pipeline as an optional retrieval backend.
 - **Full ranking rubric — done** (`blockbrief/rank.py`): recency, relative
@@ -166,12 +165,12 @@ The POC is not complete until the brief has been shown to at least one real advo
 |---|---|---|---|
 | Citation validity | % of findings whose evidence_ref resolves to an existing row and whose quoted snippet matches the source (checked by code + manual audit) | 100% on eval set | **100% (13/13, live 2026-08-04)** |
 | Claim-support precision | % of findings whose cited snippet entails the claim (LLM-as-judge, human-audited sample ≥ 20%) | ≥ 0.90 post-verifier | **100% post-verifier** |
-| Composer precision (informational) | same, measured before the verifier drops anything | tracked, not a gate | 76.5% (13/17) |
+| Composer precision (informational) | same, measured before the verifier drops anything | tracked, not a gate | 97.4% (38/39) |
 | Coverage guardrail | rich blocks yield ≥ 3 findings at Moderate confidence or better | 100% of rich eval blocks | **4/4** |
 | Hedge/refusal rate | thin-evidence blocks yield honest caveats, not confident claims | ≥ 90% of thin eval blocks | **4/4** |
 | Verifiability | a non-technical reviewer can open every source link and confirm the claim's basis | 3 of 3 reviewers pass on a 5-claim sample | checklist generated (`results/audit_*.md`); human sign-off pending |
-| Cost | composer + verifier calls, all-in per report | < $0.10 | **$0.034** |
-| Latency | end-to-end from place key to rendered brief | < 60 s | **17 s** |
+| Cost | composer + verifier calls, all-in per report | < $0.10 | **$0.008** production ($0.016 eval-inclusive) |
+| Latency | end-to-end from place key to rendered brief | < 60 s | **18 s** production (26 s eval-inclusive) |
 | Time | calendar days for the whole POC | ≤ 7 | 7 (Days 1–7) |
 
 ### Product-phase metrics (later)

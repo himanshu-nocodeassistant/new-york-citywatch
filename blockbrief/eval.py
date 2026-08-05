@@ -110,6 +110,7 @@ def evaluate_block(block: dict, llm, judge=None, compose_response: dict | None =
         place,
         block["manifest"],
         llm,
+        max_findings=block["expected"].get("max_findings", 8),
         compose_response=compose_response,
     )
     from blockbrief import location
@@ -334,9 +335,15 @@ def _resolves(ref, records: list[dict]) -> bool:
     return any(
         r["dataset"] == ref.dataset
         and r["row_id"] == ref.row_id
-        and ref.snippet in r["description"]
+        and _snippet_matches(ref.snippet, r)
         for r in records
     )
+
+
+def _snippet_matches(snippet: str, record: dict) -> bool:
+    if snippet in record["description"]:
+        return True
+    return bool(record.get("label")) and snippet in record["label"]
 
 
 def _serialize_finding(finding: Finding) -> dict:

@@ -171,6 +171,12 @@ def _resolves_ref(ref: EvidenceRef, records) -> bool:
     return any(
         r["dataset"] == ref.dataset
         and r["row_id"] == ref.row_id
-        and ref.snippet in r["description"]
+        and _snippet_matches(ref.snippet, r)
         for r in records
     )
+
+
+def _snippet_matches(snippet: str, record: dict) -> bool:
+    if snippet in record["description"]:
+        return True
+    return bool(record.get("label")) and snippet in record["label"]
