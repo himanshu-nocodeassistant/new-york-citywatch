@@ -29,6 +29,8 @@ from blockbrief.config import env_or
 # the PRD's $0.10 target. Pin gpt-4o until a cheaper model passes the gate.
 DEFAULT_MODEL = "gpt-4o"
 DEFAULT_BASE_URL = "https://api.openai.com/v1"
+DEEPSEEK_MODEL = "deepseek-chat"
+DEEPSEEK_BASE_URL = "https://api.deepseek.com"
 
 COMPOSER_SYSTEM_PROMPT = """\
 You are a research analyst writing a "block diagnosis brief" for a New York City \
@@ -105,6 +107,8 @@ VALID_JUDGE_STATUSES = {"supported", "contradicted", "absent", "near_miss"}
 MODEL_PRICES = {
     "gpt-4o-mini": (0.15, 0.60),
     "gpt-4o": (2.50, 10.00),
+    # DeepSeek list prices (USD per 1M tokens); cache-hit pricing is cheaper.
+    "deepseek-chat": (0.27, 1.10),
 }
 DEFAULT_PRICE = MODEL_PRICES["gpt-4o-mini"]
 
@@ -168,14 +172,27 @@ class OpenAILlm:
         clock=time.monotonic,
         sleep=time.sleep,
     ):
-        self.api_key = api_key or os.environ.get("OPENAI_API_KEY")
+        self.api_key = (
+            api_key
+            or os.environ.get("DEEPSEEK_API_KEY")
+            or os.environ.get("OPENAI_API_KEY")
+        )
         if not self.api_key:
             raise RuntimeError(
-                "OPENAI_API_KEY is not set — place it in .env (see .env.example) "
-                "or pass api_key= to OpenAILlm."
+                "No LLM API key is set — add DEEPSEEK_API_KEY or OPENAI_API_KEY "
+                "to .env (see .env.example) or pass api_key= to OpenAILlm."
             )
-        self.model = model or env_or("LLM_MODEL", DEFAULT_MODEL)
-        self.transport = transport or HttpPostTransport(api_key=self.api_key, base_url=base_url or env_or("LLM_BASE_URL", DEFAULT_BASE_URL))
+        # DeepSeek's key implies DeepSeek defaults unless the caller overrides.
+        using_deepseek = api_key is None and os.environ.get("DEEPSEEK_API_KEY")
+        self.model = model or env_or(
+            "LLM_MODEL",
+            DEEPSEEK_MODEL if using_deepseek else DEFAULT_MODEL,
+        )
+        default_base = DEEPSEEK_BASE_URL if using_deepseek else DEFAULT_BASE_URL
+        self.transport = transport or HttpPostTransport(
+            api_key=self.api_key,
+            base_url=base_url or env_or("LLM_BASE_URL", default_base),
+        )
         self.json_mode = json_mode and env_or("LLM_JSON_MODE", "on") != "off"
         self._clock = clock
         self._sleep = sleep

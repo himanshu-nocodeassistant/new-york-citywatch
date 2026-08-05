@@ -108,6 +108,20 @@ class OpenAILlmTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 OpenAILlm(api_key="", transport=self.transport)
 
+    def test_deepseek_key_sets_deepseek_defaults(self):
+        with mock.patch.dict(os.environ, {"DEEPSEEK_API_KEY": "sk-deepseek", "OPENAI_API_KEY": ""}):
+            client = OpenAILlm()
+
+        self.assertEqual(client.model, "deepseek-chat")
+        self.assertEqual(client.transport.base_url, "https://api.deepseek.com")
+        self.assertEqual(client.api_key, "sk-deepseek")
+
+    def test_deepseek_key_wins_over_stale_openai_key(self):
+        with mock.patch.dict(os.environ, {"DEEPSEEK_API_KEY": "sk-deepseek", "OPENAI_API_KEY": "sk-stale"}):
+            client = OpenAILlm(transport=self.transport)
+
+        self.assertEqual(client.api_key, "sk-deepseek")
+
     def test_transport_failure_raises_llm_error(self):
         class BoomTransport:
             def chat_completion(self, *args, **kwargs):
