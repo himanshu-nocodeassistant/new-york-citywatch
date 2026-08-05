@@ -9,8 +9,13 @@ for small sets it returns the input unchanged.
 from __future__ import annotations
 
 import unittest
+import pathlib
+import tempfile
 
+from blockbrief import ingest
 from blockbrief.stats import condense_stats, top_facts
+from blockbrief.brief import PlaceKey
+from blockbrief.stats import snapshot_stats
 from tests.support import RICH_STATS
 
 
@@ -28,6 +33,19 @@ def _big_stats() -> dict:
 class CondenseStatsTests(unittest.TestCase):
     def test_small_stats_pass_through_unchanged(self):
         self.assertEqual(condense_stats(RICH_STATS), RICH_STATS)
+
+    def test_zip_benchmarks_capped_to_top_six_in_condensed_view(self):
+        stats = dict(RICH_STATS)
+        stats["zip_benchmarks"] = {
+            "zip_code": "11217",
+            "labels": {f"L{i:02d}": {"zip_count": 100 - i, "zip_rank": i + 1, "zip_total": 10} for i in range(10)},
+        }
+
+        condensed = condense_stats(stats)
+
+        self.assertEqual(len(condensed["zip_benchmarks"]["labels"]), 6)
+        self.assertEqual(condensed["zip_benchmarks"]["labels"]["L00"]["zip_count"], 100)
+        self.assertNotIn("L06", condensed["zip_benchmarks"]["labels"])
 
     def test_top_labels_cap_windows_and_baseline(self):
         condensed = condense_stats(_big_stats(), max_labels=10)
@@ -74,3 +92,34 @@ class TopFactsTests(unittest.TestCase):
         facts = top_facts(stats, n=5)
         self.assertEqual(facts[0]["lift"], 2.08)
         self.assertIsNone(facts[1]["lift"])
+
+
+class ZipBenchmarksPassthroughTests(unittest.TestCase):
+    def test_snapshot_stats_exposes_manifest_zip_benchmarks(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = pathlib.Path(tmp.name)
+        snapshot = root / "snapshot.jsonl"
+        ingest.upsert_records(str(snapshot), [])
+        ingest.write_manifest(
+            str(root / "manifest.json"),
+            {
+                "snapshot_date": "2026-07-01",
+                "version": "bench-1",
+                "model_version": "m",
+                "source_files": ["snapshot.jsonl"],
+                "place": {
+                    "housing_units": 1000,
+                    "zip_benchmarks": {
+                        "zip_code": "11217",
+                        "borough": "BK",
+                        "labels": {"HEAT/HOT WATER": {"zip_count": 5, "zip_rank": 1, "zip_total": 10, "borough_share": 0.004}},
+                    },
+                },
+                "baselines": {"window_months": 12, "BK": {"housing_units": 100000, "datasets": {"311": {"total": 1200, "by_label": {}}}}},
+            },
+        )
+
+        stats = snapshot_stats(PlaceKey(zip_code="11217", community_district="BK06"), str(root / "manifest.json"))
+
+        self.assertEqual(stats["zip_benchmarks"]["labels"]["HEAT/HOT WATER"]["zip_rank"], 1)

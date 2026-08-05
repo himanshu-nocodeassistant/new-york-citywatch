@@ -159,6 +159,33 @@ def fetch_aggregate(
     return counts
 
 
+def fetch_aggregate_rows(
+    dataset: str,
+    filters: dict | None = None,
+    group_by: tuple[str, ...] = ("incident_zip", "complaint_type"),
+    transport=None,
+    app_token: str | None = None,
+    _sleep=time.sleep,
+) -> list[dict]:
+    """Server-side grouped counts as raw rows (e.g. ZIP x label matrices).
+
+    Used by the ingestion script to build per-ZIP benchmarks: the response is
+    one row per group combination (thousands of rows, not millions), so real
+    per-ZIP label comparisons are cheap to compute at ingest.
+    """
+    spec = _spec(dataset)
+    filters = dict(filters or {})
+    since = filters.pop("since", None)
+    until = filters.pop("until", None)
+    where = _where_clause(dataset, spec, filters, since, until)
+    select = ", ".join(group_by + ("count(*)",))
+    params = {"$select": select, "$group": ", ".join(group_by)}
+    if where:
+        params["$where"] = where
+    transport = transport or SocrataTransport(app_token=app_token)
+    return _get_with_retry(transport, f"{BASE_URL}/{spec['id']}.json", params, sleep=_sleep)
+
+
 def _spec(dataset: str) -> dict:
     if dataset not in DATASETS:
         raise KeyError(f"unknown dataset: {dataset}")
@@ -252,7 +279,7 @@ def _normalize_311(row: dict) -> dict:
     return {
         "dataset": "311",
         "row_id": row_id,
-        "url": f"https://data.cityofnewyork.us/d/erm2-nwe9/1/{row_id}",
+        "url": f"https://data.cityofnewyork.us/d/erm2-nwe9/{row_id}",
         "zip_code": _text(row.get("incident_zip")),
         "community_district": _cd_from_name_district(row.get("community_board")),
         "record_type": "complaint",
@@ -271,7 +298,8 @@ def _normalize_dob(row: dict) -> dict:
     return {
         "dataset": "DOB",
         "row_id": row_id,
-        "url": f"https://data.cityofnewyork.us/d/ipu4-2q9a/1/{row_id}",
+        # Row-view permalinks use the job number; sequences live under the job page.
+        "url": f"https://data.cityofnewyork.us/d/ipu4-2q9a/{job}" if job else "",
         "zip_code": _text(row.get("zip_code")),
         "community_district": _cd_from_code_district(row.get("community_board")),
         "record_type": "permit",
@@ -287,7 +315,7 @@ def _normalize_hpd(row: dict) -> dict:
     return {
         "dataset": "HPD",
         "row_id": row_id,
-        "url": f"https://data.cityofnewyork.us/d/wvxf-dwi5/1/{row_id}",
+        "url": f"https://data.cityofnewyork.us/d/wvxf-dwi5/{row_id}",
         "zip_code": _text(row.get("zip")),
         "community_district": _cd_from_boro_district(row.get("boro"), row.get("communityboard")),
         "record_type": "violation",

@@ -9,19 +9,21 @@
 **As of 2026-08-05 (POC build complete + real-data eval).** Days 1–7 built the
 system; the eval now runs on **real Socrata data** — 8 blocks across
 Manhattan/Brooklyn/Staten Island, ~395k records ingested zip-bounded with real
-borough baselines computed server-side — and **passed the PRD regression gate
-with DeepSeek deepseek-chat** (temperature 0, strict JSON): citation validity
-**100%** (31/31), post-verifier claim support **100%** (31/31; pre-verifier
-97.4% informational), coverage **4/4** rich blocks, hedge/refusal **4/4** thin
-blocks, **0** fabricated citations, **0** negative-case violations, cost
-**$0.016/report** eval-inclusive (**$0.008** production), latency **26 s/report**
-(**18 s** production) — all inside the POC exit targets. **144/144 tests
-green.** The real-data run surfaced and fixed test-first: an LLM judge that
-rubber-stamped wrong counts (numbers are now checked deterministically against
-the stats before the judge), evidence that omitted the prominent labels
-(retrieval is now stats-aware), citation mismatches on generic 311 descriptors
-(label accepted as part of the source), and quiet blocks over-producing
-findings (golden-set `max_findings` enforced). See
+borough baselines and per-ZIP benchmarks computed server-side — and **passed
+the PRD regression gate with DeepSeek deepseek-chat** (temperature 0, strict
+JSON): citation validity **100%** (40/40, all source links verified HTTP 200),
+post-verifier claim support **100%** (40/40), coverage **4/4** rich blocks,
+hedge/refusal **4/4** thin blocks, **0** fabricated citations, **0**
+negative-case violations, cost **$0.022/report** eval-inclusive (**$0.008**
+production), latency **33 s/report** (**17 s** production) — all inside the
+POC exit targets. **154/154 tests green.** The real-data run surfaced and
+fixed test-first: an LLM judge that rubber-stamped wrong counts (numbers are
+now checked deterministically against the stats before the judge), evidence
+that omitted the prominent labels (retrieval is now stats-aware), citation
+mismatches on generic 311 descriptors (label accepted as part of the source),
+quiet blocks over-producing findings (golden-set `max_findings` enforced),
+broken source links (row permalinks corrected and link-verified in the audit),
+and transient empty composer output (one retry for data-rich blocks). See
 [docs/postmortem.md](docs/postmortem.md), `results/`, and [README.md](README.md).
 
 **What exists:**
@@ -163,14 +165,14 @@ The POC is not complete until the brief has been shown to at least one real advo
 
 | Metric | Definition | Target | Status |
 |---|---|---|---|
-| Citation validity | % of findings whose evidence_ref resolves to an existing row and whose quoted snippet matches the source (checked by code + manual audit) | 100% on eval set | **100% (13/13, live 2026-08-04)** |
+| Citation validity | % of findings whose evidence_ref resolves to an existing row and whose quoted snippet matches the source (checked by code + manual audit) | 100% on eval set | **100% (40/40, real data + DeepSeek, 2026-08-05; links HTTP-verified)** |
 | Claim-support precision | % of findings whose cited snippet entails the claim (LLM-as-judge, human-audited sample ≥ 20%) | ≥ 0.90 post-verifier | **100% post-verifier** |
-| Composer precision (informational) | same, measured before the verifier drops anything | tracked, not a gate | 97.4% (38/39) |
+| Composer precision (informational) | same, measured before the verifier drops anything | tracked, not a gate | 100% (40/40) |
 | Coverage guardrail | rich blocks yield ≥ 3 findings at Moderate confidence or better | 100% of rich eval blocks | **4/4** |
 | Hedge/refusal rate | thin-evidence blocks yield honest caveats, not confident claims | ≥ 90% of thin eval blocks | **4/4** |
 | Verifiability | a non-technical reviewer can open every source link and confirm the claim's basis | 3 of 3 reviewers pass on a 5-claim sample | checklist generated (`results/audit_*.md`); human sign-off pending |
-| Cost | composer + verifier calls, all-in per report | < $0.10 | **$0.008** production ($0.016 eval-inclusive) |
-| Latency | end-to-end from place key to rendered brief | < 60 s | **18 s** production (26 s eval-inclusive) |
+| Cost | composer + verifier calls, all-in per report | < $0.10 | **$0.008** production ($0.022 eval-inclusive) |
+| Latency | end-to-end from place key to rendered brief | < 60 s | **17 s** production (33 s eval-inclusive) |
 | Time | calendar days for the whole POC | ≤ 7 | 7 (Days 1–7) |
 
 ### Product-phase metrics (later)

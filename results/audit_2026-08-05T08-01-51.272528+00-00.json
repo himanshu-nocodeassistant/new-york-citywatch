@@ -2,7 +2,7 @@
   {
     "id": "rich-park-slope",
     "category": "documented",
-    "findings": 5,
+    "findings": 6,
     "sample_size": 1,
     "failures": [],
     "audited": [
@@ -13,8 +13,9 @@
             {
               "dataset": "311",
               "row_id": "69536619",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69536619",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69536619",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -23,8 +24,9 @@
             {
               "dataset": "311",
               "row_id": "69388954",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69388954",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69388954",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -41,8 +43,9 @@
             {
               "dataset": "HPD",
               "row_id": "19008063",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19008063",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19008063",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -51,8 +54,9 @@
             {
               "dataset": "HPD",
               "row_id": "19008064",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19008064",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19008064",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -63,14 +67,45 @@
         "manual": true
       },
       {
+        "claim": "HPD violations from mid-June 2026 cite missing signage and smoke detector notices.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "HPD",
+              "row_id": "19008063",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19008063",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19008064",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19008064",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
         "claim": "Illegal Parking accounted for 2,040 records in the past 12 months.",
         "checks": {
           "checks": [
             {
               "dataset": "311",
               "row_id": "69541395",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69541395",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69541395",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -79,8 +114,9 @@
             {
               "dataset": "311",
               "row_id": "69541398",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69541398",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69541398",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -97,8 +133,9 @@
             {
               "dataset": "311",
               "row_id": "69550585",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69550585",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69550585",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -107,8 +144,9 @@
             {
               "dataset": "311",
               "row_id": "69537994",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69537994",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69537994",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -125,8 +163,9 @@
             {
               "dataset": "311",
               "row_id": "69512894",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69512894",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69512894",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -135,8 +174,9 @@
             {
               "dataset": "311",
               "row_id": "69521637",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69521637",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69521637",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -151,7 +191,7 @@
   {
     "id": "flatbush-heat",
     "category": "documented",
-    "findings": 4,
+    "findings": 6,
     "sample_size": 1,
     "failures": [],
     "audited": [
@@ -162,8 +202,9 @@
             {
               "dataset": "311",
               "row_id": "69527229",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69527229",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69527229",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -172,8 +213,39 @@
             {
               "dataset": "311",
               "row_id": "69528780",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69528780",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69528780",
               "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "CLASS B VIOLATION accounted for 7,741 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "HPD",
+              "row_id": "19027555",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027555",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19027557",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027557",
+              "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -190,8 +262,9 @@
             {
               "dataset": "HPD",
               "row_id": "19027694",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19027694",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027694",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -200,8 +273,39 @@
             {
               "dataset": "HPD",
               "row_id": "19028894",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19028894",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19028894",
               "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "CLASS A VIOLATION accounted for 3,347 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "HPD",
+              "row_id": "19027084",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027084",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19027551",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027551",
+              "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -218,8 +322,9 @@
             {
               "dataset": "311",
               "row_id": "69528579",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69528579",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69528579",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -228,8 +333,9 @@
             {
               "dataset": "311",
               "row_id": "69540985",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69540985",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69540985",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -246,8 +352,9 @@
             {
               "dataset": "311",
               "row_id": "69528579",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69528579",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69528579",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -262,7 +369,7 @@
   {
     "id": "midtown-south",
     "category": "ambiguous",
-    "findings": 4,
+    "findings": 5,
     "sample_size": 1,
     "failures": [],
     "audited": [
@@ -273,8 +380,9 @@
             {
               "dataset": "311",
               "row_id": "69543765",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69543765",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69543765",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -283,8 +391,39 @@
             {
               "dataset": "311",
               "row_id": "69526033",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69526033",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69526033",
               "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "Noise accounted for 476 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69544979",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544979",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69535954",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69535954",
+              "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -301,8 +440,9 @@
             {
               "dataset": "311",
               "row_id": "69430372",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69430372",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69430372",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -311,8 +451,9 @@
             {
               "dataset": "311",
               "row_id": "68953324",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/68953324",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68953324",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -329,8 +470,9 @@
             {
               "dataset": "311",
               "row_id": "69540217",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69540217",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69540217",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -339,8 +481,9 @@
             {
               "dataset": "311",
               "row_id": "69544723",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69544723",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544723",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -351,24 +494,15 @@
         "manual": true
       },
       {
-        "claim": "Noise - Residential accounted for 1,117 records in the past 12 months.",
+        "claim": "Homeless Person Assistance accounted for 416 records in the past 12 months.",
         "checks": {
           "checks": [
             {
               "dataset": "311",
-              "row_id": "69543960",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69543960",
+              "row_id": "69540217",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69540217",
               "link_ok": true,
-              "row_exists": true,
-              "snippet_matches": true,
-              "quote_overlap": false,
-              "ok": true
-            },
-            {
-              "dataset": "311",
-              "row_id": "69517497",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69517497",
-              "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -394,8 +528,9 @@
             {
               "dataset": "311",
               "row_id": "69527381",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69527381",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69527381",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -404,8 +539,9 @@
             {
               "dataset": "311",
               "row_id": "69499935",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69499935",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69499935",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -422,8 +558,9 @@
             {
               "dataset": "HPD",
               "row_id": "19042596",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19042596",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19042596",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -432,8 +569,9 @@
             {
               "dataset": "HPD",
               "row_id": "19042974",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19042974",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19042974",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -450,8 +588,9 @@
             {
               "dataset": "HPD",
               "row_id": "19043429",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19043429",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19043429",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -460,8 +599,9 @@
             {
               "dataset": "HPD",
               "row_id": "19035453",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19035453",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19035453",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -478,8 +618,9 @@
             {
               "dataset": "311",
               "row_id": "69527754",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69527754",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69527754",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -488,8 +629,9 @@
             {
               "dataset": "311",
               "row_id": "69528193",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69528193",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69528193",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -506,8 +648,9 @@
             {
               "dataset": "311",
               "row_id": "69518066",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69518066",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69518066",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -516,8 +659,9 @@
             {
               "dataset": "311",
               "row_id": "69507551",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69507551",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69507551",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -534,8 +678,9 @@
             {
               "dataset": "311",
               "row_id": "69518066",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69518066",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69518066",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -561,8 +706,9 @@
             {
               "dataset": "311",
               "row_id": "69530384",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69530384",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69530384",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -571,8 +717,9 @@
             {
               "dataset": "311",
               "row_id": "69507274",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69507274",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69507274",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -589,8 +736,9 @@
             {
               "dataset": "HPD",
               "row_id": "19039097",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19039097",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19039097",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -599,8 +747,9 @@
             {
               "dataset": "HPD",
               "row_id": "19043015",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19043015",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19043015",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -617,8 +766,9 @@
             {
               "dataset": "HPD",
               "row_id": "19009134",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19009134",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19009134",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -627,8 +777,9 @@
             {
               "dataset": "HPD",
               "row_id": "19036329",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19036329",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19036329",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -645,8 +796,9 @@
             {
               "dataset": "311",
               "row_id": "69526983",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69526983",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69526983",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -655,8 +807,9 @@
             {
               "dataset": "311",
               "row_id": "69530818",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69530818",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69530818",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -673,8 +826,9 @@
             {
               "dataset": "311",
               "row_id": "69539594",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69539594",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69539594",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -683,8 +837,9 @@
             {
               "dataset": "311",
               "row_id": "69539615",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69539615",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69539615",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -704,14 +859,15 @@
     "failures": [],
     "audited": [
       {
-        "claim": "Non-Residential Heat accounted for 1 record in the past 12 months, with a complaint filed in December 2025.",
+        "claim": "Non-Residential Heat accounted for 1 record in the past 12 months.",
         "checks": {
           "checks": [
             {
               "dataset": "311",
               "row_id": "67035543",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/67035543",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/67035543",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -722,14 +878,15 @@
         "manual": false
       },
       {
-        "claim": "Damaged Tree accounted for 1 record in the past 12 months, with a complaint filed in October 2025.",
+        "claim": "Damaged Tree accounted for 1 record in the past 12 months.",
         "checks": {
           "checks": [
             {
               "dataset": "311",
               "row_id": "66600967",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/66600967",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/66600967",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -740,14 +897,15 @@
         "manual": true
       },
       {
-        "claim": "Street Sign - Missing accounted for 1 record in the past 12 months, with a complaint filed in April 2026.",
+        "claim": "Street Sign - Missing accounted for 1 record in the past 12 months.",
         "checks": {
           "checks": [
             {
               "dataset": "311",
               "row_id": "68810824",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/68810824",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68810824",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -773,8 +931,9 @@
             {
               "dataset": "311",
               "row_id": "69548238",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69548238",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69548238",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -783,8 +942,9 @@
             {
               "dataset": "311",
               "row_id": "69537466",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69537466",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69537466",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -801,8 +961,9 @@
             {
               "dataset": "311",
               "row_id": "69487276",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69487276",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69487276",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -811,8 +972,9 @@
             {
               "dataset": "311",
               "row_id": "69479825",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69479825",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69479825",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -829,8 +991,9 @@
             {
               "dataset": "311",
               "row_id": "68134057",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/68134057",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68134057",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -839,8 +1002,9 @@
             {
               "dataset": "311",
               "row_id": "68137306",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/68137306",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68137306",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -857,8 +1021,9 @@
             {
               "dataset": "311",
               "row_id": "69541017",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69541017",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69541017",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -867,8 +1032,9 @@
             {
               "dataset": "311",
               "row_id": "69543999",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69543999",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69543999",
               "link_ok": true,
+              "link_status": 200,
               "row_exists": true,
               "snippet_matches": true,
               "quote_overlap": false,
@@ -883,9 +1049,160 @@
   {
     "id": "lincoln-square-ambiguous",
     "category": "ambiguous",
-    "findings": 0,
-    "sample_size": 0,
+    "findings": 5,
+    "sample_size": 1,
     "failures": [],
-    "audited": []
+    "audited": [
+      {
+        "claim": "Illegal Parking accounted for 1,760 records in the past 12 months, with recent complaints including improper parking permit use and blocked bike lanes.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69539889",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69539889",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69542844",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69542844",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "Encampment accounted for 1,436 records in the past 12 months, with recent complaints indicating ongoing encampment issues.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69510373",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69510373",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69516884",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69516884",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": true
+      },
+      {
+        "claim": "Homeless Person Assistance accounted for 1,024 records in the past 12 months, with recent complaints categorized as both chronic and non-chronic.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69544701",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544701",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69544742",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544742",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "Noise - Helicopter accounted for 5,377 records in the past 12 months, making it the most common complaint type in the area.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69544566",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544566",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69516745",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69516745",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "Noise - Residential accounted for 819 records in the past 12 months, with recent complaints involving loud talking.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69517638",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69517638",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69518955",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69518955",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      }
+    ]
   }
 ]

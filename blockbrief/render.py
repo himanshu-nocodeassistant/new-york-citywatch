@@ -91,6 +91,15 @@ def _snapshot_table(brief: Brief) -> str:
             (f"{dataset} vs borough baseline",
              f"actual {entry.get('actual')}, expected {entry.get('expected')}, lift {lift_text}")
         )
+    benchmarks = stats.get("zip_benchmarks", {}).get("labels", {})
+    for label, entry in sorted(benchmarks.items(), key=lambda item: -(item[1].get("zip_count") or 0))[:6]:
+        if entry.get("zip_rank") is None:
+            continue
+        rows.append(
+            (f"{label} vs borough ZIPs",
+             f"{entry['zip_count']} records · {entry['borough_share']:.1%} of borough total · "
+             f"rank #{entry['zip_rank']} of {entry['zip_total']} ZIPs")
+        )
     if not rows:
         return "<h2>Block snapshot</h2>\n<p>No snapshot data.</p>"
     body = "".join(f"<tr><th>{escape(label)}</th><td>{escape(value)}</td></tr>" for label, value in rows)

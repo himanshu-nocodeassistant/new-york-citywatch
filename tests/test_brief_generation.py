@@ -235,3 +235,33 @@ class WindowScopedEvidenceTests(unittest.TestCase):
         self.assertTrue(all(r["created_date"] < "2026-07-01" for r in evidence))
         self.assertNotIn("311-E3", {r["row_id"] for r in evidence})  # partial-month row
         self.assertNotIn("311-E2", {r["row_id"] for r in evidence})  # undated row
+
+
+class ComposerRetryTests(unittest.TestCase):
+    def test_data_rich_block_retries_empty_composer_output_once(self):
+        class FlakyLlm(FakeLlm):
+            def compose_brief(self, context):
+                self.compose_calls += 1
+                if self.compose_calls == 1:
+                    return {"summary": "s", "snapshot_refs": [], "findings": [], "caveats": []}
+                return self.compose_response
+
+        llm = FlakyLlm(compose_response=RICH_COMPOSE)
+
+        brief = generate_brief(rich_place(), RICH_MANIFEST, llm)
+
+        self.assertEqual(llm.compose_calls, 2)
+        self.assertGreaterEqual(len(brief.findings), 3)
+
+    def test_thin_block_is_not_retried(self):
+        class EmptyLlm(FakeLlm):
+            def compose_brief(self, context):
+                self.compose_calls += 1
+                return {"summary": "s", "snapshot_refs": [], "findings": [], "caveats": ["thin"]}
+
+        llm = EmptyLlm()
+
+        brief = generate_brief(quiet_place(), QUIET_MANIFEST, llm)
+
+        self.assertEqual(llm.compose_calls, 1)
+        self.assertEqual(brief.findings, [])

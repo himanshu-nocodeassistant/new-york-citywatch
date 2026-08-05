@@ -19,6 +19,7 @@ import glob
 import json
 import pathlib
 import sys
+import urllib.request
 from datetime import datetime, timezone
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -35,14 +36,14 @@ def latest_results(results_dir: str = "results") -> str:
     return matches[-1]
 
 
-def audit_block(block: dict, sample_rate: float) -> dict:
+def audit_block(block: dict, sample_rate: float, verify_links: bool = False) -> dict:
     records = gateway.load_records(block["manifest"])
     findings = block.get("findings", [])
     sample_size = max(1, round(sample_rate * len(findings))) if findings else 0
     audited = []
     failures = []
     for finding in findings:
-        checks = _automated_checks(finding, records)
+        checks = _automated_checks(finding, records, verify_links)
         if any(not check["ok"] for check in checks["checks"]):
             failures.append(finding["claim"])
         audited.append({"claim": finding["claim"], "checks": checks, "manual": False})
@@ -61,30 +62,45 @@ def audit_block(block: dict, sample_rate: float) -> dict:
     }
 
 
-def _automated_checks(finding: dict, records: list[dict]) -> dict:
+def _automated_checks(finding: dict, records: list[dict], verify_links: bool = False) -> dict:
     checks = []
     for ref in finding["evidence_refs"]:
         expected_id = DATASET_IDS.get(ref["dataset"])
-        link_ok = bool(expected_id) and expected_id in ref["url"] and ref["row_id"] in ref["url"]
+        url_id = ref["row_id"].split("-")[0] if ref["dataset"] == "DOB" else ref["row_id"]
+        link_ok = bool(expected_id) and expected_id in ref["url"] and url_id in ref["url"]
         row = next(
             (r for r in records if r["dataset"] == ref["dataset"] and r["row_id"] == ref["row_id"]),
             None,
         )
         snippet_ok = row is not None and ref["snippet"] in row["description"]
         overlap = row is not None and (finding["claim"] in ref["snippet"] or ref["snippet"] in finding["claim"])
+        link_status = _link_status(ref["url"]) if verify_links else None
         checks.append(
             {
                 "dataset": ref["dataset"],
                 "row_id": ref["row_id"],
                 "url": ref["url"],
                 "link_ok": link_ok,
+                "link_status": link_status,
                 "row_exists": row is not None,
                 "snippet_matches": snippet_ok,
                 "quote_overlap": overlap,
-                "ok": link_ok and row is not None and snippet_ok,
+                "ok": link_ok and (link_status in (None, 200)) and row is not None and snippet_ok,
             }
         )
     return {"checks": checks}
+
+
+def _link_status(url: str) -> int | None:
+    """HEAD the source URL; None when not verifying, 0 when unreachable."""
+    try:
+        request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "curl/8"})
+        with urllib.request.urlopen(request, timeout=20) as response:
+            return response.status
+    except urllib.error.HTTPError as exc:
+        return exc.code
+    except Exception:
+        return 0
 
 
 def render_report(results: dict, audits: list[dict], out_path: pathlib.Path) -> str:
@@ -118,8 +134,9 @@ def render_report(results: dict, audits: list[dict], out_path: pathlib.Path) -> 
             if not item["manual"]:
                 continue
             for check in item["checks"]["checks"]:
+                status = f"HTTP {check['link_status']}" if check["link_status"] is not None else "not checked"
                 lines.append(
-                    f"- [ ] open link opens: {check['url']}  "
+                    f"- [ ] open link opens: {check['url']} ({status})  "
                     f"· row exists: {check['row_exists']} · snippet matches: {check['snippet_matches']}"
                 )
             lines.append(f"  - claim: {item['claim']}")
@@ -133,11 +150,12 @@ def main(argv=None) -> int:
     parser.add_argument("--results", default=None, help="eval results JSON (default: latest)")
     parser.add_argument("--sample-rate", type=float, default=0.2)
     parser.add_argument("--outdir", default="results")
+    parser.add_argument("--verify-links", action="store_true", help="HEAD-check every source URL (needs network)")
     args = parser.parse_args(argv)
 
     results_path = args.results or latest_results()
     results = json.loads(pathlib.Path(results_path).read_text())
-    audits = [audit_block(block, args.sample_rate) for block in results["blocks"]]
+    audits = [audit_block(block, args.sample_rate, verify_links=args.verify_links) for block in results["blocks"]]
     stamp = datetime.now(timezone.utc).isoformat().replace(":", "-").replace("+00:00", "Z")
     report_path = pathlib.Path(args.outdir) / f"audit_{stamp}.md"
     audit_json = pathlib.Path(args.outdir) / f"audit_{stamp}.json"

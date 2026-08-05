@@ -1,6 +1,6 @@
 {
   "meta": {
-    "timestamp": "2026-08-05T07:16:29.817891+00:00",
+    "timestamp": "2026-08-05T07:55:29.877737+00:00",
     "mode": "live",
     "blocks": 8,
     "gate_thresholds": {
@@ -16,24 +16,24 @@
   "aggregate": {
     "blocks": 8,
     "citation_validity": {
-      "valid": 31,
-      "total": 31,
+      "valid": 40,
+      "total": 40,
       "rate": 1.0
     },
     "claim_support_pre": {
-      "supported": 38,
-      "total": 39,
-      "rate": 0.9743589743589743
+      "supported": 48,
+      "total": 48,
+      "rate": 1.0
     },
     "claim_support_post": {
-      "supported": 31,
-      "total": 31,
+      "supported": 40,
+      "total": 40,
       "rate": 1.0
     },
     "verifier_drop_rate": {
       "dropped": 8,
-      "evaluated": 39,
-      "rate": 0.20512820512820512
+      "evaluated": 48,
+      "rate": 0.16666666666666666
     },
     "fabricated_citations": 0,
     "coverage": {
@@ -49,10 +49,10 @@
     "negative_case_violations": 0,
     "dataset_violations": 0,
     "expected_findings_missing": 0,
-    "cost_usd": 0.130871,
-    "latency_seconds": 206.888,
+    "cost_usd": 0.176118,
+    "latency_seconds": 261.863,
     "composer_calls": 8,
-    "judge_calls": 101
+    "judge_calls": 128
   },
   "blocks": [
     {
@@ -74,14 +74,14 @@
             {
               "dataset": "311",
               "row_id": "69536619",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69536619",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69536619",
               "snippet": "APARTMENT ONLY",
               "date": "2026-06-29"
             },
             {
               "dataset": "311",
               "row_id": "69388954",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69388954",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69388954",
               "snippet": "ENTIRE BUILDING",
               "date": "2026-06-16"
             }
@@ -95,14 +95,35 @@
             {
               "dataset": "HPD",
               "row_id": "19008063",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19008063",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19008063",
               "snippet": "\u00a7 27-2053 ADM CODE POST SIGN ON WALL OF ENTRANCE STORY BEARING NAME, ADDRESS INCLUDING APARTMENT NUMBER IF ANY, AND TELEPHONE NUMBER OF SUPERINTENDENT, JANITOR OR HOUSEKEEPER. AT PUBLIC HALL, 1st STORY",
               "date": "2026-06-16"
             },
             {
               "dataset": "HPD",
               "row_id": "19008064",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19008064",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19008064",
+              "snippet": "\u00a727-2045(B)(5) HMC, \u00a7 12-01 RCNY POST A PROPER NOTICE OF SMOKE DETECTOR REQUIREMENTS, IN A FORM APPROVED BY THE COMMISSIONER, AT OR NEAR THE MAILBOX MISSING AT PUBLIC HALL, 1st STORY",
+              "date": "2026-06-16"
+            }
+          ]
+        },
+        {
+          "claim": "HPD violations from mid-June 2026 cite missing signage and smoke detector notices.",
+          "confidence": "Moderate",
+          "timeframe": "Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19008063",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19008063",
+              "snippet": "\u00a7 27-2053 ADM CODE POST SIGN ON WALL OF ENTRANCE STORY BEARING NAME, ADDRESS INCLUDING APARTMENT NUMBER IF ANY, AND TELEPHONE NUMBER OF SUPERINTENDENT, JANITOR OR HOUSEKEEPER. AT PUBLIC HALL, 1st STORY",
+              "date": "2026-06-16"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19008064",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19008064",
               "snippet": "\u00a727-2045(B)(5) HMC, \u00a7 12-01 RCNY POST A PROPER NOTICE OF SMOKE DETECTOR REQUIREMENTS, IN A FORM APPROVED BY THE COMMISSIONER, AT OR NEAR THE MAILBOX MISSING AT PUBLIC HALL, 1st STORY",
               "date": "2026-06-16"
             }
@@ -116,14 +137,14 @@
             {
               "dataset": "311",
               "row_id": "69541395",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69541395",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69541395",
               "snippet": "Blocked Bike Lane",
               "date": "2026-06-30"
             },
             {
               "dataset": "311",
               "row_id": "69541398",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69541398",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69541398",
               "snippet": "Blocked Bike Lane",
               "date": "2026-06-30"
             }
@@ -137,14 +158,14 @@
             {
               "dataset": "311",
               "row_id": "69550585",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69550585",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69550585",
               "snippet": "Banging/Pounding",
               "date": "2026-06-30"
             },
             {
               "dataset": "311",
               "row_id": "69537994",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69537994",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69537994",
               "snippet": "Loud Music/Party",
               "date": "2026-06-29"
             }
@@ -158,14 +179,14 @@
             {
               "dataset": "311",
               "row_id": "69512894",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69512894",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69512894",
               "snippet": "Loud Music/Party",
               "date": "2026-06-28"
             },
             {
               "dataset": "311",
               "row_id": "69521637",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69521637",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69521637",
               "snippet": "Loud Music/Party",
               "date": "2026-06-28"
             }
@@ -173,14 +194,18 @@
         }
       ],
       "caveats": [
-        "The evidence pool is limited to a small sample of recent records; counts are from the 12-month window and may not reflect seasonal variations.",
-        "The top_facts counts are based on the 12-month window; the 3-month and 6-month windows show different patterns, such as a higher proportion of heat complaints in the 6-month window.",
-        "The evidence rows are from late June 2026 and may not be representative of the entire year.",
-        "The dataset includes only 311 complaints, HPD violations, and DOB permits; other city data sources are not included."
+        "The evidence pool is limited to 10 rows, all from June 2026, which may not represent the full 12-month period.",
+        "The top_facts counts are from the 12-month window, but the evidence rows are only from June 2026; the connection between the counts and the specific rows is indirect.",
+        "Noise - Helicopter had 309 records in the 12-month window, but no evidence rows were available for that label, so it is not covered in findings.",
+        "The stats show a spike in total complaints in May 2026 (1,239) compared to other months, but no evidence rows from that month are present.",
+        "Snapshot numbers are computed from all 19625 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts.",
+        "Dropped finding (near_miss): Recent 311 complaints in June 2026 include blocked bike lanes, residential noise, and heat/hot water issues."
       ],
       "pre": {
-        "findings": 5,
+        "findings": 7,
         "verdicts": [
+          "supported",
+          "supported",
           "supported",
           "supported",
           "supported",
@@ -189,8 +214,9 @@
         ]
       },
       "post": {
-        "findings": 5,
+        "findings": 6,
         "verdicts": [
+          "supported",
           "supported",
           "supported",
           "supported",
@@ -199,18 +225,18 @@
         ]
       },
       "verifier_drop_rate": {
-        "dropped": 0,
-        "evaluated": 5,
-        "rate": 0.0
+        "dropped": 1,
+        "evaluated": 7,
+        "rate": 0.14285714285714285
       },
       "citation_validity": {
-        "valid": 5,
-        "total": 5,
+        "valid": 6,
+        "total": 6,
         "rate": 1.0
       },
       "fabricated_citations": [],
       "coverage": {
-        "actual": 5,
+        "actual": 6,
         "required": 3,
         "passed": true
       },
@@ -238,16 +264,37 @@
             {
               "dataset": "311",
               "row_id": "69527229",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69527229",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69527229",
               "snippet": "ENTIRE BUILDING",
               "date": "2026-06-29"
             },
             {
               "dataset": "311",
               "row_id": "69528780",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69528780",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69528780",
               "snippet": "ENTIRE BUILDING",
               "date": "2026-06-29"
+            }
+          ]
+        },
+        {
+          "claim": "CLASS B VIOLATION accounted for 7,741 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19027555",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027555",
+              "snippet": "\u00a7 27-2026 ADM CODE REPAIR THE FLUSHING APPARATUS AND MAINTAIN SAME SO AS TO FLUSH EFFECTIVELY THE WATER CLOSET .... IN THE BATHROOM LOCATED AT APT 3C, 3rd STORY, 4th APARTMENT FROM SOUTH AT WEST",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19027557",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027557",
+              "snippet": "\u00a7 27-2005 HMC: REFIT\u001a ENTRY DOOR IN THE BATHROOM LOCATED AT APT 3C, 3rd STORY, 4th APARTMENT FROM SOUTH AT WEST",
+              "date": "2026-06-30"
             }
           ]
         },
@@ -259,15 +306,36 @@
             {
               "dataset": "HPD",
               "row_id": "19027694",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19027694",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027694",
               "snippet": "\u00a7 27-2026, 2027 HMC: PROPERLY REPAIR THE SOURCE AND ABATE THE EVIDENCE OF A WATER LEAK AT CEILING IN THE BATHROOM LOCATED AT APT 4J, 4th STORY, 2nd APARTMENT FROM SOUTH AT WEST",
               "date": "2026-06-30"
             },
             {
               "dataset": "HPD",
               "row_id": "19028894",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19028894",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19028894",
               "snippet": "\u00a7 27-2037, 2038 HMC: PROVIDE A SAFE AND ADEQUATE SUPPLY OF ELECTRIC SERVICE TO THE FIXTURES AT CEILING AND ELECTRICAL OUTLETS THROUGOUT IN THE ENTIRE APARTMENT LOCATED AT APT 1A, 1st STORY, 1st APARTMENT FROM WEST AT NORTH",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "CLASS A VIOLATION accounted for 3,347 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19027084",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027084",
+              "snippet": "\u00a7 53, 187, 231 M/D LAW AND DEPARTMENT RULES AND REGULATIONS. PROVIDE A SHOE PROPERLY SECURED TO BOTTOM OF STRING OF DROPLADDER AT BUILDING REAR. AT FIRE ESCAPE",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19027551",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027551",
+              "snippet": "\u00a7 27-2005 HMC: REFIT\u001a UPPER CABINET DOORS IN THE KITCHEN LOCATED AT APT 3C, 3rd STORY, 4th APARTMENT FROM SOUTH AT WEST",
               "date": "2026-06-30"
             }
           ]
@@ -280,14 +348,14 @@
             {
               "dataset": "311",
               "row_id": "69528579",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69528579",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69528579",
               "snippet": "Loud Music/Party",
               "date": "2026-06-30"
             },
             {
               "dataset": "311",
               "row_id": "69540985",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69540985",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69540985",
               "snippet": "Banging/Pounding",
               "date": "2026-06-30"
             }
@@ -301,7 +369,7 @@
             {
               "dataset": "311",
               "row_id": "69528579",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69528579",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69528579",
               "snippet": "Loud Music/Party",
               "date": "2026-06-30"
             }
@@ -310,10 +378,10 @@
       ],
       "caveats": [
         "The evidence pool is limited to 10 rows, all from June 2026, which may not fully represent the 12-month trends.",
-        "Some claims rely on a single evidence row, which limits confidence to Moderate.",
-        "The 'Illegal Parking' finding uses a noise complaint row as evidence, which is not directly about parking; this is a mismatch and should be treated with caution.",
-        "Dropped finding (ref_unresolved): CLASS B VIOLATION accounted for 7,741 records in the past 12 months.",
-        "Dropped finding (ref_unresolved): CLASS A VIOLATION accounted for 3,347 records in the past 12 months."
+        "The 'Illegal Parking' finding relies on a single 311 row that is not directly about parking, so the evidence is weak; the claim is based on the top_facts count but lacks direct supporting evidence.",
+        "All findings are based on counts from the 12-month window; monthly trends show a decline from January to June 2026, but this is not explored in the findings.",
+        "The snapshot metadata includes label_rank scores, but these were not used to order findings because the top_facts list already provides the highest-count labels.",
+        "Snapshot numbers are computed from all 55655 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts."
       ],
       "pre": {
         "findings": 6,
@@ -327,8 +395,10 @@
         ]
       },
       "post": {
-        "findings": 4,
+        "findings": 6,
         "verdicts": [
+          "supported",
+          "supported",
           "supported",
           "supported",
           "supported",
@@ -336,18 +406,18 @@
         ]
       },
       "verifier_drop_rate": {
-        "dropped": 2,
+        "dropped": 0,
         "evaluated": 6,
-        "rate": 0.3333333333333333
+        "rate": 0.0
       },
       "citation_validity": {
-        "valid": 4,
-        "total": 4,
+        "valid": 6,
+        "total": 6,
         "rate": 1.0
       },
       "fabricated_citations": [],
       "coverage": {
-        "actual": 4,
+        "actual": 6,
         "required": 3,
         "passed": true
       },
@@ -375,15 +445,36 @@
             {
               "dataset": "311",
               "row_id": "69543765",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69543765",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69543765",
               "snippet": "Posted Parking Sign Violation",
               "date": "2026-06-30"
             },
             {
               "dataset": "311",
               "row_id": "69526033",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69526033",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69526033",
               "snippet": "Blocked Bike Lane",
+              "date": "2026-06-29"
+            }
+          ]
+        },
+        {
+          "claim": "Noise accounted for 476 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69544979",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544979",
+              "snippet": "Noise: air condition/ventilation equipment (NV1)",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69535954",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69535954",
+              "snippet": "Noise: air condition/ventilation equipment (NV1)",
               "date": "2026-06-29"
             }
           ]
@@ -396,14 +487,14 @@
             {
               "dataset": "311",
               "row_id": "69430372",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69430372",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69430372",
               "snippet": "Food Vendor",
               "date": "2026-06-20"
             },
             {
               "dataset": "311",
               "row_id": "68953324",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/68953324",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68953324",
               "snippet": "Food Vendor",
               "date": "2026-05-11"
             }
@@ -417,49 +508,45 @@
             {
               "dataset": "311",
               "row_id": "69540217",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69540217",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69540217",
               "snippet": "N/A",
               "date": "2026-06-30"
             },
             {
               "dataset": "311",
               "row_id": "69544723",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69544723",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544723",
               "snippet": "N/A",
               "date": "2026-06-30"
             }
           ]
         },
         {
-          "claim": "Noise - Residential accounted for 1,117 records in the past 12 months.",
+          "claim": "Homeless Person Assistance accounted for 416 records in the past 12 months.",
           "confidence": "Moderate",
           "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
-              "row_id": "69543960",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69543960",
-              "snippet": "Banging/Pounding",
+              "row_id": "69540217",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69540217",
+              "snippet": "N/A",
               "date": "2026-06-30"
-            },
-            {
-              "dataset": "311",
-              "row_id": "69517497",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69517497",
-              "snippet": "Banging/Pounding",
-              "date": "2026-06-29"
             }
           ]
         }
       ],
       "caveats": [
-        "The evidence pool is limited to 10 rows, all from 311, so findings are based on a single data stream and are Moderate at best.",
-        "The top_facts counts are from the 12-month window (Jul 2025 - Jun 2026) and may differ from the raw by_label counts in the stats, which include all records in the snapshot.",
-        "The evidence rows for Encampment have generic descriptions ('N/A'), so the claim relies on the label assignment from the snapshot metadata."
+        "The evidence pool is limited to 10 rows, all from the 311 dataset, so findings are based on a single data stream and are Moderate at best.",
+        "The top_facts counts are from the 12-month window, but the evidence rows are from recent months (May-June 2026) and may not be representative of the entire period.",
+        "Some evidence rows have generic descriptions (e.g., 'N/A') and are used to support claims about Encampment and Homeless Person Assistance, but the connection is based on the label assignment.",
+        "Snapshot numbers are computed from all 29374 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts."
       ],
       "pre": {
-        "findings": 4,
+        "findings": 6,
         "verdicts": [
+          "supported",
+          "supported",
           "supported",
           "supported",
           "supported",
@@ -467,8 +554,9 @@
         ]
       },
       "post": {
-        "findings": 4,
+        "findings": 5,
         "verdicts": [
+          "supported",
           "supported",
           "supported",
           "supported",
@@ -476,18 +564,18 @@
         ]
       },
       "verifier_drop_rate": {
-        "dropped": 0,
-        "evaluated": 4,
-        "rate": 0.0
+        "dropped": 1,
+        "evaluated": 6,
+        "rate": 0.16666666666666666
       },
       "citation_validity": {
-        "valid": 4,
-        "total": 4,
+        "valid": 5,
+        "total": 5,
         "rate": 1.0
       },
       "fabricated_citations": [],
       "coverage": {
-        "actual": 4,
+        "actual": 5,
         "required": 0,
         "passed": true
       },
@@ -515,14 +603,14 @@
             {
               "dataset": "311",
               "row_id": "69527381",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69527381",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69527381",
               "snippet": "APARTMENT ONLY",
               "date": "2026-06-29"
             },
             {
               "dataset": "311",
               "row_id": "69499935",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69499935",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69499935",
               "snippet": "ENTIRE BUILDING",
               "date": "2026-06-26"
             }
@@ -536,14 +624,14 @@
             {
               "dataset": "HPD",
               "row_id": "19042596",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19042596",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19042596",
               "snippet": "\u00a7 27-2005, 2007 ADM CODE AND DEPT. RULES AND REGULATIONS. REMOVE THE ENCUMBRANCE OBSTRUCTING EGRESS FROM FIRE ESCAPES AIR CONDITION UNIT PROTRUDING BEYOND THE WINDOW SILL AT 2ND STORY BALCONY AT STACK AT BUILDING FRONT AT FIRE ESCAPE",
               "date": "2026-06-30"
             },
             {
               "dataset": "HPD",
               "row_id": "19042974",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19042974",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19042974",
               "snippet": "\u00a7 27-2005, 2007 ADM CODE REMOVE ALL ENCUMBRANCES CONSISTING OF FURNITURE AT PUBLIC HALL, 4th STORY",
               "date": "2026-06-30"
             }
@@ -557,14 +645,14 @@
             {
               "dataset": "HPD",
               "row_id": "19043429",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19043429",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19043429",
               "snippet": "HMC ADM CODE: \u00a7 27-2017.4 ABATE THE INFESTATION CONSISTING OF ROACHES IN THE ENTIRE APARTMENT LOCATED AT APT 1, 1st STORY, 1st APARTMENT FROM SOUTH AT WEST",
               "date": "2026-06-30"
             },
             {
               "dataset": "HPD",
               "row_id": "19035453",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19035453",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19035453",
               "snippet": "\u00a7 27-2070 ADM CODE PROVIDE AN ADEQUATE SUPPLY OF GAS TO THE FIXTURES AT RANGE IN THE KITCHEN LOCATED AT APT 12J, 12th STORY, 2nd APARTMENT FROM SOUTH AT WEST",
               "date": "2026-06-29"
             }
@@ -578,14 +666,14 @@
             {
               "dataset": "311",
               "row_id": "69527754",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69527754",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69527754",
               "snippet": "Parking Permit Improper Use",
               "date": "2026-06-29"
             },
             {
               "dataset": "311",
               "row_id": "69528193",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69528193",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69528193",
               "snippet": "Blocked Hydrant",
               "date": "2026-06-29"
             }
@@ -599,14 +687,14 @@
             {
               "dataset": "311",
               "row_id": "69518066",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69518066",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69518066",
               "snippet": "Banging/Pounding",
               "date": "2026-06-29"
             },
             {
               "dataset": "311",
               "row_id": "69507551",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69507551",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69507551",
               "snippet": "Loud Music/Party",
               "date": "2026-06-28"
             }
@@ -620,7 +708,7 @@
             {
               "dataset": "311",
               "row_id": "69518066",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69518066",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69518066",
               "snippet": "Banging/Pounding",
               "date": "2026-06-29"
             }
@@ -628,9 +716,10 @@
         }
       ],
       "caveats": [
-        "The evidence pool is limited to a small set of recent records; counts are from the 12-month window and may not reflect seasonal variations.",
-        "The top_facts list includes only the highest-count labels; other categories may also be significant but are not covered here.",
-        "The provided evidence rows are from late June 2026 and may not be representative of the entire 12-month period."
+        "The evidence pool is limited to a small sample of recent records; counts are from the 12-month window and may not reflect seasonal variations.",
+        "The top_facts list includes only the highest-count labels; other issues may be underreported.",
+        "The data does not include information on the severity or resolution of complaints/violations.",
+        "Snapshot numbers are computed from all 53962 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts."
       ],
       "pre": {
         "findings": 6,
@@ -694,14 +783,14 @@
             {
               "dataset": "311",
               "row_id": "69530384",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69530384",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69530384",
               "snippet": "APARTMENT ONLY",
               "date": "2026-06-29"
             },
             {
               "dataset": "311",
               "row_id": "69507274",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69507274",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69507274",
               "snippet": "ENTIRE BUILDING",
               "date": "2026-06-27"
             }
@@ -715,14 +804,14 @@
             {
               "dataset": "HPD",
               "row_id": "19039097",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19039097",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19039097",
               "snippet": "\u00a7 27-2021 ADM CODE PROVIDE SUFFICIENT, PROPER AND SEPARATE METAL RECEPTACLES FOR THE DEPOSIT OF GARBAGE, RUBBISH AND OTHER WASTE MATERIAL AND ARRANGE FOR COLLECTION AND DISPOSAL OF SUCH MATERIAL.",
               "date": "2026-06-30"
             },
             {
               "dataset": "HPD",
               "row_id": "19043015",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19043015",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19043015",
               "snippet": "\u00a7 27-2026 ADM CODE REPAIR THE LEAKY AND/OR DEFECTIVE FAUCETS AT SINK IN THE KITCHEN LOCATED AT APT 4E, 4th STORY, 1st APARTMENT FROM WEST AT NORTH",
               "date": "2026-06-30"
             }
@@ -736,14 +825,14 @@
             {
               "dataset": "HPD",
               "row_id": "19009134",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19009134",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19009134",
               "snippet": "\u00a7 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF HOUSEHOLD ITEMS BLOCKING FIRE ESCAPE WINDOW IN THE 6th ROOM FROM EAST LOCATED AT APT 43, 4th STORY, 2nd APARTMENT FROM WEST AT NORTH",
               "date": "2026-06-29"
             },
             {
               "dataset": "HPD",
               "row_id": "19036329",
-              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19036329",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19036329",
               "snippet": "\u00a7 27-2005, 27-2007, 27-2041.1 HMC, \u00a7238, \u00a7 309; \u00a7 107 (2) ( C) MDL AND 28 RCNY \u00a725-171: REPLACE OR REPAIR THE SELF-CLOSING DOORS THAT IS MISSING OR DEFECTIVE HINGES AT DOOR LEADING TO EAST YARD AT PUBLIC HALL, 1st STORY",
               "date": "2026-06-29"
             }
@@ -757,14 +846,14 @@
             {
               "dataset": "311",
               "row_id": "69526983",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69526983",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69526983",
               "snippet": "Banging/Pounding",
               "date": "2026-06-30"
             },
             {
               "dataset": "311",
               "row_id": "69530818",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69530818",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69530818",
               "snippet": "Banging/Pounding",
               "date": "2026-06-30"
             }
@@ -778,14 +867,14 @@
             {
               "dataset": "311",
               "row_id": "69539594",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69539594",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69539594",
               "snippet": "Loud Music/Party",
               "date": "2026-06-30"
             },
             {
               "dataset": "311",
               "row_id": "69539615",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69539615",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69539615",
               "snippet": "Loud Music/Party",
               "date": "2026-06-30"
             }
@@ -793,10 +882,10 @@
         }
       ],
       "caveats": [
-        "The evidence pool is limited to a small number of recent records (June 2026) and may not fully represent the 12-month trends.",
-        "The top_facts counts are based on the 12-month window ending June 2026; the evidence rows are from late June 2026 and may not be directly comparable.",
-        "The dataset includes both complaints and violations; the counts for labels like HEAT/HOT WATER and Noise - Residential are from 311 complaints, while CLASS B and CLASS C VIOLATION counts are from HPD violations.",
-        "The analysis is correlational and does not imply causation."
+        "The evidence pool is limited to a small sample of recent records; counts are from the 12-month window and may not reflect seasonal variations.",
+        "The top_facts counts are based on the 12-month window and may differ from the full snapshot totals due to different time periods.",
+        "No causal relationships are implied; findings are correlational based on available data.",
+        "Snapshot numbers are computed from all 59095 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts."
       ],
       "pre": {
         "findings": 5,
@@ -851,42 +940,42 @@
       "total_records": 128,
       "findings": [
         {
-          "claim": "Non-Residential Heat accounted for 1 record in the past 12 months, with a complaint filed in December 2025.",
+          "claim": "Non-Residential Heat accounted for 1 record in the past 12 months.",
           "confidence": "Moderate",
           "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
               "row_id": "67035543",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/67035543",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/67035543",
               "snippet": "Inadequate or No Heat",
               "date": "2025-12-03"
             }
           ]
         },
         {
-          "claim": "Damaged Tree accounted for 1 record in the past 12 months, with a complaint filed in October 2025.",
+          "claim": "Damaged Tree accounted for 1 record in the past 12 months.",
           "confidence": "Moderate",
           "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
               "row_id": "66600967",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/66600967",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/66600967",
               "snippet": "Tree Leaning/Uprooted",
               "date": "2025-10-24"
             }
           ]
         },
         {
-          "claim": "Street Sign - Missing accounted for 1 record in the past 12 months, with a complaint filed in April 2026.",
+          "claim": "Street Sign - Missing accounted for 1 record in the past 12 months.",
           "confidence": "Moderate",
           "timeframe": "Jul 2025 - Jun 2026",
           "evidence_refs": [
             {
               "dataset": "311",
               "row_id": "68810824",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/68810824",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68810824",
               "snippet": "No Parking, Standing, Stopping",
               "date": "2026-04-27"
             }
@@ -894,16 +983,17 @@
         }
       ],
       "caveats": [
-        "The total number of 311 complaints is small (16), so findings are based on limited data and may not be representative.",
-        "The evidence list includes only 10 rows, and some labels (e.g., Illegal Parking) have no corresponding evidence row, so they are not covered in findings.",
-        "The snapshot metadata indicates 112 DOB permits, but no DOB violations or HPD violations were recorded in the 12-month window.",
-        "The monthly trend shows a decline in complaints from January to June 2026, with zero complaints in May and June, but this may be due to seasonal factors."
+        "The total number of records is small (16 complaints in 12 months), so findings are based on limited data.",
+        "No HPD violations or DOB permits were recorded in the 12-month window, which may indicate underreporting or a lack of activity.",
+        "The evidence rows are all from the 311 dataset, so confidence is limited to Moderate for each finding.",
+        "The snapshot metadata includes a label 'Illegal Parking' with a count of 1, but no evidence row was provided for it, so it is not covered in findings.",
+        "Snapshot numbers are computed from all 128 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts."
       ],
       "pre": {
         "findings": 8,
         "verdicts": [
           "supported",
-          "contradicted",
+          "supported",
           "supported",
           "supported",
           "supported",
@@ -960,14 +1050,14 @@
             {
               "dataset": "311",
               "row_id": "69548238",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69548238",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69548238",
               "snippet": "Posted Parking Sign Violation",
               "date": "2026-06-30"
             },
             {
               "dataset": "311",
               "row_id": "69537466",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69537466",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69537466",
               "snippet": "License Plate Obscured",
               "date": "2026-06-29"
             }
@@ -981,14 +1071,14 @@
             {
               "dataset": "311",
               "row_id": "69487276",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69487276",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69487276",
               "snippet": "Leak (Use Comments) (WA2)",
               "date": "2026-06-25"
             },
             {
               "dataset": "311",
               "row_id": "69479825",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69479825",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69479825",
               "snippet": "Hydrant Defective (WC2)",
               "date": "2026-06-24"
             }
@@ -1002,14 +1092,14 @@
             {
               "dataset": "311",
               "row_id": "68134057",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/68134057",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68134057",
               "snippet": "Sidewalk",
               "date": "2026-02-26"
             },
             {
               "dataset": "311",
               "row_id": "68137306",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/68137306",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68137306",
               "snippet": "Sidewalk",
               "date": "2026-02-26"
             }
@@ -1023,14 +1113,14 @@
             {
               "dataset": "311",
               "row_id": "69541017",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69541017",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69541017",
               "snippet": "Loud Music/Party",
               "date": "2026-06-30"
             },
             {
               "dataset": "311",
               "row_id": "69543999",
-              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69543999",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69543999",
               "snippet": "Loud Music/Party",
               "date": "2026-06-30"
             }
@@ -1038,10 +1128,10 @@
         }
       ],
       "caveats": [
-        "The evidence pool contains only 311 complaints; no HPD or DOB rows were provided, so findings are based on a single dataset stream.",
-        "The 12-month window for top_facts is based on snapshot metadata; the exact date range is inferred as Jul 2025 - Jun 2026.",
-        "The evidence rows are from June 2026 and February 2026, which may not be representative of the entire 12-month period.",
-        "The total_records in the snapshot is 12,653, but the evidence list is limited to 10 rows; findings are based on the provided subset."
+        "The evidence pool contains only 311 records; no DOB or HPD rows were provided, so findings are based on a single dataset stream.",
+        "The total records in the snapshot is 12,653, but the evidence list is limited to 10 rows, which may not fully represent the distribution of complaints.",
+        "The top_facts counts are from the 12-month window and may differ from the raw by_label counts in the stats table due to different time windows or filtering.",
+        "Snapshot numbers are computed from all 12653 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts."
       ],
       "pre": {
         "findings": 5,
@@ -1091,33 +1181,154 @@
         "community_district": "MN07"
       },
       "manifest": "data/eval_blocks/lincoln-square-ambiguous/manifest.json",
-      "composer_error": "Composer response was invalid and no brief could be built: finding must carry at least one evidence_ref",
+      "composer_error": null,
       "total_records": 56690,
-      "findings": [],
+      "findings": [
+        {
+          "claim": "Illegal Parking accounted for 1,760 records in the past 12 months, with recent complaints including improper parking permit use and blocked bike lanes.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69539889",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69539889",
+              "snippet": "Parking Permit Improper Use",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69542844",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69542844",
+              "snippet": "Blocked Bike Lane",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "Encampment accounted for 1,436 records in the past 12 months, with recent complaints indicating ongoing encampment issues.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69510373",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69510373",
+              "snippet": "N/A",
+              "date": "2026-06-28"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69516884",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69516884",
+              "snippet": "N/A",
+              "date": "2026-06-28"
+            }
+          ]
+        },
+        {
+          "claim": "Homeless Person Assistance accounted for 1,024 records in the past 12 months, with recent complaints categorized as both chronic and non-chronic.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69544701",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544701",
+              "snippet": "Non-Chronic",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69544742",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544742",
+              "snippet": "Chronic",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "Noise - Helicopter accounted for 5,377 records in the past 12 months, making it the most common complaint type in the area.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69544566",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544566",
+              "snippet": "Other",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69516745",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69516745",
+              "snippet": "Other",
+              "date": "2026-06-28"
+            }
+          ]
+        },
+        {
+          "claim": "Noise - Residential accounted for 819 records in the past 12 months, with recent complaints involving loud talking.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69517638",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69517638",
+              "snippet": "Loud Talking",
+              "date": "2026-06-28"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69518955",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69518955",
+              "snippet": "Loud Talking",
+              "date": "2026-06-28"
+            }
+          ]
+        }
+      ],
       "caveats": [
-        "Composer response was invalid and no brief could be built: finding must carry at least one evidence_ref"
+        "The evidence pool is limited to 10 rows, all from the 311 dataset, so findings are based on a single data stream and are Moderate at best.",
+        "The top_facts counts are from the 12-month window (Jul 2025 - Jun 2026) and may differ from the overall snapshot totals.",
+        "No HPD or DOB evidence rows were provided, so housing violations and construction activity are not covered in findings.",
+        "Snapshot numbers are computed from all 56690 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts."
       ],
       "pre": {
-        "findings": 0,
-        "verdicts": []
+        "findings": 5,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
       },
       "post": {
-        "findings": 0,
-        "verdicts": []
+        "findings": 5,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
       },
       "verifier_drop_rate": {
         "dropped": 0,
-        "evaluated": 0,
+        "evaluated": 5,
         "rate": 0.0
       },
       "citation_validity": {
-        "valid": 0,
-        "total": 0,
+        "valid": 5,
+        "total": 5,
         "rate": 1.0
       },
       "fabricated_citations": [],
       "coverage": {
-        "actual": 0,
+        "actual": 5,
         "required": 0,
         "passed": true
       },

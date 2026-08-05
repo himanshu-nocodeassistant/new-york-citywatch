@@ -96,14 +96,59 @@ def build_manifest(
     bbox: tuple | None = None,
 ) -> dict:
     """Assemble a snapshot manifest with the Day 6 writer's stamped baselines."""
+    place_entry = {"housing_units": place.get("housing_units"), "bbox": bbox}
+    if place.get("zip_benchmarks"):
+        place_entry["zip_benchmarks"] = place["zip_benchmarks"]
     return {
         "snapshot_date": snapshot_date,
         "version": version,
         "model_version": model_version,
         "source_files": source_files,
-        "place": {"housing_units": place.get("housing_units"), "bbox": bbox},
+        "place": place_entry,
         "baselines": baselines,
     }
+
+
+def zip_benchmarks(
+    label_counts: dict,
+    matrices: dict,
+    borough: str,
+    zip_code: str,
+) -> dict:
+    """Per-label ZIP benchmarks vs the borough (rank, percentile, borough share).
+
+    ``matrices`` maps dataset -> zip -> {label: count} for the borough window
+    (fetched server-side; see gateway.fetch_aggregate_rows). Gives the end user
+    the "is this high or low?" context the PRD's baseline lift was meant to
+    provide: how this ZIP ranks among the borough's ZIPs for each label, and
+    what share of the borough's volume the label accounts for.
+    """
+    zip_total_by_label: dict[str, int] = {}
+    borough_zip_counts: dict[str, dict[str, int]] = {}
+    for dataset_matrix in matrices.values():
+        for zip_, labels in dataset_matrix.items():
+            for label, count in labels.items():
+                zip_total_by_label[label] = zip_total_by_label.get(label, 0) + count
+                borough_zip_counts.setdefault(label, {})[zip_] = (
+                    borough_zip_counts.get(label, {}).get(zip_, 0) + count
+                )
+
+    benchmarks = {"zip_code": zip_code, "borough": borough, "labels": {}}
+    for label, count in sorted(label_counts.items(), key=lambda item: -item[1]):
+        entry = {"zip_count": count}
+        borough_counts = borough_zip_counts.get(label)
+        if borough_counts:
+            above = sum(1 for other in borough_counts.values() if other > count)
+            entry["zip_rank"] = above + 1
+            entry["zip_total"] = len(borough_counts)
+            entry["percentile"] = round(entry["zip_rank"] / len(borough_counts), 3)
+            borough_total = sum(borough_counts.values())
+            entry["borough_total"] = borough_total
+            entry["borough_share"] = round(count / borough_total, 4)
+        else:
+            entry.update({"zip_rank": None, "zip_total": None, "percentile": None, "borough_total": None, "borough_share": None})
+        benchmarks["labels"][label] = entry
+    return benchmarks
 
 
 def _load_records(path: pathlib.Path) -> dict:

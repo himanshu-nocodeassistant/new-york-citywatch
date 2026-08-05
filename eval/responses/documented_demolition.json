@@ -4,7 +4,7 @@
     {
       "dataset": "DOB",
       "row_id": "DEMO-1",
-      "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/1/DEMO-1",
+      "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/DEMO-1",
       "snippet": "Full demolition permit issued for vacant building",
       "date": "2026-06-15"
     }
@@ -16,7 +16,7 @@
         {
           "dataset": "DOB",
           "row_id": "DEMO-1",
-          "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/1/DEMO-1",
+          "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/DEMO-1",
           "snippet": "Full demolition permit issued for vacant building",
           "date": "2026-06-15"
         }
@@ -30,7 +30,7 @@
         {
           "dataset": "311",
           "row_id": "CNOISE-1",
-          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/CNOISE-1",
+          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/CNOISE-1",
           "snippet": "Construction noise reported at the demolition site",
           "date": "2026-06-20"
         }

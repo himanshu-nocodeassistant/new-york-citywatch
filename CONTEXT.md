@@ -17,9 +17,9 @@ checks claim numbers deterministically against stats before the entailment
 judge; the **Report Renderer** emits escaped HTML; and the **eval harness**
 runs an 8-block golden set with a regression gate in offline/live modes. The
 **real-data eval passed the gate on 2026-08-05** (DeepSeek deepseek-chat, 8
-blocks, ~395k ingested records): citation validity 100% (31/31), post-verifier
-claim support 100%, coverage 4/4, hedge 4/4, 0 fabricated citations,
-$0.008/report production, 18 s/report. See [README.md](README.md),
+blocks, ~395k ingested records): citation validity 100% (40/40, links verified
+HTTP 200), post-verifier claim support 100%, coverage 4/4, hedge 4/4, 0
+fabricated citations, $0.008/report production, 17 s/report. See [README.md](README.md),
 [docs/postmortem.md](docs/postmortem.md), and `results/`.
 
 ## Real-data eval notes (2026-08-05)
@@ -43,6 +43,14 @@ $0.008/report production, 18 s/report. See [README.md](README.md),
   ("ZIP 10025") were misread as counts — now skipped.
 - **Models:** DeepSeek `deepseek-chat` (via `DEEPSEEK_API_KEY` in `.env`)
   passes the gate at $0.008/report production; gpt-4o passes at ~6× the cost.
+- **Benchmarks:** manifests carry per-ZIP benchmarks (rank among borough ZIPs
+  + borough share per label, from server-side aggregates); the renderer shows
+  them in the snapshot table so end users get high/low context without
+  housing-unit shares.
+- **Links:** row permalinks were wrong (`/d/{id}/1/{row}` 404s); correct forms
+  are `…/d/erm2-nwe9/{unique_key}`, `…/d/ipu4-2q9a/{job}`, `…/d/wvxf-dwi5/
+  {violationid}`. `scripts/audit.py --verify-links` HEAD-checks every source
+  URL. A data-rich block with empty composer output is retried once.
 
 ## Day 6 notes (Eval harness + live wiring)
 

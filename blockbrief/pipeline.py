@@ -97,9 +97,7 @@ def build_brief(
     manifest = gateway.load_manifest(manifest_path)
 
     try:
-        # ``compose_response`` lets the eval harness inject a pinned response
-        # per golden block (offline mode) without touching the judge boundary.
-        composed = compose(context, llm) if compose_response is None else compose(context, _PinnedLlm(compose_response))
+        composed = _compose_with_retry(context, llm, compose_response, snapshot_table)
     except ComposerError as exc:
         brief = Brief(
             place_key=place_key,
@@ -116,6 +114,11 @@ def build_brief(
 
     kept_findings: list = []
     caveats = list(composed.caveats)
+    caveats.append(
+        f"Snapshot numbers are computed from all {snapshot_table.get('total_records')} "
+        "records for this block; the evidence rows cited by findings are a sample "
+        "used for citation, not the source of the counts."
+    )
     verdicts: dict[int, str] = {}
     # Rank by the deterministic rubric (recency, lift, diversity, severity,
     # citation strength) and cap before any judge call: the composer may return
@@ -144,6 +147,31 @@ def build_brief(
         sources=_collect_sources(kept_findings, composed.snapshot_refs, local_records),
     )
     return context, composed, brief, verdicts
+
+
+def _compose_with_retry(context: dict, llm, compose_response: dict | None, snapshot_table: dict):
+    """One retry when a data-rich block yields no findings.
+
+    Transient model failures (invalid JSON or an empty findings list) would
+    otherwise zero out an entire brief for no reason; retrying once is cheap
+    production behavior. Pinned offline responses and genuinely thin blocks
+    are never retried.
+    """
+    total = snapshot_table.get("total_records") or 0
+    for attempt in range(2):
+        try:
+            composed = (
+                compose(context, llm)
+                if compose_response is None
+                else compose(context, _PinnedLlm(compose_response))
+            )
+        except ComposerError:
+            if attempt == 0 and total >= 10 and compose_response is None:
+                continue
+            raise
+        if composed.findings or total < 10 or attempt == 1:
+            return composed
+    return composed
 
 
 class _PinnedLlm:

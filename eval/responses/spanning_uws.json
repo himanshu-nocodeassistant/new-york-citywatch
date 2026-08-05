@@ -4,7 +4,7 @@
     {
       "dataset": "311",
       "row_id": "311-S1",
-      "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-S1",
+      "url": "https://data.cityofnewyork.us/d/erm2-nwe9/311-S1",
       "snippet": "Heat and hot water not working in apartment building",
       "date": "2026-05-10"
     }
@@ -16,7 +16,7 @@
         {
           "dataset": "311",
           "row_id": "311-S1",
-          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-S1",
+          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/311-S1",
           "snippet": "Heat and hot water not working in apartment building",
           "date": "2026-05-10"
         }

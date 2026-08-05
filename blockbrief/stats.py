@@ -31,7 +31,11 @@ def snapshot_stats(place_key: PlaceKey, manifest_path: str) -> dict:
     records = location.records_for(place_key, gateway.load_records(manifest_path))
     snapshot_date = manifest["snapshot_date"]
     borough = location.borough_of(place_key)
-    return _build(records, snapshot_date, manifest, borough)
+    result = _build(records, snapshot_date, manifest, borough)
+    benchmarks = manifest.get("place", {}).get("zip_benchmarks")
+    if benchmarks:
+        result["zip_benchmarks"] = benchmarks
+    return result
 
 
 def window_bounds(snapshot_date: str, months: int) -> tuple[str, str]:
@@ -62,6 +66,15 @@ def condense_stats(stats: dict, max_labels: int = 20) -> dict:
                 for key, value in baseline.get("by_label", {}).items()
                 if key.split(":", 1)[1] in kept
             },
+        }
+    if stats.get("zip_benchmarks"):
+        top = sorted(
+            stats["zip_benchmarks"]["labels"].items(),
+            key=lambda item: -(item[1].get("zip_count") or 0),
+        )[:6]
+        condensed["zip_benchmarks"] = {
+            **stats["zip_benchmarks"],
+            "labels": dict(top),
         }
     return condensed
 

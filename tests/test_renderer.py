@@ -82,3 +82,27 @@ class RenderTests(unittest.TestCase):
         html = render(_bare_brief())
 
         self.assertIn("5 vs 2", html)
+
+    def test_zip_benchmarks_render_as_snapshot_rows(self):
+        brief = Brief(
+            place_key=PlaceKey(zip_code="10001", community_district="MN04"),
+            snapshot_manifest="2026-07-01",
+            summary="s",
+            snapshot_table={
+                "total_records": 100,
+                "zip_benchmarks": {
+                    "labels": {
+                        "HEAT/HOT WATER": {"zip_count": 500, "zip_rank": 3, "zip_total": 43, "borough_share": 0.052},
+                    }
+                },
+            },
+            findings=[],
+            caveats=[],
+        )
+
+        html = render(brief)
+
+        self.assertIn("HEAT/HOT WATER vs borough ZIPs", html)
+        self.assertIn("500 records", html)
+        self.assertIn("5.2% of borough total", html)
+        self.assertIn("rank #3 of 43 ZIPs", html)

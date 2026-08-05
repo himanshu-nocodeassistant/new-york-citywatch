@@ -15,16 +15,16 @@ gate:
 
 | Metric | Target | Measured (real data, DeepSeek, 8 blocks) |
 |---|---|---|
-| Citation validity | 100% | **100%** (31/31) |
-| Claim-support precision (post-verifier) | ≥ 0.90 | **100%** (31/31) |
-| Claim-support precision (pre-verifier, informational) | tracked | 97.4% (38/39) |
-| Verifier drop rate | — | 20.5% (8/39 composer findings rejected) |
+| Citation validity | 100% | **100%** (40/40; all source links verified HTTP 200) |
+| Claim-support precision (post-verifier) | ≥ 0.90 | **100%** (40/40) |
+| Claim-support precision (pre-verifier, informational) | tracked | 100% (40/40) |
+| Verifier drop rate | — | 0% this run |
 | Coverage guardrail (rich blocks ≥ 3 Moderate+) | 100% | **4/4** |
 | Hedge/refusal (thin blocks) | ≥ 90% | **4/4** |
 | Fabricated citations | 0 | **0** |
-| Cost per report (eval-inclusive) | < $0.10 | **$0.016** |
+| Cost per report (eval-inclusive) | < $0.10 | **$0.022** |
 | Cost per report (production: composer + verifier only) | < $0.10 | **$0.008** |
-| Latency per report | < 60 s | **26 s** eval-inclusive · **18 s** production |
+| Latency per report | < 60 s | **33 s** eval-inclusive · **17 s** production |
 | Manual audit sample | 3/3 reviewers pass | checklist generated, human review pending |
 
 Raw results (with per-block findings and caveats) live in `results/`; the
@@ -38,6 +38,7 @@ python3 -m unittest discover -s tests -t .     # 117 tests, no network
 python3 scripts/eval_cli.py --mode offline     # deterministic eval, no keys needed
 python3 scripts/eval_cli.py --mode live        # real LLM numbers (keys in .env)
 python3 scripts/audit.py                       # automated audit + human checklist
+python3 scripts/audit.py --verify-links        # also HEAD-checks every source URL
 ```
 
 DeepSeek is the measured default: put `DEEPSEEK_API_KEY=sk-...` in `.env` and

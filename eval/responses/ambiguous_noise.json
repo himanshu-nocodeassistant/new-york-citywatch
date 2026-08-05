@@ -4,7 +4,7 @@
     {
       "dataset": "311",
       "row_id": "NOISE-1",
-      "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/NOISE-1",
+      "url": "https://data.cityofnewyork.us/d/erm2-nwe9/NOISE-1",
       "snippet": "Loud music from neighboring unit after midnight",
       "date": "2026-06-10"
     }
@@ -16,7 +16,7 @@
         {
           "dataset": "311",
           "row_id": "NOISE-1",
-          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/NOISE-1",
+          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/NOISE-1",
           "snippet": "Loud music from neighboring unit after midnight",
           "date": "2026-06-10"
         }

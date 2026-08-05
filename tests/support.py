@@ -37,14 +37,14 @@ RICH_COMPOSE = {
         {
             "dataset": "311",
             "row_id": "311-1",
-            "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-1",
+            "url": "https://data.cityofnewyork.us/d/erm2-nwe9/311-1",
             "snippet": "Heat and hot water not working in apartment building",
             "date": "2026-06-01",
         },
         {
             "dataset": "DOB",
             "row_id": "DOB-2",
-            "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/1/DOB-2",
+            "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/DOB-2",
             "snippet": "Demolition permit for vacant building",
             "date": "2026-06-12",
         },
@@ -56,14 +56,14 @@ RICH_COMPOSE = {
                 {
                     "dataset": "311",
                     "row_id": "311-1",
-                    "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-1",
+                    "url": "https://data.cityofnewyork.us/d/erm2-nwe9/311-1",
                     "snippet": "Heat and hot water not working in apartment building",
                     "date": "2026-06-01",
                 },
                 {
                     "dataset": "HPD",
                     "row_id": "HPD-1",
-                    "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/HPD-1",
+                    "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/HPD-1",
                     "snippet": "Heat and hot water violation issued after inspection",
                     "date": "2026-05-02",
                 },
@@ -77,7 +77,7 @@ RICH_COMPOSE = {
                 {
                     "dataset": "311",
                     "row_id": "311-6",
-                    "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-6",
+                    "url": "https://data.cityofnewyork.us/d/erm2-nwe9/311-6",
                     "snippet": "Rat sightings in the rear yard and basement",
                     "date": "2026-05-20",
                 }
@@ -91,7 +91,7 @@ RICH_COMPOSE = {
                 {
                     "dataset": "DOB",
                     "row_id": "DOB-2",
-                    "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/1/DOB-2",
+                    "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/DOB-2",
                     "snippet": "Demolition permit for vacant building",
                     "date": "2026-06-12",
                 }
@@ -105,14 +105,14 @@ RICH_COMPOSE = {
                 {
                     "dataset": "HPD",
                     "row_id": "HPD-1",
-                    "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/HPD-1",
+                    "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/HPD-1",
                     "snippet": "Heat and hot water violation issued after inspection",
                     "date": "2026-05-02",
                 },
                 {
                     "dataset": "HPD",
                     "row_id": "HPD-2",
-                    "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/HPD-2",
+                    "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/HPD-2",
                     "snippet": "Mold and water leakage violation in dwelling unit",
                     "date": "2026-04-11",
                 },
@@ -131,7 +131,7 @@ QUIET_COMPOSE = {
         {
             "dataset": "311",
             "row_id": "311-Q1",
-            "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-Q1",
+            "url": "https://data.cityofnewyork.us/d/erm2-nwe9/311-Q1",
             "snippet": "Loud music from neighboring unit",
             "date": "2026-06-02",
         }
@@ -150,7 +150,7 @@ SPANNING_COMPOSE = {
         {
             "dataset": "311",
             "row_id": "311-S1",
-            "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-S1",
+            "url": "https://data.cityofnewyork.us/d/erm2-nwe9/311-S1",
             "snippet": "Heat and hot water not working in apartment building",
             "date": "2026-05-10",
         }
@@ -162,7 +162,7 @@ SPANNING_COMPOSE = {
                 {
                     "dataset": "311",
                     "row_id": "311-S1",
-                    "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-S1",
+                    "url": "https://data.cityofnewyork.us/d/erm2-nwe9/311-S1",
                     "snippet": "Heat and hot water not working in apartment building",
                     "date": "2026-05-10",
                 }
@@ -176,7 +176,7 @@ SPANNING_COMPOSE = {
                 {
                     "dataset": "311",
                     "row_id": "311-S2",
-                    "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-S2",
+                    "url": "https://data.cityofnewyork.us/d/erm2-nwe9/311-S2",
                     "snippet": "Rat sightings in the rear yard and basement",
                     "date": "2026-06-01",
                 }

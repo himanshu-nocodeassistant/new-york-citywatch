@@ -39,7 +39,7 @@ class GatewayFetchTests(unittest.TestCase):
 
         self.assertTrue(records)
         self.assertTrue(
-            all(r["dataset"] == "311" and r["row_id"] and "erm2-nwe9" in r["url"] for r in records)
+            all(r["dataset"] == "311" and r["row_id"] and r["url"] == f"https://data.cityofnewyork.us/d/erm2-nwe9/{r['row_id']}" for r in records)
         )
 
     def test_fetch_311_normalizes_community_district_from_raw_board(self):
@@ -62,7 +62,7 @@ class GatewayFetchTests(unittest.TestCase):
         records = gateway.fetch("DOB", transport=self.socrata)
 
         self.assertTrue(records)
-        self.assertTrue(all(r["record_type"] == "permit" and "ipu4-2q9a" in r["url"] for r in records))
+        self.assertTrue(all(r["record_type"] == "permit" and r["url"] == f"https://data.cityofnewyork.us/d/ipu4-2q9a/{r['row_id'].split('-')[0]}" for r in records))
 
     def test_fetch_dob_normalizes_mm_dd_yyyy_issuance_date_to_iso(self):
         record = gateway.fetch("DOB", transport=self.socrata)[0]
@@ -78,7 +78,7 @@ class GatewayFetchTests(unittest.TestCase):
         records = gateway.fetch("HPD", transport=self.socrata)
 
         self.assertTrue(records)
-        self.assertTrue(all(r["record_type"] == "violation" and "wvxf-dwi5" in r["url"] for r in records))
+        self.assertTrue(all(r["record_type"] == "violation" and r["url"] == f"https://data.cityofnewyork.us/d/wvxf-dwi5/{r['row_id']}" for r in records))
 
     def test_fetch_paginates_until_all_rows_are_returned(self):
         records = gateway.fetch("311", transport=self.socrata, page_size=2)
@@ -210,6 +210,17 @@ class GatewayAggregateTests(unittest.TestCase):
         counts = gateway.fetch_aggregate("DOB", {"since": "2026-01-01", "borough": "BROOKLYN"}, transport=self.socrata)
 
         self.assertEqual(counts, {"DM": 1, "ALT": 1})
+
+    def test_fetch_aggregate_rows_returns_grouped_zip_label_matrix(self):
+        rows = gateway.fetch_aggregate_rows(
+            "311",
+            {"since": "2026-01-01", "borough": "BROOKLYN"},
+            group_by=("incident_zip", "complaint_type"),
+            transport=self.socrata,
+        )
+
+        self.assertEqual(len(rows), 2)
+        self.assertEqual({(r["incident_zip"], r["complaint_type"], r["count"]) for r in rows}, {("11217", "HEAT/HOT WATER", 2), ("11217", "RODENT", 1)})
 
 
 class SocrataTransportTests(unittest.TestCase):

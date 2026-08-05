@@ -20,6 +20,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import pathlib
 import sys
 from datetime import date
@@ -58,7 +59,9 @@ def main(argv=None) -> int:
 
     baseline_records = ingest.read_records(args.baseline_records) if args.baseline_records else None
     window_start, window_end = window_bounds(args.snapshot_date, months=12)
-    borough_baselines = _fetch_borough_baselines(blocks, window_start, window_end) if args.with_borough_baselines else None
+    borough_baselines, zip_matrices = (
+        _fetch_borough_data(blocks, window_start, window_end) if args.with_borough_baselines else (None, None)
+    )
     for block in blocks:
         place_spec = block["place"]
         zip_code = place_spec["zip_code"]
@@ -80,6 +83,20 @@ def main(argv=None) -> int:
         local = location.records_for(place, all_records)
         if borough_baselines is not None:
             baselines = borough_baselines
+            label_counts = Counter(
+                r["label"]
+                for r in local
+                if r.get("created_date") and window_start <= r["created_date"] < window_end
+            )
+            place_spec = {
+                **place_spec,
+                "zip_benchmarks": ingest.zip_benchmarks(
+                    dict(label_counts),
+                    zip_matrices[place_spec["community_district"][:2]],
+                    borough=place_spec["community_district"][:2],
+                    zip_code=zip_code,
+                ),
+            }
         else:
             baselines = ingest.compute_baselines(
                 baseline_records if baseline_records is not None else all_records,
@@ -108,28 +125,45 @@ def main(argv=None) -> int:
     return 0
 
 
-def _fetch_borough_baselines(blocks: list[dict], window_start: str, window_end: str) -> dict:
-    """Real borough baselines: server-side label counts per borough/dataset."""
+def _fetch_borough_data(blocks: list[dict], window_start: str, window_end: str) -> tuple[dict, dict]:
+    """Real borough baselines + per-ZIP label matrices (server-side, no row transfer)."""
     boroughs = sorted({block["place"]["community_district"][:2] for block in blocks})
     baselines = {
         "window_months": 12,
         "coverage_start": window_start,
         "coverage_end": window_end,
     }
+    matrices = {}
     for borough in boroughs:
+        matrices[borough] = {}
         datasets = {}
         for dataset in DATASETS:
-            counts = gateway.fetch_aggregate(
-                dataset,
-                {"since": window_start, "until": window_end, "borough": BOROUGH_NAMES[borough]},
-            )
+            filters = {"since": window_start, "until": window_end, "borough": BOROUGH_NAMES[borough]}
+            counts = gateway.fetch_aggregate(dataset, dict(filters))
             datasets[dataset] = {
                 "total": sum(counts.values()),
                 "by_label": dict(sorted(counts.items())),
             }
-            print(f"  baseline {BOROUGH_NAMES[borough]} {dataset}: {sum(counts.values())} records, {len(counts)} labels")
+            rows = gateway.fetch_aggregate_rows(
+                dataset,
+                dict(filters),
+                group_by=(gateway.ZIP_FIELDS[dataset], gateway.LABEL_FIELDS[dataset]),
+            )
+            matrix = {}
+            for row in rows:
+                zip_ = str(row.get(gateway.ZIP_FIELDS[dataset]) or "").strip()
+                label = gateway._normalize_label(dataset, str(row.get(gateway.LABEL_FIELDS[dataset]) or ""))
+                count = gateway._count_value(row)
+                if zip_ and label:
+                    matrix.setdefault(zip_, {}).setdefault(label, 0)
+                    matrix[zip_][label] += count
+            matrices[borough][dataset] = matrix
+            print(
+                f"  baseline {BOROUGH_NAMES[borough]} {dataset}: {sum(counts.values())} records, "
+                f"{len(counts)} labels, matrix {sum(len(v) for v in matrix.values())} zip-label cells"
+            )
         baselines[borough] = {"housing_units": None, "datasets": datasets}
-    return baselines
+    return baselines, matrices
 
 
 if __name__ == "__main__":

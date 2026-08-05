@@ -4,14 +4,14 @@
     {
       "dataset": "311",
       "row_id": "HEAT-1",
-      "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/HEAT-1",
+      "url": "https://data.cityofnewyork.us/d/erm2-nwe9/HEAT-1",
       "snippet": "Building-wide heat outage reported by multiple tenants",
       "date": "2026-06-08"
     },
     {
       "dataset": "HPD",
       "row_id": "HHEAT-1",
-      "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/HHEAT-1",
+      "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/HHEAT-1",
       "snippet": "Heat and hot water violation issued after inspection",
       "date": "2026-06-01"
     }
@@ -23,14 +23,14 @@
         {
           "dataset": "311",
           "row_id": "HEAT-1",
-          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/HEAT-1",
+          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/HEAT-1",
           "snippet": "Building-wide heat outage reported by multiple tenants",
           "date": "2026-06-08"
         },
         {
           "dataset": "HPD",
           "row_id": "HHEAT-1",
-          "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/HHEAT-1",
+          "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/HHEAT-1",
           "snippet": "Heat and hot water violation issued after inspection",
           "date": "2026-06-01"
         }
@@ -44,7 +44,7 @@
         {
           "dataset": "311",
           "row_id": "HEAT-2",
-          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/HEAT-2",
+          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/HEAT-2",
           "snippet": "No heat in building during cold spell",
           "date": "2026-04-20"
         }

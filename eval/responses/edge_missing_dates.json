@@ -4,7 +4,7 @@
     {
       "dataset": "311",
       "row_id": "311-E1",
-      "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-E1",
+      "url": "https://data.cityofnewyork.us/d/erm2-nwe9/311-E1",
       "snippet": "Loud music from neighboring unit",
       "date": "2026-06-02"
     }
@@ -16,7 +16,7 @@
         {
           "dataset": "311",
           "row_id": "311-E1",
-          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/311-E1",
+          "url": "https://data.cityofnewyork.us/d/erm2-nwe9/311-E1",
           "snippet": "Loud music from neighboring unit",
           "date": "2026-06-02"
         }
@@ -30,7 +30,7 @@
         {
           "dataset": "DOB",
           "row_id": "DOB-E1",
-          "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/1/DOB-E1",
+          "url": "https://data.cityofnewyork.us/d/ipu4-2q9a/DOB-E1",
           "snippet": "Sign permit for storefront awning",
           "date": "2026-04-20"
         }
