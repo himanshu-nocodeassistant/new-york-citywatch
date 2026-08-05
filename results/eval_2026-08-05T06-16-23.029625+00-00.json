@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "timestamp": "2026-08-05T06:16:23.029625+00:00",
+    "mode": "live",
+    "blocks": 2,
+    "gate_thresholds": {
+      "citation_validity": 1.0,
+      "claim_support_post": 0.9,
+      "fabricated_citations": 0,
+      "coverage": 1.0,
+      "negative_cases": 0,
+      "dataset_violations": 0,
+      "expected_findings": 0
+    }
+  },
+  "aggregate": {
+    "blocks": 2,
+    "citation_validity": {
+      "valid": 6,
+      "total": 6,
+      "rate": 1.0
+    },
+    "claim_support_pre": {
+      "supported": 6,
+      "total": 8,
+      "rate": 0.75
+    },
+    "claim_support_post": {
+      "supported": 6,
+      "total": 6,
+      "rate": 1.0
+    },
+    "verifier_drop_rate": {
+      "dropped": 2,
+      "evaluated": 8,
+      "rate": 0.25
+    },
+    "fabricated_citations": 0,
+    "coverage": {
+      "passed": 1,
+      "required": 2,
+      "rate": 0.5
+    },
+    "hedge_refusal": {
+      "passed": 0,
+      "required": 0,
+      "rate": 1.0
+    },
+    "negative_case_violations": 0,
+    "dataset_violations": 0,
+    "expected_findings_missing": 2,
+    "cost_usd": 0.267065,
+    "latency_seconds": 141.22,
+    "composer_calls": 2,
+    "judge_calls": 22
+  },
+  "blocks": [
+    {
+      "id": "midtown-south",
+      "category": "documented",
+      "place": {
+        "zip_code": "10001",
+        "community_district": "MN04"
+      },
+      "manifest": "data/eval_blocks/midtown-south/manifest.json",
+      "composer_error": null,
+      "total_records": 29374,
+      "findings": [
+        {
+          "claim": "Illegal parking is a significant issue with 1,217 complaints recorded in the past year.",
+          "confidence": "Moderate",
+          "timeframe": "Past year",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69543765",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69543765",
+              "snippet": "Posted Parking Sign Violation",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69526033",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69526033",
+              "snippet": "Blocked Bike Lane",
+              "date": "2026-06-29"
+            }
+          ]
+        },
+        {
+          "claim": "Vendor enforcement complaints are the most frequent, with 2,259 incidents reported in the past year.",
+          "confidence": "Moderate",
+          "timeframe": "Past year",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69430372",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69430372",
+              "snippet": "Food Vendor",
+              "date": "2026-06-20"
+            },
+            {
+              "dataset": "311",
+              "row_id": "68953324",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/68953324",
+              "snippet": "Food Vendor",
+              "date": "2026-05-11"
+            }
+          ]
+        },
+        {
+          "claim": "Encampment complaints have been reported 965 times in the past year.",
+          "confidence": "Moderate",
+          "timeframe": "Past year",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69540217",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69540217",
+              "snippet": "N/A",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69544723",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69544723",
+              "snippet": "N/A",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "Residential noise complaints are prevalent, with 1,117 incidents reported in the past year.",
+          "confidence": "Moderate",
+          "timeframe": "Past year",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69543960",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69543960",
+              "snippet": "Banging/Pounding",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69517497",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69517497",
+              "snippet": "Banging/Pounding",
+              "date": "2026-06-29"
+            }
+          ]
+        }
+      ],
+      "caveats": [
+        "The data does not provide expected values or lift, limiting the ability to assess trends against historical norms.",
+        "All findings are based on 311 complaint data, which may not capture all incidents or reflect the full scope of issues in the area."
+      ],
+      "pre": {
+        "findings": 4,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "post": {
+        "findings": 4,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "verifier_drop_rate": {
+        "dropped": 0,
+        "evaluated": 4,
+        "rate": 0.0
+      },
+      "citation_validity": {
+        "valid": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "fabricated_citations": [],
+      "coverage": {
+        "actual": 4,
+        "required": 2,
+        "passed": true
+      },
+      "hedge": true,
+      "negative_cases": [],
+      "dataset_violations": [],
+      "expected_findings_missing": [
+        "violation"
+      ]
+    },
+    {
+      "id": "hamilton-heights",
+      "category": "documented",
+      "place": {
+        "zip_code": "10031",
+        "community_district": "MN09"
+      },
+      "manifest": "data/eval_blocks/hamilton-heights/manifest.json",
+      "composer_error": null,
+      "total_records": 59095,
+      "findings": [
+        {
+          "claim": "There are 6,195 Class B violations recorded in the area.",
+          "confidence": "Moderate",
+          "timeframe": "Jan-Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19039097",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19039097",
+              "snippet": "\u00a7 27-2021 ADM CODE PROVIDE SUFFICIENT, PROPER AND SEPARATE METAL RECEPTACLES FOR THE DEPOSIT OF GARBAGE, RUBBISH AND OTHER WASTE MATERIAL AND ARRANGE FOR COLLECTION AND DISPOSAL OF SUCH MATERIAL.",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19043015",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19043015",
+              "snippet": "\u00a7 27-2026 ADM CODE REPAIR THE LEAKY AND/OR DEFECTIVE FAUCETS AT SINK IN THE KITCHEN LOCATED AT APT 4E, 4th STORY, 1st APARTMENT FROM WEST AT NORTH",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "There are 4,385 Class C violations in the neighborhood.",
+          "confidence": "Moderate",
+          "timeframe": "Jan-Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19009134",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19009134",
+              "snippet": "\u00a7 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF HOUSEHOLD ITEMS BLOCKING FIRE ESCAPE WINDOW IN THE 6th ROOM FROM EAST LOCATED AT APT 43, 4th STORY, 2nd APARTMENT FROM WEST AT NORTH",
+              "date": "2026-06-29"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19036329",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19036329",
+              "snippet": "\u00a7 27-2005, 27-2007, 27-2041.1 HMC, \u00a7238, \u00a7 309; \u00a7 107 (2) ( C) MDL AND 28 RCNY \u00a725-171: REPLACE OR REPAIR THE SELF-CLOSING DOORS THAT IS MISSING OR DEFECTIVE HINGES AT DOOR LEADING TO EAST YARD AT PUBLIC HALL, 1st STORY",
+              "date": "2026-06-29"
+            }
+          ]
+        }
+      ],
+      "caveats": [
+        "The data does not provide expected values or lifts, limiting the ability to assess trends over time.",
+        "The findings are based on available evidence and may not capture all incidents or complaints in the area.",
+        "Dropped finding (near_miss): There were 5,965 heat and hot water complaints in the neighborhood.",
+        "Dropped finding (near_miss): Noise complaints, particularly residential noise, are significant with 4,544 complaints."
+      ],
+      "pre": {
+        "findings": 4,
+        "verdicts": [
+          "near_miss",
+          "near_miss",
+          "supported",
+          "supported"
+        ]
+      },
+      "post": {
+        "findings": 2,
+        "verdicts": [
+          "supported",
+          "supported"
+        ]
+      },
+      "verifier_drop_rate": {
+        "dropped": 2,
+        "evaluated": 4,
+        "rate": 0.5
+      },
+      "citation_validity": {
+        "valid": 2,
+        "total": 2,
+        "rate": 1.0
+      },
+      "fabricated_citations": [],
+      "coverage": {
+        "actual": 2,
+        "required": 3,
+        "passed": false
+      },
+      "hedge": true,
+      "negative_cases": [],
+      "dataset_violations": [],
+      "expected_findings_missing": [
+        "heat"
+      ]
+    }
+  ]
+}

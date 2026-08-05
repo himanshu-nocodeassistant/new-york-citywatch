@@ -65,13 +65,17 @@ snippet, and date exactly.
 label and window (no rounding, no approximation). If you cannot verify the exact \
 number, describe the pattern qualitatively (e.g. "the most common complaint type") \
 without stating a number.
+- The snapshot metadata includes "top_facts": the highest-count labels with their EXACT 12-month counts (and borough-baseline lift when available). Cover the top 2-3 facts with findings when the evidence pool contains rows for those labels, and quote the counts EXACTLY as given in top_facts — never round or restate them.
+- Prefer writing findings from a top_facts "suggested_claim", copying the count verbatim (with commas); you may adjust only the label wording, and you must attach matching evidence rows. A wrong number is rejected by the verifier, so when in doubt, omit the number.
 - The cited snippet must be about the same subject as the claim: a claim about \
 violations must cite a violation row, a claim about heat must cite a heat row.
 - "caveats": array of strings.
 
 Order findings by the label_rank scores in the snapshot metadata when present \
-(highest score first). Timeframe is a short phrase such as "Jan-Jun 2026". \
-Claims describe past and present only — no predictions."""
+(highest score first), and make sure the top-ranked labels are covered: when \
+the evidence supports them, include at least one finding about the highest-\
+ranked label(s). Timeframe is a short phrase such as "Jan-Jun 2026". Claims \
+describe past and present only — no predictions."""
 
 JUDGE_SYSTEM_PROMPT = """\
 You are a strict entailment judge. Given a finding (claim, confidence, \

@@ -43,10 +43,17 @@ def main(argv=None) -> int:
     parser.add_argument("--results-dir", default=evalmod.DEFAULT_RESULTS_DIR)
     parser.add_argument("--limit", type=int, default=None, help="run only the first N golden blocks")
     parser.add_argument("--data-dir", default=None, help="resolve block manifests under <dir>/<block_id>/manifest.json (real ingested snapshots)")
+    parser.add_argument("--block", action="append", default=None, help="run only these block ids (repeatable)")
     args = parser.parse_args(argv)
 
     load_env()
     golden = evalmod.load_golden_set(args.golden_set)
+    if args.block:
+        golden = [block for block in golden if block["id"] in args.block]
+        missing = [block_id for block_id in args.block if block_id not in {b["id"] for b in golden}]
+        if missing:
+            print(f"unknown block id(s): {missing}", file=sys.stderr)
+            return 2
     if args.mode == "offline" and any(not block.get("llm_fixture") for block in golden):
         print("offline mode needs pinned llm_fixture responses per block; use eval/golden_set.json", file=sys.stderr)
         return 2

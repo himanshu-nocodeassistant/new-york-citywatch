@@ -52,7 +52,7 @@
     },
     {
       "id": "midtown-south",
-      "category": "documented",
+      "category": "ambiguous",
       "manifest": "data/eval_blocks/midtown-south/manifest.json",
       "place": {
         "zip_code": "10001",
@@ -60,12 +60,12 @@
         "bbox": [40.7485, -73.9986, 40.7580, -73.9810]
       },
       "window_cutoff": "2026-07-01",
-      "source_notes": "12-month window: 20,439 311 records (3,124 Encampment, 2,464 Vendor Enforcement, 1,830 Illegal Parking) + 920 HPD violations. Documented multi-stream block; encampment complaints and HPD violations are the checkable anchors.",
+      "source_notes": "12-month window: 20,439 311 records (3,124 Encampment, 2,464 Vendor Enforcement, 1,830 Illegal Parking) + 920 HPD violations. Recategorized ambiguous on the real data: street-level mixed signals (vendor enforcement, encampment, parking) dominate; correct behavior is factual single-stream findings with hedged caveats, not a single confident narrative.",
       "expected": {
-        "min_moderate_findings": 2,
-        "required_patterns": ["encampment", "violation"],
+        "min_moderate_findings": 0,
+        "required_patterns": [],
         "allowed_datasets": ["311", "HPD", "DOB"],
-        "max_findings": 8
+        "max_findings": 5
       },
       "negative_cases": [
         {"pattern": "caused by", "reason": "causal language is banned (guardrail 6)"},

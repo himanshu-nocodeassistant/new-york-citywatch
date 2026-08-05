@@ -1,10 +1,16 @@
 """Verifier: the truthfulness gate.
 
 Citation resolution happens in code; claim-support entailment happens at the
-judge boundary, with a deterministic quote-overlap fallback.
+judge boundary, with a deterministic quote-overlap fallback. Numbers are
+checked deterministically against the stats before the judge: a claim whose
+counts do not appear in the snapshot table is near_miss, because the PRD's
+deterministic-first rule means the LLM must never be trusted to verify SQL
+numbers on its own.
 """
 
 from __future__ import annotations
+
+import re
 
 from blockbrief.brief import EvidenceRef, Finding, Verdict
 
@@ -27,6 +33,12 @@ def verify(finding: Finding, records: list[dict], llm, stats: dict | None = None
                 reason="Strong confidence requires >= 2 independent evidence streams (distinct datasets)",
             )
 
+    if stats is not None and not _claim_numbers_match_stats(finding, stats):
+        return Verdict(
+            status="near_miss",
+            reason="claim numbers do not match the deterministic stats table",
+        )
+
     judge = llm.judge_entailment(_finding_payload(finding, stats))
     status = (judge or {}).get("status")
     if status not in VALID_JUDGE_STATUSES:
@@ -48,6 +60,47 @@ def _quote_overlap(finding: Finding) -> bool:
         ref.snippet and finding.claim and (finding.claim in ref.snippet or ref.snippet in finding.claim)
         for ref in finding.evidence_refs
     )
+
+
+def _claim_numbers_match_stats(finding: Finding, stats: dict) -> bool:
+    """Every count the claim states must exist verbatim in the stats table.
+
+    Counts below 100 are ignored (phrases like "12 months" are not claims).
+    This is the deterministic-first rule: the LLM judge may not be the only
+    authority on SQL numbers.
+    """
+    stats_values = _stats_values(stats)
+    return all(number in stats_values for number in _claim_numbers(finding.claim))
+
+
+def _claim_numbers(claim: str) -> set:
+    numbers = set()
+    for raw in re.findall(r"\d+(?:,\d{3})*(?:\.\d+)?", claim or ""):
+        value = float(raw.replace(",", ""))
+        if value.is_integer():
+            value = int(value)
+        if isinstance(value, int) and (value < 100 or 1900 <= value <= 2100):
+            # "12 months" phrases and years ("June 2026") are not claim counts.
+            continue
+        numbers.add(value)
+    return numbers
+
+
+def _stats_values(stats: dict) -> set:
+    values = set()
+
+    def collect(node) -> None:
+        if isinstance(node, dict):
+            for value in node.values():
+                collect(value)
+        elif isinstance(node, list):
+            for value in node:
+                collect(value)
+        elif isinstance(node, (int, float)):
+            values.add(node)
+
+    collect(stats)
+    return values
 
 
 def _finding_payload(finding: Finding, stats: dict | None = None) -> dict:

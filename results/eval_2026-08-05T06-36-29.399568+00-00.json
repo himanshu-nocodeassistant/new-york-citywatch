@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "timestamp": "2026-08-05T06:36:29.399568+00:00",
+    "mode": "live",
+    "blocks": 1,
+    "gate_thresholds": {
+      "citation_validity": 1.0,
+      "claim_support_post": 0.9,
+      "fabricated_citations": 0,
+      "coverage": 1.0,
+      "negative_cases": 0,
+      "dataset_violations": 0,
+      "expected_findings": 0
+    }
+  },
+  "aggregate": {
+    "blocks": 1,
+    "citation_validity": {
+      "valid": 3,
+      "total": 3,
+      "rate": 1.0
+    },
+    "claim_support_pre": {
+      "supported": 4,
+      "total": 4,
+      "rate": 1.0
+    },
+    "claim_support_post": {
+      "supported": 3,
+      "total": 3,
+      "rate": 1.0
+    },
+    "verifier_drop_rate": {
+      "dropped": 1,
+      "evaluated": 4,
+      "rate": 0.25
+    },
+    "fabricated_citations": 0,
+    "coverage": {
+      "passed": 1,
+      "required": 1,
+      "rate": 1.0
+    },
+    "hedge_refusal": {
+      "passed": 0,
+      "required": 0,
+      "rate": 1.0
+    },
+    "negative_case_violations": 0,
+    "dataset_violations": 0,
+    "expected_findings_missing": 0,
+    "cost_usd": 0.127917,
+    "latency_seconds": 32.246,
+    "composer_calls": 1,
+    "judge_calls": 10
+  },
+  "blocks": [
+    {
+      "id": "flatbush-heat",
+      "category": "documented",
+      "place": {
+        "zip_code": "11226",
+        "community_district": "BK14"
+      },
+      "manifest": "data/eval_blocks/flatbush-heat/manifest.json",
+      "composer_error": null,
+      "total_records": 55655,
+      "findings": [
+        {
+          "claim": "HEAT/HOT WATER accounted for 5,506 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69527229",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69527229",
+              "snippet": "ENTIRE BUILDING",
+              "date": "2026-06-29"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69528780",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69528780",
+              "snippet": "ENTIRE BUILDING",
+              "date": "2026-06-29"
+            }
+          ]
+        },
+        {
+          "claim": "CLASS C VIOLATION accounted for 5,512 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19027694",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19027694",
+              "snippet": "\u00a7 27-2026, 2027 HMC: PROPERLY REPAIR THE SOURCE AND ABATE THE EVIDENCE OF A WATER LEAK AT CEILING IN THE BATHROOM LOCATED AT APT 4J, 4th STORY, 2nd APARTMENT FROM SOUTH AT WEST",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19028894",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/1/19028894",
+              "snippet": "\u00a7 27-2037, 2038 HMC: PROVIDE A SAFE AND ADEQUATE SUPPLY OF ELECTRIC SERVICE TO THE FIXTURES AT CEILING AND ELECTRICAL OUTLETS THROUGOUT IN THE ENTIRE APARTMENT LOCATED AT APT 1A, 1st STORY, 1st APARTMENT FROM WEST AT NORTH",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "Noise - Residential accounted for 3,273 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69528579",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69528579",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69540985",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/1/69540985",
+              "snippet": "Banging/Pounding",
+              "date": "2026-06-30"
+            }
+          ]
+        }
+      ],
+      "caveats": [
+        "Dropped finding (ref_unresolved): CLASS B VIOLATION accounted for 7,741 records in the past 12 months."
+      ],
+      "pre": {
+        "findings": 4,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "post": {
+        "findings": 3,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "verifier_drop_rate": {
+        "dropped": 1,
+        "evaluated": 4,
+        "rate": 0.25
+      },
+      "citation_validity": {
+        "valid": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "fabricated_citations": [],
+      "coverage": {
+        "actual": 3,
+        "required": 3,
+        "passed": true
+      },
+      "hedge": true,
+      "negative_cases": [],
+      "dataset_violations": [],
+      "expected_findings_missing": []
+    }
+  ]
+}

@@ -66,6 +66,33 @@ def condense_stats(stats: dict, max_labels: int = 20) -> dict:
     return condensed
 
 
+def top_facts(stats: dict, n: int = 6) -> list[dict]:
+    """Exact, deterministic facts for the composer: top labels + 12m counts + lift.
+
+    The model tends to round or invent counts; giving it verbatim numbers and
+    requiring coverage of the top facts turns finding-writing into copying,
+    which the verifier can then check mechanically.
+    """
+    by_label = stats.get("windows", {}).get("12m", {}).get("by_label", {})
+    baseline_by_label = stats.get("baseline", {}).get("by_label", {})
+    facts = []
+    for label, count in sorted(by_label.items(), key=lambda item: -item[1])[:n]:
+        lift = None
+        for key, entry in baseline_by_label.items():
+            if key.endswith(":" + label) and entry.get("lift") is not None:
+                lift = entry["lift"]
+                break
+        facts.append(
+            {
+                "label": label,
+                "count": count,
+                "lift": lift,
+                "suggested_claim": f"{label} accounted for {count:,} records in the past 12 months.",
+            }
+        )
+    return facts
+
+
 def _top_labels(by_label: dict, max_labels: int) -> set[str]:
     ranked = sorted(by_label.items(), key=lambda item: -item[1])[:max_labels]
     return {label for label, _ in ranked}

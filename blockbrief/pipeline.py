@@ -70,6 +70,7 @@ def build_context(
             "version": manifest["version"],
             "model_version": manifest.get("model_version"),
             "label_rank": label_rank_scores(context_stats),
+            "top_facts": stats.top_facts(context_stats),
         },
         "stats": context_stats,
         "evidence": evidence,

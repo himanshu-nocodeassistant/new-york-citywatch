@@ -80,3 +80,48 @@ class VerifierTests(unittest.TestCase):
         finding = _finding(claim="Heat and hot water not working in apartment building")
         verdict = verify(finding, self.records, FakeLlm(judge_status=None))
         self.assertEqual(verdict.status, "supported")
+
+
+class DeterministicNumberCheckTests(unittest.TestCase):
+    def setUp(self):
+        self.records = load_records(RICH_RECORDS)
+        self.stats = {
+            "windows": {"12m": {"total": 100, "by_label": {"CLASS B VIOLATION": 7741, "HEAT/HOT WATER": 5506}}},
+            "baseline": {"by_label": {}},
+        }
+
+    def test_wrong_claim_number_rejected_before_judge(self):
+        llm = FakeLlm(judge_status="supported")
+        finding = _finding(claim="There were 8,449 Class B violations in the past year.")
+
+        verdict = verify(finding, self.records, llm, stats=self.stats)
+
+        self.assertEqual(verdict.status, "near_miss")
+        self.assertEqual(llm.judge_calls, 0)  # deterministic check short-circuits the judge
+
+    def test_exact_claim_number_passes_to_judge(self):
+        llm = FakeLlm(judge_status="supported")
+        finding = _finding(claim="There were 5,506 heat complaints in the past year.")
+
+        verdict = verify(finding, self.records, llm, stats=self.stats)
+
+        self.assertEqual(verdict.status, "supported")
+        self.assertEqual(llm.judge_calls, 1)
+
+    def test_small_phrase_numbers_are_not_checked(self):
+        llm = FakeLlm(judge_status="supported")
+        finding = _finding(claim="Complaints recurred over 12 months.")
+
+        verdict = verify(finding, self.records, llm, stats=self.stats)
+
+        self.assertEqual(verdict.status, "supported")
+        self.assertEqual(llm.judge_calls, 1)
+
+    def test_without_stats_number_check_is_skipped(self):
+        llm = FakeLlm(judge_status="supported")
+        finding = _finding(claim="There were 8,449 Class B violations in the past year.")
+
+        verdict = verify(finding, self.records, llm, stats=None)
+
+        self.assertEqual(verdict.status, "supported")
+        self.assertEqual(llm.judge_calls, 1)

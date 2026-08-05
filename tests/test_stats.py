@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import unittest
 
-from blockbrief.stats import condense_stats
+from blockbrief.stats import condense_stats, top_facts
 from tests.support import RICH_STATS
 
 
@@ -52,3 +52,25 @@ class CondenseStatsTests(unittest.TestCase):
         window_labels = set(condensed["windows"]["12m"]["by_label"])
         baseline_labels = {key.split(":", 1)[1] for key in condensed["baseline"]["by_label"]}
         self.assertEqual(window_labels, baseline_labels)
+
+
+class TopFactsTests(unittest.TestCase):
+    def test_top_facts_rank_by_count_and_carry_exact_counts_and_lift(self):
+        facts = top_facts(RICH_STATS, n=3)
+
+        self.assertEqual(
+            [fact["label"] for fact in facts],
+            ["HEAT/HOT WATER", "RODENT", "NOISE"],
+        )
+        self.assertEqual(facts[0]["count"], 5)
+        self.assertEqual(facts[0]["lift"], 2.08)
+
+    def test_top_facts_returns_none_lift_when_unbaselined(self):
+        stats = {
+            "windows": {"12m": {"by_label": {"HEAT/HOT WATER": 5, "MYSTERY": 2}}},
+            "baseline": {"by_label": {"311:HEAT/HOT WATER": {"lift": 2.08}}},
+        }
+
+        facts = top_facts(stats, n=5)
+        self.assertEqual(facts[0]["lift"], 2.08)
+        self.assertIsNone(facts[1]["lift"])
