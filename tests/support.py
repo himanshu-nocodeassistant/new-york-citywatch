@@ -393,6 +393,10 @@ class FixtureSocrata:
         rows = json.loads((ROOT / "fixtures" / "socrata" / f"{dataset_id}.json").read_text())
         where = params.get("$where", "")
         rows = [row for row in rows if _matches_where(row, where)]
+        order = params.get("$order")
+        if order:
+            fields = [field.strip() for field in order.split(",")]
+            rows = sorted(rows, key=lambda row: tuple(str(row.get(field) or "") for field in fields))
         if "$group" in params:
             return _group_rows(params.get("$select", ""), params["$group"], rows)
         limit = int(params.get("$limit", 1000))

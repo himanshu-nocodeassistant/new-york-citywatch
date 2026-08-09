@@ -26,13 +26,13 @@ from datetime import datetime
 BASE_URL = "https://data.cityofnewyork.us/resource"
 
 DATASETS = {
-    "311": {"id": "erm2-nwe9", "record_type": "complaint", "date_field": "created_date"},
+    "311": {"id": "erm2-nwe9", "record_type": "complaint", "date_field": "created_date", "order_fields": ("created_date", "unique_key")},
     # DOB reality: issuance_date is stale, mixed-format text (ends ~2020);
     # dobrundate is the only reliable ISO date and reflects the daily
     # open-data run. That makes DOB effectively a bounded subset re-pull
     # (zip-filtered), not a true incremental sync.
-    "DOB": {"id": "ipu4-2q9a", "record_type": "permit", "date_field": "dobrundate"},
-    "HPD": {"id": "wvxf-dwi5", "record_type": "violation", "date_field": "approveddate"},
+    "DOB": {"id": "ipu4-2q9a", "record_type": "permit", "date_field": "dobrundate", "order_fields": ("dobrundate", "job__", "permit_sequence__")},
+    "HPD": {"id": "wvxf-dwi5", "record_type": "violation", "date_field": "approveddate", "order_fields": ("approveddate", "violationid")},
 }
 
 ZIP_FIELDS = {"311": "incident_zip", "DOB": "zip_code", "HPD": "zip"}
@@ -197,12 +197,13 @@ def _fetch_all(transport, spec: dict, where: str, page_size: int, sleep=time.sle
     seen = set()
     offset = 0
     while True:
-        # No $order: sorting the 40M-row 311 table server-side stalls Socrata,
-        # so true keyset pagination is unavailable (it needs server ordering).
-        # Offset pagination over a bounded window + client-side dedupe by row
-        # identity makes overlaps harmless and is stable enough for eval-block
-        # pulls; the Day 6 writer upserts by (dataset, row_id) regardless.
-        params = {"$limit": page_size, "$offset": offset}
+        # Offset pagination is only stable with a deterministic server order:
+        # without $order the server's default ordering shifts between requests
+        # and pages overlap, so the dedupe guard silently drops rows (caught
+        # live on HPD: 3,639 rows in count(*) vs ~2,400 collected). Sorting a
+        # bounded (zip-window) query is cheap; unbounded full-table scans were
+        # already discouraged.
+        params = {"$limit": page_size, "$offset": offset, "$order": ", ".join(spec["order_fields"])}
         if where:
             params["$where"] = where
         page = _get_with_retry(transport, f"{BASE_URL}/{spec['id']}.json", params, sleep=sleep)

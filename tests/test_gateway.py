@@ -86,6 +86,12 @@ class GatewayFetchTests(unittest.TestCase):
         self.assertEqual(len(records), 3)
         self.assertEqual(len({r["row_id"] for r in records}), 3)
 
+    def test_fetch_requests_stable_ordering_for_pagination(self):
+        gateway.fetch("HPD", transport=self.socrata, page_size=2)
+
+        self.assertIn("$order", self.socrata.requests[0]["params"])
+        self.assertEqual(self.socrata.requests[0]["params"]["$order"], "approveddate, violationid")
+
     def test_every_normalized_record_matches_canonical_schema(self):
         for dataset in ("311", "DOB", "HPD"):
             for record in gateway.fetch(dataset, transport=self.socrata):

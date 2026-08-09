@@ -145,3 +145,18 @@ Remaining honest gaps: housing-unit denominators (lift stays `None` until
 Phase 1 reference data), DOB permit activity rarely lands in 12-month windows
 (issuance dates are stale), the human audit checklist is generated but not
 reviewed, and no advocate/journalist reaction has been captured yet.
+
+## Addendum — offset-pagination bug found by manual vetting (2026-08-10)
+
+A reviewer clicking an HPD citation asked why the row didn't mention the
+neighborhood, and was told to check the row's ZIP/board fields. Reproducing
+the finding's count (`CLASS A VIOLATION ... 436 records`) against Socrata
+returned **646** — a 210-row gap. Root cause: the gateway paginated with
+`$offset` but **no `$order`**; Socrata's default ordering shifts between
+requests, pages overlap (verified: page 1 shared 345 rows with page 0), and
+the client-side dedupe guard silently dropped the overlap and stopped early.
+The fix: stable `$order` per dataset (e.g. `approveddate, violationid`),
+verified to return exactly `count(*)` (HPD zip 11217: 3,422 = 3,422). All
+snapshots need re-ingestion (idempotent upsert tops up the missing rows),
+followed by re-running the eval and re-rendering the briefs. Until then the
+recorded counts are understated.
