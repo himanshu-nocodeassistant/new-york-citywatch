@@ -133,3 +133,6 @@ docs/         audit protocol, post-mortem
 
 See [docs/postmortem.md](docs/postmortem.md) for what the eval run found and
 what changed because of it.
+
+To verify any brief by hand — the five citation checks, reproducing counts,
+and the reviewer checklist — see [docs/vetting.md](docs/vetting.md).
