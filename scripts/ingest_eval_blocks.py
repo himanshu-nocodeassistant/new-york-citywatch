@@ -15,6 +15,11 @@ Usage:
   python3 scripts/ingest_eval_blocks.py --block rich-park-slope --skip-fetch
   python3 scripts/ingest_eval_blocks.py --block all --since 2026-01-01 \
       --baseline-records data/borough_BK.jsonl --corpus data/corpus.db
+
+Use ``--fresh`` when refreshing an existing output directory. Without it, the
+idempotent upsert behavior intentionally preserves rows already in a snapshot;
+that is useful for incremental syncs but unsafe for rebuilding a corrected
+evaluation snapshot.
 """
 
 from __future__ import annotations
@@ -48,8 +53,16 @@ def main(argv=None) -> int:
     parser.add_argument("--baseline-records", default=None, help="JSONL of full-borough records for baselines")
     parser.add_argument("--corpus", default=None, help="path to build an FTS5 corpus DB from fetched records")
     parser.add_argument("--skip-fetch", action="store_true", help="rebuild manifests from existing snapshots only")
+    parser.add_argument(
+        "--fresh",
+        action="store_true",
+        help="remove each existing block snapshot before fetching; use for a clean rebuild",
+    )
     parser.add_argument("--with-borough-baselines", action="store_true", help="compute real borough baselines via Socrata aggregation ($select/$group, no row transfer)")
     args = parser.parse_args(argv)
+
+    if args.fresh and args.skip_fetch:
+        parser.error("--fresh cannot be combined with --skip-fetch")
 
     load_env()
     blocks = [b for b in load_golden_set(args.golden_set) if args.block == "all" or b["id"] == args.block]
@@ -68,9 +81,17 @@ def main(argv=None) -> int:
         out_dir = f"{args.outdir}/{block['id']}"
         snapshot_path = f"{out_dir}/snapshot.jsonl"
         if not args.skip_fetch:
+            if args.fresh:
+                pathlib.Path(snapshot_path).unlink(missing_ok=True)
             for dataset in DATASETS:
-                print(f"[{block['id']}] fetching {dataset} (zip={zip_code}, since={args.since}) ...")
-                records = gateway.fetch(dataset, {"zip": zip_code, "since": args.since})
+                print(
+                    f"[{block['id']}] fetching {dataset} "
+                    f"(zip={zip_code}, since={args.since}, until={args.snapshot_date}) ..."
+                )
+                records = gateway.fetch(
+                    dataset,
+                    {"zip": zip_code, "since": args.since, "until": args.snapshot_date},
+                )
                 ingest.upsert_records(snapshot_path, records)
                 print(f"[{block['id']}]   {dataset}: {len(records)} rows upserted")
 

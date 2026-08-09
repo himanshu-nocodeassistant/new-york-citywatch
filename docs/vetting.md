@@ -98,7 +98,7 @@ ZIP count / sum of all ZIP counts.
 python3 -m unittest discover -s tests -t .          # 155 tests, offline
 python3 scripts/ingest_eval_blocks.py --golden-set eval/golden_set_real.json --block all \
     --since 2025-07-01 --snapshot-date 2026-07-01 --outdir data/eval_blocks \
-    --version real-2 --model-version deepseek-chat --with-borough-baselines
+    --version real-2 --model-version deepseek-chat --with-borough-baselines --fresh
 python3 scripts/eval_cli.py --mode live --golden-set eval/golden_set_real.json --data-dir data/eval_blocks
 python3 scripts/render_briefs.py --golden-set eval/golden_set_real.json --data-dir data/eval_blocks --all
 python3 scripts/audit.py --verify-links

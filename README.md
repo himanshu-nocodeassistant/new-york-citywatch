@@ -95,7 +95,7 @@ failure blocks the run). Offline mode uses pinned per-block responses
 
 ```bash
 python3 scripts/ingest_eval_blocks.py --block all --since 2026-01-01 \
-    --corpus data/corpus.db
+    --corpus data/corpus.db --fresh
 ```
 
 Pulls are zip-bounded by design (unbounded date scans of 311/DOB stall on the
