@@ -126,6 +126,17 @@ class DeterministicNumberCheckTests(unittest.TestCase):
         self.assertEqual(verdict.status, "supported")
         self.assertEqual(llm.judge_calls, 1)
 
+    def test_311_service_name_in_claims_is_not_checked_as_a_count(self):
+        llm = FakeLlm(judge_status="supported")
+        finding = _finding(
+            claim="HEAT/HOT WATER accounted for 5,506 records in the past 12 months, the most common 311 complaint type."
+        )
+
+        verdict = verify(finding, self.records, llm, stats=self.stats)
+
+        self.assertEqual(verdict.status, "supported")
+        self.assertEqual(llm.judge_calls, 1)
+
     def test_without_stats_number_check_is_skipped(self):
         llm = FakeLlm(judge_status="supported")
         finding = _finding(claim="There were 8,449 Class B violations in the past year.")

@@ -1,0 +1,239 @@
+{
+  "meta": {
+    "timestamp": "2026-08-16T20:30:33.032533+00:00",
+    "mode": "live",
+    "blocks": 1,
+    "gate_thresholds": {
+      "citation_validity": 1.0,
+      "claim_support_post": 0.9,
+      "fabricated_citations": 0,
+      "coverage": 1.0,
+      "negative_cases": 0,
+      "dataset_violations": 0,
+      "expected_findings": 0
+    }
+  },
+  "aggregate": {
+    "blocks": 1,
+    "citation_validity": {
+      "valid": 6,
+      "total": 6,
+      "rate": 1.0
+    },
+    "claim_support_pre": {
+      "supported": 6,
+      "total": 6,
+      "rate": 1.0
+    },
+    "claim_support_post": {
+      "supported": 6,
+      "total": 6,
+      "rate": 1.0
+    },
+    "verifier_drop_rate": {
+      "dropped": 0,
+      "evaluated": 6,
+      "rate": 0.0
+    },
+    "fabricated_citations": 0,
+    "coverage": {
+      "passed": 1,
+      "required": 1,
+      "rate": 1.0
+    },
+    "hedge_refusal": {
+      "passed": 0,
+      "required": 0,
+      "rate": 1.0
+    },
+    "negative_case_violations": 0,
+    "dataset_violations": 0,
+    "expected_findings_missing": 0,
+    "cost_usd": 0.026068,
+    "latency_seconds": 35.758,
+    "composer_calls": 1,
+    "judge_calls": 18
+  },
+  "blocks": [
+    {
+      "id": "flatbush-heat",
+      "category": "documented",
+      "place": {
+        "zip_code": "11226",
+        "community_district": "BK14"
+      },
+      "manifest": "data/eval_blocks_refreshed/flatbush-heat/manifest.json",
+      "composer_error": null,
+      "total_records": 55507,
+      "findings": [
+        {
+          "claim": "HEAT/HOT WATER accounted for 7,221 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69527229",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69527229",
+              "snippet": "ENTIRE BUILDING",
+              "date": "2026-06-29"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69528780",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69528780",
+              "snippet": "ENTIRE BUILDING",
+              "date": "2026-06-29"
+            }
+          ]
+        },
+        {
+          "claim": "CLASS B VIOLATION accounted for 9,586 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19027555",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027555",
+              "snippet": "\u00a7 27-2026 ADM CODE REPAIR THE FLUSHING APPARATUS AND MAINTAIN SAME SO AS TO FLUSH EFFECTIVELY THE WATER CLOSET .... IN THE BATHROOM LOCATED AT APT 3C, 3rd STORY, 4th APARTMENT FROM SOUTH AT WEST",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19027557",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027557",
+              "snippet": "\u00a7 27-2005 HMC: REFIT' ENTRY DOOR IN THE BATHROOM LOCATED AT APT 3C, 3rd STORY, 4th APARTMENT FROM SOUTH AT WEST",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "CLASS C VIOLATION accounted for 6,548 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19027694",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027694",
+              "snippet": "\u00a7 27-2026, 2027 HMC: PROPERLY REPAIR THE SOURCE AND ABATE THE EVIDENCE OF A WATER LEAK AT CEILING IN THE BATHROOM LOCATED AT APT 4J, 4th STORY, 2nd APARTMENT FROM SOUTH AT WEST",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19028894",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19028894",
+              "snippet": "\u00a7 27-2037, 2038 HMC: PROVIDE A SAFE AND ADEQUATE SUPPLY OF ELECTRIC SERVICE TO THE FIXTURES AT CEILING AND ELECTRICAL OUTLETS THROUGOUT IN THE ENTIRE APARTMENT LOCATED AT APT 1A, 1st STORY, 1st APARTMENT FROM WEST AT NORTH",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "CLASS A VIOLATION accounted for 4,174 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19027084",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027084",
+              "snippet": "\u00a7 53, 187, 231 M/D LAW AND DEPARTMENT RULES AND REGULATIONS. PROVIDE A SHOE PROPERLY SECURED TO BOTTOM OF STRING OF DROPLADDER AT BUILDING REAR. AT FIRE ESCAPE",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19027551",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027551",
+              "snippet": "\u00a7 27-2005 HMC: REFIT' UPPER CABINET DOORS IN THE KITCHEN LOCATED AT APT 3C, 3rd STORY, 4th APARTMENT FROM SOUTH AT WEST",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "Noise - Residential accounted for 3,852 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69528579",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69528579",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69537984",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69537984",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "Illegal Parking accounted for 2,822 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69528579",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69528579",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-30"
+            }
+          ]
+        }
+      ],
+      "caveats": [
+        "The evidence pool is limited to records from late June 2026, which may not fully represent the 12-month trends.",
+        "The 'Illegal Parking' finding relies on a single evidence row that is not directly about parking; the claim is based on the top_facts count, but the cited row is a noise complaint, so the evidence is weak.",
+        "All findings are based on counts from the 12-month window; no causal relationships are implied.",
+        "Snapshot numbers are computed from all 55507 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts."
+      ],
+      "pre": {
+        "findings": 6,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "post": {
+        "findings": 6,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "verifier_drop_rate": {
+        "dropped": 0,
+        "evaluated": 6,
+        "rate": 0.0
+      },
+      "citation_validity": {
+        "valid": 6,
+        "total": 6,
+        "rate": 1.0
+      },
+      "fabricated_citations": [],
+      "coverage": {
+        "actual": 6,
+        "required": 3,
+        "passed": true
+      },
+      "hedge": true,
+      "negative_cases": [],
+      "dataset_violations": [],
+      "expected_findings_missing": []
+    }
+  ]
+}

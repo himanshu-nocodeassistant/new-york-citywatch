@@ -26,9 +26,9 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from datetime import date
 import pathlib
 import sys
-from datetime import date
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
@@ -50,6 +50,7 @@ def main(argv=None) -> int:
     parser.add_argument("--outdir", default="data/eval_blocks")
     parser.add_argument("--version", default="live-1")
     parser.add_argument("--model-version", default="", help="LLM model version stamped on the manifest")
+    parser.add_argument("--page-size", type=int, default=250, help="Socrata page size for block pulls")
     parser.add_argument("--baseline-records", default=None, help="JSONL of full-borough records for baselines")
     parser.add_argument("--corpus", default=None, help="path to build an FTS5 corpus DB from fetched records")
     parser.add_argument("--skip-fetch", action="store_true", help="rebuild manifests from existing snapshots only")
@@ -84,16 +85,21 @@ def main(argv=None) -> int:
             if args.fresh:
                 pathlib.Path(snapshot_path).unlink(missing_ok=True)
             for dataset in DATASETS:
-                print(
-                    f"[{block['id']}] fetching {dataset} "
-                    f"(zip={zip_code}, since={args.since}, until={args.snapshot_date}) ..."
-                )
-                records = gateway.fetch(
-                    dataset,
-                    {"zip": zip_code, "since": args.since, "until": args.snapshot_date},
-                )
-                ingest.upsert_records(snapshot_path, records)
-                print(f"[{block['id']}]   {dataset}: {len(records)} rows upserted")
+                dataset_total = 0
+                for chunk_start, chunk_end in month_windows(args.since, args.snapshot_date):
+                    print(
+                        f"[{block['id']}] fetching {dataset} "
+                        f"(zip={zip_code}, since={chunk_start}, until={chunk_end}) ..."
+                    )
+                    records = gateway.fetch(
+                        dataset,
+                        {"zip": zip_code, "since": chunk_start, "until": chunk_end},
+                        page_size=args.page_size,
+                    )
+                    ingest.upsert_records(snapshot_path, records)
+                    dataset_total += len(records)
+                    print(f"[{block['id']}]   {dataset} {chunk_start}: {len(records)} rows upserted")
+                print(f"[{block['id']}]   {dataset}: {dataset_total} rows fetched across monthly chunks")
 
         all_records = ingest.read_records(snapshot_path)
         place = location.place_key(
@@ -144,6 +150,30 @@ def main(argv=None) -> int:
             f"baseline coverage {baselines.get('coverage_start')}..{baselines.get('coverage_end')}"
         )
     return 0
+
+
+def month_windows(since: str, until: str) -> list[tuple[str, str]]:
+    """Return contiguous half-open calendar windows covering ``since..until``.
+
+    Socrata queries over a full year can time out even when equivalent
+    month-sized queries are responsive. The final chunk may be shorter than a
+    month, which keeps arbitrary cutoffs exact and prevents post-cutoff rows.
+    """
+    start = date.fromisoformat(since)
+    end = date.fromisoformat(until)
+    if start >= end:
+        raise ValueError("since must be earlier than until")
+    windows = []
+    cursor = start
+    while cursor < end:
+        if cursor.month == 12:
+            next_month = date(cursor.year + 1, 1, 1)
+        else:
+            next_month = date(cursor.year, cursor.month + 1, 1)
+        chunk_end = min(next_month, end)
+        windows.append((cursor.isoformat(), chunk_end.isoformat()))
+        cursor = chunk_end
+    return windows
 
 
 def _fetch_borough_data(blocks: list[dict], window_start: str, window_end: str) -> tuple[dict, dict]:

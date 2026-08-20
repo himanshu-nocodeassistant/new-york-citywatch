@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "timestamp": "2026-08-16T20:26:10.641613+00:00",
+    "mode": "live",
+    "blocks": 1,
+    "gate_thresholds": {
+      "citation_validity": 1.0,
+      "claim_support_post": 0.9,
+      "fabricated_citations": 0,
+      "coverage": 1.0,
+      "negative_cases": 0,
+      "dataset_violations": 0,
+      "expected_findings": 0
+    }
+  },
+  "aggregate": {
+    "blocks": 1,
+    "citation_validity": {
+      "valid": 5,
+      "total": 5,
+      "rate": 1.0
+    },
+    "claim_support_pre": {
+      "supported": 5,
+      "total": 5,
+      "rate": 1.0
+    },
+    "claim_support_post": {
+      "supported": 5,
+      "total": 5,
+      "rate": 1.0
+    },
+    "verifier_drop_rate": {
+      "dropped": 0,
+      "evaluated": 5,
+      "rate": 0.0
+    },
+    "fabricated_citations": 0,
+    "coverage": {
+      "passed": 1,
+      "required": 1,
+      "rate": 1.0
+    },
+    "hedge_refusal": {
+      "passed": 0,
+      "required": 0,
+      "rate": 1.0
+    },
+    "negative_case_violations": 0,
+    "dataset_violations": 0,
+    "expected_findings_missing": 0,
+    "cost_usd": 0.021461,
+    "latency_seconds": 27.013,
+    "composer_calls": 1,
+    "judge_calls": 15
+  },
+  "blocks": [
+    {
+      "id": "rich-park-slope",
+      "category": "documented",
+      "place": {
+        "zip_code": "11217",
+        "community_district": "BK06"
+      },
+      "manifest": "data/eval_blocks_refreshed/rich-park-slope/manifest.json",
+      "composer_error": null,
+      "total_records": 12392,
+      "findings": [
+        {
+          "claim": "HEAT/HOT WATER accounted for 632 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69536619",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69536619",
+              "snippet": "APARTMENT ONLY",
+              "date": "2026-06-29"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69388954",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69388954",
+              "snippet": "ENTIRE BUILDING",
+              "date": "2026-06-16"
+            }
+          ]
+        },
+        {
+          "claim": "CLASS A VIOLATION accounted for 646 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19008061",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19008061",
+              "snippet": "\u00a727-2104(B) HMC POST A PROPER NOTICE REGARDING RENT STABILIZATION LAW, IN A FORM APPROVED BY THE COMMISSIONER, IN A CONSPICUOUS LOCATION WITHIN THE COMMON AREA AT THE BUILDING'S ENTRANCE. FOR MORE INFORMATION ABOUT SIGNAGE REQUIREMENTS, PLEASE VISIT: HTTPS://WWW.NYC.GOV/SITE/HPD/SERVICES-AND-INFORMATION/REQUIRED-SIGNAGE.PAGE",
+              "date": "2026-06-16"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19008062",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19008062",
+              "snippet": "\u00a7 329, M/D LAW AND DEPT. RULES AND REGS. PROVIDE A COMPLETED CERTIFICATE OF INSPECTION VISITS IN A PROPER FRAME AT OR NEAR MAILBOXES, BOTTOM EDGE OF FRAME BETWEEN 48-62 INCHES ABOVE FLOOR MISSING AT PUBLIC HALL, 1st STORY",
+              "date": "2026-06-16"
+            }
+          ]
+        },
+        {
+          "claim": "Illegal Parking accounted for 2,328 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69541395",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69541395",
+              "snippet": "Blocked Bike Lane",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69541398",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69541398",
+              "snippet": "Blocked Bike Lane",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "Noise - Residential accounted for 721 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69550585",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69550585",
+              "snippet": "Banging/Pounding",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69537994",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69537994",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-29"
+            }
+          ]
+        },
+        {
+          "claim": "Noise - Street/Sidewalk accounted for 648 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025 - Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69512894",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69512894",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-28"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69521637",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69521637",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-28"
+            }
+          ]
+        }
+      ],
+      "caveats": [
+        "The evidence pool is limited to 10 rows, all from June 2026, which may not fully represent the 12-month trends.",
+        "All cited evidence rows are from 311 and HPD datasets; no DOB rows were available in the evidence list.",
+        "The top_facts counts are based on the 12-month window ending June 2026, but the evidence rows are only from June 2026, so the correlation between the counts and the specific rows is indirect.",
+        "The snapshot metadata indicates a total of 12,392 records, but the evidence list contains only a small subset; findings are based on the provided stats and evidence.",
+        "Snapshot numbers are computed from all 12392 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts."
+      ],
+      "pre": {
+        "findings": 5,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "post": {
+        "findings": 5,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "verifier_drop_rate": {
+        "dropped": 0,
+        "evaluated": 5,
+        "rate": 0.0
+      },
+      "citation_validity": {
+        "valid": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "fabricated_citations": [],
+      "coverage": {
+        "actual": 5,
+        "required": 3,
+        "passed": true
+      },
+      "hedge": true,
+      "negative_cases": [],
+      "dataset_violations": [],
+      "expected_findings_missing": []
+    }
+  ]
+}

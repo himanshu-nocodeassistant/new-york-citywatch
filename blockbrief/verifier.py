@@ -98,6 +98,14 @@ def _claim_numbers(claim: str) -> set:
         if isinstance(value, int) and (value < 100 or 1900 <= value <= 2100):
             # "12 months" phrases and years ("June 2026") are not claim counts.
             continue
+        if value == 311 and re.search(
+            r"\b(?:complaint|request|calls?|tickets?|services?|system|reports?)\b",
+            text[match.end() : match.end() + 40],
+            re.IGNORECASE,
+        ):
+            # NYC's 311 service line is a proper noun ("the most common 311
+            # complaint type"), not a claimed count.
+            continue
         numbers.add(value)
     return numbers
 

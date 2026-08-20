@@ -26,13 +26,31 @@ from datetime import datetime
 BASE_URL = "https://data.cityofnewyork.us/resource"
 
 DATASETS = {
-    "311": {"id": "erm2-nwe9", "record_type": "complaint", "date_field": "created_date", "order_fields": ("created_date", "unique_key")},
+    "311": {
+        "id": "erm2-nwe9",
+        "record_type": "complaint",
+        "date_field": "created_date",
+        "order_fields": ("unique_key",),
+        "fetch_fields": ("unique_key", "created_date", "incident_zip", "community_board", "complaint_type", "descriptor"),
+    },
     # DOB reality: issuance_date is stale, mixed-format text (ends ~2020);
     # dobrundate is the only reliable ISO date and reflects the daily
     # open-data run. That makes DOB effectively a bounded subset re-pull
     # (zip-filtered), not a true incremental sync.
-    "DOB": {"id": "ipu4-2q9a", "record_type": "permit", "date_field": "dobrundate", "order_fields": ("dobrundate", "job__", "permit_sequence__")},
-    "HPD": {"id": "wvxf-dwi5", "record_type": "violation", "date_field": "approveddate", "order_fields": ("approveddate", "violationid")},
+    "DOB": {
+        "id": "ipu4-2q9a",
+        "record_type": "permit",
+        "date_field": "dobrundate",
+        "order_fields": ("job__", "permit_sequence__"),
+        "fetch_fields": ("job__", "permit_sequence__", "permit_type", "permit_subtype", "job_type", "issuance_date", "dobrundate", "zip_code", "community_board"),
+    },
+    "HPD": {
+        "id": "wvxf-dwi5",
+        "record_type": "violation",
+        "date_field": "approveddate",
+        "order_fields": ("violationid",),
+        "fetch_fields": ("violationid", "class", "novdescription", "approveddate", "zip", "boro", "communityboard"),
+    },
 }
 
 ZIP_FIELDS = {"311": "incident_zip", "DOB": "zip_code", "HPD": "zip"}
@@ -203,7 +221,12 @@ def _fetch_all(transport, spec: dict, where: str, page_size: int, sleep=time.sle
         # live on HPD: 3,639 rows in count(*) vs ~2,400 collected). Sorting a
         # bounded (zip-window) query is cheap; unbounded full-table scans were
         # already discouraged.
-        params = {"$limit": page_size, "$offset": offset, "$order": ", ".join(spec["order_fields"])}
+        params = {
+            "$select": ", ".join(spec["fetch_fields"]),
+            "$limit": page_size,
+            "$offset": offset,
+            "$order": ", ".join(spec["order_fields"]),
+        }
         if where:
             params["$where"] = where
         page = _get_with_retry(transport, f"{BASE_URL}/{spec['id']}.json", params, sleep=sleep)
@@ -321,7 +344,11 @@ def _normalize_hpd(row: dict) -> dict:
         "community_district": _cd_from_boro_district(row.get("boro"), row.get("communityboard")),
         "record_type": "violation",
         "label": f"CLASS {violation_class} VIOLATION" if violation_class else "",
-        "description": _text(row.get("novdescription")),
+        # HPD stores apostrophes as the control character 0x1A in
+        # novdescription (e.g. "BUILDING\x1aS ENTRANCE"). Normalize them to a
+        # real apostrophe so verbatim snippets the composer copies resolve
+        # against the stored row (the verifier compares text exactly).
+        "description": _text(row.get("novdescription")).replace("\x1a", "'"),
         "created_date": _date_only(row.get("approveddate")),
     }
 

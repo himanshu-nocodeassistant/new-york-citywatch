@@ -80,6 +80,23 @@ class GatewayFetchTests(unittest.TestCase):
         self.assertTrue(records)
         self.assertTrue(all(r["record_type"] == "violation" and r["url"] == f"https://data.cityofnewyork.us/d/wvxf-dwi5/{r['row_id']}" for r in records))
 
+    def test_normalize_hpd_cleans_control_character_apostrophes(self):
+        record = gateway._normalize(
+            "HPD",
+            {
+                "violationid": "19008061",
+                "class": "A",
+                "novdescription": "POST A PROPER NOTICE AT THE BUILDING\x1aS ENTRANCE",
+                "approveddate": "2026-06-16T00:00:00.000",
+                "zip": "11217",
+                "boro": "BROOKLYN",
+                "communityboard": "6",
+            },
+        )
+
+        self.assertEqual(record["description"], "POST A PROPER NOTICE AT THE BUILDING'S ENTRANCE")
+        self.assertNotIn("\x1a", record["description"])
+
     def test_fetch_paginates_until_all_rows_are_returned(self):
         records = gateway.fetch("311", transport=self.socrata, page_size=2)
 
@@ -90,7 +107,7 @@ class GatewayFetchTests(unittest.TestCase):
         gateway.fetch("HPD", transport=self.socrata, page_size=2)
 
         self.assertIn("$order", self.socrata.requests[0]["params"])
-        self.assertEqual(self.socrata.requests[0]["params"]["$order"], "approveddate, violationid")
+        self.assertEqual(self.socrata.requests[0]["params"]["$order"], "violationid")
 
     def test_every_normalized_record_matches_canonical_schema(self):
         for dataset in ("311", "DOB", "HPD"):
