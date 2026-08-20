@@ -23,11 +23,16 @@ python3 -m unittest discover -s tests -t .
 python3 scripts/eval_cli.py --mode offline
 ```
 
-Live runs need an API key in `.env`:
+Live runs use the local Codex sign-in, backed by your ChatGPT plan:
 
 ```bash
+codex login
 python3 scripts/eval_cli.py --mode live
 ```
+
+The live provider defaults to `codex`. API providers remain available by
+setting `LLM_PROVIDER=openai` or `LLM_PROVIDER=deepseek` and supplying the
+matching API key.
 
 The offline evaluation uses pinned responses and does not need network access
 or API keys.

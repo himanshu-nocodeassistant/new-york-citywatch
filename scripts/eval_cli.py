@@ -23,7 +23,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 from blockbrief import eval as evalmod
 from blockbrief.config import load_env
-from blockbrief.llm import OpenAILlm
+from blockbrief.llm import create_llm
 
 
 def _fixture_llm():
@@ -68,7 +68,7 @@ def main(argv=None) -> int:
             for block in golden
         }
     else:
-        llm = OpenAILlm()
+        llm = create_llm()
         judge = None
         responses = None
 
