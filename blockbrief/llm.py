@@ -7,16 +7,19 @@ OpenAI-compatible chat-completions endpoint, records token usage and
 wall-clock time for the eval harness cost/latency metrics, and only ever
 sees the retrieval-only context the pipeline hands it.
 
-Credentials come from the environment (``.env`` via ``blockbrief.config``):
-``OPENAI_API_KEY``, ``LLM_MODEL`` (default gpt-4o-mini), ``LLM_BASE_URL``
-(default https://api.openai.com/v1), and ``LLM_JSON_MODE`` (``off`` for
-providers that reject ``response_format``).
+Live runs use the locally signed-in Codex CLI and the ChatGPT plan by default.
+Set ``LLM_PROVIDER=openai`` or ``LLM_PROVIDER=deepseek`` to use an
+OpenAI-compatible API key instead. ``LLM_JSON_MODE`` remains available for
+API providers that reject ``response_format``.
 """
 
 from __future__ import annotations
 
 import json
 import os
+import pathlib
+import subprocess
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -165,6 +168,80 @@ class HttpPostTransport:
         return urllib.request.urlopen(request, timeout=self.timeout)
 
 
+class CodexSubscriptionTransport:
+    """Run one JSON subroutine through the locally signed-in Codex client.
+
+    This uses the ChatGPT-plan login held by Codex CLI. It does not send an API
+    key to ``api.openai.com`` and does not use DeepSeek. The CLI's final
+    message is the model response; progress and diagnostics stay on stderr.
+    """
+
+    def __init__(self, command: str = "codex", timeout: int = 180, cwd: str | None = None):
+        self.command = command
+        self.timeout = timeout
+        self.cwd = cwd or tempfile.gettempdir()
+
+    def chat_completion(
+        self,
+        model: str,
+        messages: list[dict],
+        temperature: float,
+        response_format: dict | None = None,
+    ) -> dict:
+        if response_format and response_format.get("type") != "json_object":
+            raise LLMError("Codex subscription transport supports JSON object responses only")
+        prompt = self._prompt(messages)
+        with tempfile.TemporaryDirectory(prefix="city-watch-codex-") as temp_dir:
+            output_path = pathlib.Path(temp_dir) / "response.json"
+            command = [
+                self.command,
+                "exec",
+                "--ephemeral",
+                "--skip-git-repo-check",
+                "--sandbox",
+                "read-only",
+                "-C",
+                self.cwd,
+                "--output-last-message",
+                str(output_path),
+                "--",
+                prompt,
+            ]
+            try:
+                result = subprocess.run(
+                    command,
+                    capture_output=True,
+                    text=True,
+                    timeout=self.timeout,
+                    check=False,
+                )
+            except (OSError, subprocess.TimeoutExpired) as exc:
+                raise LLMError(f"Codex subscription request failed: {exc}") from exc
+            if result.returncode != 0:
+                detail = (result.stderr or result.stdout or "Codex exited with an error").strip()
+                raise LLMError(f"Codex subscription request failed: {detail[-500:]}")
+            try:
+                content = output_path.read_text()
+            except OSError as exc:
+                raise LLMError("Codex subscription response file was not created") from exc
+        return {
+            "choices": [{"message": {"role": "assistant", "content": content}}],
+            "usage": {},
+        }
+
+    @staticmethod
+    def _prompt(messages: list[dict]) -> str:
+        joined = "\n\n".join(
+            f"<{message['role']}>\n{message['content']}\n</{message['role']}>"
+            for message in messages
+        )
+        return (
+            "Act as a JSON-only subroutine. Do not inspect files, run commands, or use tools. "
+            "Follow the system instructions below. Return exactly one JSON object and no markdown.\n\n"
+            + joined
+        )
+
+
 class OpenAILlm:
     """Production ``llm`` double with the composer/judge contract."""
 
@@ -275,6 +352,27 @@ class OpenAILlm:
             self.usage["prompt_tokens"] / 1_000_000 * input_price
             + self.usage["completion_tokens"] / 1_000_000 * output_price
         )
+
+
+class CodexSubscriptionLlm(OpenAILlm):
+    """LLM contract backed by a ChatGPT subscription through Codex CLI."""
+
+    def __init__(self, model: str | None = None, timeout: int = 180):
+        super().__init__(
+            api_key="codex-subscription",
+            model=model or env_or("CODEX_MODEL", "codex"),
+            transport=CodexSubscriptionTransport(timeout=timeout),
+        )
+
+
+def create_llm():
+    """Create the configured live client; subscription mode is the default."""
+    provider = env_or("LLM_PROVIDER", "codex").lower()
+    if provider in {"codex", "chatgpt", "subscription"}:
+        return CodexSubscriptionLlm()
+    if provider in {"openai", "api", "deepseek"}:
+        return OpenAILlm()
+    raise RuntimeError(f"Unknown LLM_PROVIDER {provider!r}; use codex, openai, or deepseek")
 
 
 def _parse_json(content: str, kind: str) -> dict:

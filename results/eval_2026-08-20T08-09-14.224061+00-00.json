@@ -1,0 +1,200 @@
+{
+  "meta": {
+    "timestamp": "2026-08-20T08:09:14.224061+00:00",
+    "mode": "live",
+    "blocks": 1,
+    "gate_thresholds": {
+      "citation_validity": 1.0,
+      "claim_support_post": 0.9,
+      "fabricated_citations": 0,
+      "coverage": 1.0,
+      "negative_cases": 0,
+      "dataset_violations": 0,
+      "expected_findings": 0
+    }
+  },
+  "aggregate": {
+    "blocks": 1,
+    "citation_validity": {
+      "valid": 4,
+      "total": 4,
+      "rate": 1.0
+    },
+    "claim_support_pre": {
+      "supported": 5,
+      "total": 5,
+      "rate": 1.0
+    },
+    "claim_support_post": {
+      "supported": 4,
+      "total": 4,
+      "rate": 1.0
+    },
+    "verifier_drop_rate": {
+      "dropped": 1,
+      "evaluated": 5,
+      "rate": 0.2
+    },
+    "fabricated_citations": 0,
+    "coverage": {
+      "passed": 1,
+      "required": 1,
+      "rate": 1.0
+    },
+    "hedge_refusal": {
+      "passed": 0,
+      "required": 0,
+      "rate": 1.0
+    },
+    "negative_case_violations": 0,
+    "dataset_violations": 0,
+    "expected_findings_missing": 0,
+    "cost_usd": 0.0,
+    "latency_seconds": 164.968,
+    "composer_calls": 1,
+    "judge_calls": 13
+  },
+  "blocks": [
+    {
+      "id": "flatbush-heat",
+      "category": "documented",
+      "place": {
+        "zip_code": "11226",
+        "community_district": "BK14"
+      },
+      "manifest": "data/eval_blocks_refreshed/flatbush-heat/manifest.json",
+      "composer_error": null,
+      "total_records": 55507,
+      "findings": [
+        {
+          "claim": "HEAT/HOT WATER accounted for 7,221 records in the past 12 months; recent evidence includes whole-building complaints.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months; recent rows Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69527229",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69527229",
+              "snippet": "ENTIRE BUILDING",
+              "date": "2026-06-29"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69528780",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69528780",
+              "snippet": "ENTIRE BUILDING",
+              "date": "2026-06-29"
+            }
+          ]
+        },
+        {
+          "claim": "CLASS B VIOLATION accounted for 9,586 records in the past 12 months; a recent violation concerned a bathroom flushing apparatus.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months; recent rows Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19027555",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027555",
+              "snippet": "\u00a7 27-2026 ADM CODE REPAIR THE FLUSHING APPARATUS AND MAINTAIN SAME SO AS TO FLUSH EFFECTIVELY THE WATER CLOSET .... IN THE BATHROOM LOCATED AT APT 3C, 3rd STORY, 4th APARTMENT FROM SOUTH AT WEST",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19027557",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027557",
+              "snippet": "\u00a7 27-2005 HMC: REFIT' ENTRY DOOR IN THE BATHROOM LOCATED AT APT 3C, 3rd STORY, 4th APARTMENT FROM SOUTH AT WEST",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "CLASS A VIOLATION accounted for 4,174 records in the past 12 months; recent examples involved a fire-escape component and kitchen cabinet doors.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months; recent rows Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19027084",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027084",
+              "snippet": "\u00a7 53, 187, 231 M/D LAW AND DEPARTMENT RULES AND REGULATIONS. PROVIDE A SHOE PROPERLY SECURED TO BOTTOM OF STRING OF DROPLADDER AT BUILDING REAR. AT FIRE ESCAPE",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19027551",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027551",
+              "snippet": "\u00a7 27-2005 HMC: REFIT' UPPER CABINET DOORS IN THE KITCHEN LOCATED AT APT 3C, 3rd STORY, 4th APARTMENT FROM SOUTH AT WEST",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "Noise - Residential accounted for 3,852 records in the past 12 months; recent examples were labeled Loud Music/Party.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months; recent rows Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69528579",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69528579",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69537984",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69537984",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-30"
+            }
+          ]
+        }
+      ],
+      "caveats": [
+        "These records show reported complaints and recorded violations. They do not establish causes, severity, or conditions for every property in ZIP 11226.",
+        "Snapshot numbers are computed from all 55507 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts.",
+        "Dropped finding (ref_unresolved): CLASS C VIOLATION accounted for 6,548 records in the past 12 months; recent examples involved a bathroom water leak and apartment electrical service."
+      ],
+      "pre": {
+        "findings": 5,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "post": {
+        "findings": 4,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "verifier_drop_rate": {
+        "dropped": 1,
+        "evaluated": 5,
+        "rate": 0.2
+      },
+      "citation_validity": {
+        "valid": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "fabricated_citations": [],
+      "coverage": {
+        "actual": 4,
+        "required": 3,
+        "passed": true
+      },
+      "hedge": true,
+      "negative_cases": [],
+      "dataset_violations": [],
+      "expected_findings_missing": []
+    }
+  ]
+}

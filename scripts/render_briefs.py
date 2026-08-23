@@ -22,7 +22,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from blockbrief.brief import PlaceKey  # noqa: E402
 from blockbrief.config import load_env  # noqa: E402
 from blockbrief.eval import load_golden_set  # noqa: E402
-from blockbrief.llm import OpenAILlm  # noqa: E402
+from blockbrief.llm import create_llm  # noqa: E402
 from blockbrief.pipeline import generate_brief  # noqa: E402
 from blockbrief.render import render  # noqa: E402
 
@@ -57,7 +57,7 @@ def main(argv=None) -> int:
 
     out = pathlib.Path(args.outdir)
     out.mkdir(parents=True, exist_ok=True)
-    llm = OpenAILlm()
+    llm = create_llm()
     index_lines = ["# Sample block briefs (live render)", ""]
 
     for block_id in requested:

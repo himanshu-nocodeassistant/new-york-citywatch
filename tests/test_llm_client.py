@@ -14,7 +14,7 @@ import unittest
 from unittest import mock
 
 from blockbrief import llm
-from blockbrief.llm import LLMError, OpenAILlm
+from blockbrief.llm import CodexSubscriptionLlm, LLMError, OpenAILlm, create_llm
 
 
 def _completion(content: str, prompt_tokens: int = 100, completion_tokens: int = 50) -> dict:
@@ -152,6 +152,31 @@ class OpenAILlmTests(unittest.TestCase):
 
         self.assertEqual(parsed["summary"], "s")
         self.assertEqual(transport.calls, 2)
+
+    @mock.patch("blockbrief.llm.subprocess.run")
+    def test_codex_subscription_transport_uses_local_cli_and_json_output(self, run):
+        def fake_run(command, **kwargs):
+            output_path = command[command.index("--output-last-message") + 1]
+            with open(output_path, "w") as output:
+                output.write('{"summary":"subscription"}')
+            return mock.Mock(returncode=0, stdout="", stderr="")
+
+        run.side_effect = fake_run
+        client = CodexSubscriptionLlm()
+
+        parsed = client.compose_brief({"place": {"zip_code": "11217"}})
+
+        self.assertEqual(parsed["summary"], "subscription")
+        command = run.call_args.args[0]
+        self.assertEqual(command[:2], ["codex", "exec"])
+        self.assertIn("--ephemeral", command)
+        self.assertIn("--sandbox", command)
+        self.assertIn("JSON-only subroutine", command[-1])
+
+    def test_create_llm_defaults_to_subscription_provider(self):
+        with mock.patch.dict(os.environ, {"LLM_PROVIDER": "codex"}):
+            client = create_llm()
+        self.assertIsInstance(client, CodexSubscriptionLlm)
 
 
 class HttpPostTransportTests(unittest.TestCase):
