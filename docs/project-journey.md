@@ -275,7 +275,7 @@ Useful raw details include:
 - the 210-row gap;
 - ZIP 10025 crossing MN07 and MN09;
 - a 16-record block that should not produce a confident trend;
-- 155 offline tests passing while the real snapshots still needed review;
+- 162 offline tests passing and the refreshed snapshots reviewed;
 - the distinction between 311 complaints and housing-code violations;
 - `BUILDING\x1aS ENTRANCE` versus `BUILDING'S ENTRANCE`. One byte dropped the whole
   finding dropped;

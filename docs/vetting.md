@@ -122,19 +122,17 @@ Sources:  [ ] every link HTTP 200
 Verdict:  PASS / FAIL — issues: ______________________________
 ```
 
-## 7. Known limitations & current status (2026-08-10)
+## 7. Known limitations and current status (2026-08-23)
 
-- **Counts may be understated until re-ingestion completes.** A manual review
-  found the ingest pull was dropping rows (offset pagination without `$order`;
-  e.g. rich-park-slope's "CLASS A VIOLATION: 436" should be 646). The gateway
-  fix is committed and verified (HPD zip pull now matches `count(*)`
-  exactly), but the snapshots had not been re-ingested when this doc was
-  written (Socrata DNS was down). **Re-run the ingest + eval + render commands
-  in §5 before trusting exact counts.**
+- **The refreshed snapshots are now complete for this evaluation.** The
+  pagination fix is in `main`. All 8 snapshots were refreshed, the full eval
+  passed, and the Park Slope HPD count matched the independent API count of
+  646. The approved audit is in
+  `results/audit_2026-08-20T09-50-46.463727+00-00.md`.
 - Housing-unit denominators are Phase 1, so `expected`/`lift` are `None`; the
   high/low context comes from the ZIP benchmark rows instead.
 - DOB permit activity rarely appears in 12-month windows (issuance dates are
   stale); briefs are 311+HPD-driven.
 - The eval's "documented" expectations are grounded in real aggregate counts
-  but were authored by the build; a reviewer's disagreement is a golden-set
-  update, not a code bug (record it in the postmortem).
+  but were authored by the build. A disagreement is a golden-set update, not
+  a code bug. Record it in the postmortem.
