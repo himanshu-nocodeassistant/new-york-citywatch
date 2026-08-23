@@ -94,7 +94,8 @@ Both cost and latency pass the POC exit targets with a wide margin.
   authoritative sources the fixtures stand in for.
 - Borough baselines in fixtures are hand-written; the writer stamps coverage
   but full-borough totals need Phase 1 reference data.
-- The human-audit checklist is generated but not yet signed off by reviewers.
+- The original postmortem did not include a signed-off human audit. The later
+  approved audit is recorded in `results/audit_2026-08-20T09-50-46.463727+00-00.md`.
 - Retrieval ranking uses FTS5 bm25 + recency; the full rubric applies to
   findings, not candidate retrieval (acceptable for the POC, refine in P1).
 
@@ -155,8 +156,15 @@ returned **646** — a 210-row gap. Root cause: the gateway paginated with
 `$offset` but **no `$order`**; Socrata's default ordering shifts between
 requests, pages overlap (verified: page 1 shared 345 rows with page 0), and
 the client-side dedupe guard silently dropped the overlap and stopped early.
-The fix: stable `$order` per dataset (e.g. `approveddate, violationid`),
-verified to return exactly `count(*)` (HPD zip 11217: 3,422 = 3,422). All
-snapshots need re-ingestion (idempotent upsert tops up the missing rows),
-followed by re-running the eval and re-rendering the briefs. Until then the
-recorded counts are understated.
+The fix was stable `$order` per dataset (for example, `approveddate,
+violationid`). It returned exactly `count(*)` for HPD ZIP 11217: 3,422 =
+3,422. The snapshots were then re-ingested, the eval was rerun, and the
+briefs were rendered again. The old recorded counts were understated.
+
+## Current status (2026-08-23)
+
+All 8 evaluation snapshots are refreshed. The full eval passed with 100%
+citation validity and 100% post-verifier claim support. I reviewed the sampled
+citations for all 8 blocks. The remaining limits are housing-unit denominators,
+stale DOB issuance dates, and the scope labels for ZIP-wide versus ZIP plus
+community-district counts.

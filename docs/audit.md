@@ -24,5 +24,5 @@ python3 scripts/audit.py
 ```
 
 The generated `results/audit_<timestamp>.md` lists every sampled finding with
-its links and checkboxes for steps 1, 4, and 5. A reviewer ticks the boxes;
-all boxes must be ticked for the release gate.
+its links and checkboxes for steps 1, 4, and 5. The person doing the review
+ticks the boxes. All boxes must be ticked for the release gate.
