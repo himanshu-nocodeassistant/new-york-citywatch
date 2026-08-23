@@ -2,18 +2,21 @@
 
 City Watch turns NYC public data into a cited block brief. Each brief covers
 311 complaints, DOB permits, and HPD violations for a ZIP code and community
-district. The system ranks findings and checks their evidence before showing
-them.
+district. The system calculates the numbers, finds source rows, and checks the
+evidence before it writes the brief.
 
-This is a proof of concept. A real-data evaluation covered 8 NYC blocks and
-about 395,000 records.
+This is a proof of concept. The refreshed real-data evaluation covered 8 NYC
+blocks and about 395,000 records. A reviewer approved the sampled citations
+for all 8 blocks.
 
 | Metric | Result |
 |---|---|
-| Citation validity | **100%** (40/40) |
-| Claim-support precision | **100%** (40/40) |
-| Cost per report | **$0.008** in production |
-| Report latency | **17 seconds** in production |
+| Citation validity | **100%** (32/32) |
+| Claim support after verification | **100%** (32/32) |
+| Expected findings present | **100%** (4/4) |
+| Human audit | **8/8 blocks approved** |
+| Live run cost | Not reported by Codex sign-in |
+| Live eval time | About 20 minutes for 8 blocks |
 
 ## Quick start
 
@@ -30,11 +33,11 @@ codex login
 python3 scripts/eval_cli.py --mode live
 ```
 
-The live provider defaults to `codex`. API providers remain available by
-setting `LLM_PROVIDER=openai` or `LLM_PROVIDER=deepseek` and supplying the
-matching API key.
+The live provider defaults to `codex`, using the local Codex sign-in and your
+ChatGPT plan. API providers remain optional by setting `LLM_PROVIDER=openai` or
+`LLM_PROVIDER=deepseek` and supplying the matching API key.
 
-The offline evaluation uses pinned responses and does not need network access
+The offline evaluation uses pinned responses and doesn't need network access
 or API keys.
 
 ## How it works
@@ -54,7 +57,7 @@ The evaluation harness is in `blockbrief/eval.py`. The real-data cases are in
 python3 scripts/audit.py
 ```
 
-Raw evaluation results are in `results/`.
+Raw evaluation results and the approved audit report are in `results/`.
 
 ## Ingestion
 

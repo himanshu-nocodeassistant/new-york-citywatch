@@ -1,0 +1,1012 @@
+[
+  {
+    "id": "rich-park-slope",
+    "category": "documented",
+    "findings": 3,
+    "sample_size": 1,
+    "failures": [],
+    "audited": [
+      {
+        "claim": "HEAT/HOT WATER accounted for 632 records in the past 12 months, with evidence of both apartment-only and entire-building complaints.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69536619",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69536619",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69388954",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69388954",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "CLASS A VIOLATION accounted for 646 records in the past 12 months, including rent-stabilization notice and inspection-certificate issues.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "HPD",
+              "row_id": "19008061",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19008061",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19008062",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19008062",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": true
+      },
+      {
+        "claim": "Noise - Residential accounted for 721 records in the past 12 months, with examples of banging or pounding and loud music or parties.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69550585",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69550585",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69537994",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69537994",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      }
+    ]
+  },
+  {
+    "id": "flatbush-heat",
+    "category": "documented",
+    "findings": 4,
+    "sample_size": 1,
+    "failures": [],
+    "audited": [
+      {
+        "claim": "HEAT/HOT WATER accounted for 7,221 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69527229",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69527229",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69528780",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69528780",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "WATER LEAK is also present in the housing-condition record set.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "HPD",
+              "row_id": "19027694",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027694",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "CLASS B VIOLATION accounted for 9,586 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "HPD",
+              "row_id": "19027555",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027555",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19027557",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027557",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": true
+      },
+      {
+        "claim": "Noise - Residential accounted for 3,852 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69528579",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69528579",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69537984",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69537984",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      }
+    ]
+  },
+  {
+    "id": "midtown-south",
+    "category": "ambiguous",
+    "findings": 4,
+    "sample_size": 1,
+    "failures": [],
+    "audited": [
+      {
+        "claim": "Illegal Parking accounted for 1,335 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69543765",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69543765",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69526033",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69526033",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "Vendor Enforcement accounted for 2,279 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69430372",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69430372",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "68953324",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68953324",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "Encampment accounted for 1,080 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69540217",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69540217",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69544723",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544723",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": true
+      },
+      {
+        "claim": "Noise - Residential accounted for 1,260 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69543960",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69543960",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69517497",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69517497",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      }
+    ]
+  },
+  {
+    "id": "uws-spanning",
+    "category": "documented",
+    "findings": 4,
+    "sample_size": 1,
+    "failures": [],
+    "audited": [
+      {
+        "claim": "HEAT/HOT WATER accounted for 3,506 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69545651",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69545651",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69527381",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69527381",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "CLASS B VIOLATION accounted for 2,521 records in the past 12 months, with recent rows describing fire-escape egress obstructions.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "HPD",
+              "row_id": "19042596",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19042596",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19042597",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19042597",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": true
+      },
+      {
+        "claim": "Illegal Parking accounted for 1,983 records in the past 12 months, with recent complaints involving blocked vehicles and hydrants.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69542271",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69542271",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69546623",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69546623",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "Noise - Residential accounted for 2,257 records in the past 12 months, with recent examples involving loud music or parties and banging or pounding.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69530823",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69530823",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69539488",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69539488",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      }
+    ]
+  },
+  {
+    "id": "hamilton-heights",
+    "category": "documented",
+    "findings": 5,
+    "sample_size": 1,
+    "failures": [],
+    "audited": [
+      {
+        "claim": "HEAT/HOT WATER accounted for 7,459 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69530384",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69530384",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69507274",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69507274",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "CLASS B VIOLATION accounted for 7,702 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "HPD",
+              "row_id": "19039095",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19039095",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19039097",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19039097",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": true
+      },
+      {
+        "claim": "CLASS C VIOLATION accounted for 5,408 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "HPD",
+              "row_id": "19043848",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19043848",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19009134",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19009134",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "Noise - Residential accounted for 4,795 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69526983",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69526983",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69530818",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69530818",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "Noise - Street/Sidewalk accounted for 3,985 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69539594",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69539594",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69539615",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69539615",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      }
+    ]
+  },
+  {
+    "id": "navy-yard-quiet",
+    "category": "quiet",
+    "findings": 3,
+    "sample_size": 1,
+    "failures": [],
+    "audited": [
+      {
+        "claim": "Non-Residential Heat accounted for 1 record in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "67035543",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/67035543",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "Snow or Ice accounted for 6 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "68114690",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68114690",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "68018572",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68018572",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "Blocked Driveway accounted for 3 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "67662156",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/67662156",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "66572759",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/66572759",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": true
+      }
+    ]
+  },
+  {
+    "id": "tottenville-quiet",
+    "category": "quiet",
+    "findings": 4,
+    "sample_size": 1,
+    "failures": [],
+    "audited": [
+      {
+        "claim": "Illegal Parking accounted for 469 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69548238",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69548238",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69537466",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69537466",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": true
+      },
+      {
+        "claim": "Water System accounted for 221 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69487276",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69487276",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69479825",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69479825",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "Snow or Ice accounted for 260 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "68188873",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68188873",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "68134057",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68134057",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "Noise - Residential accounted for 445 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69541017",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69541017",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69543999",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69543999",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      }
+    ]
+  },
+  {
+    "id": "lincoln-square-ambiguous",
+    "category": "ambiguous",
+    "findings": 5,
+    "sample_size": 1,
+    "failures": [],
+    "audited": [
+      {
+        "claim": "Illegal Parking accounted for 2,050 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69539889",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69539889",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69542844",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69542844",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "Encampment accounted for 1,565 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69510373",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69510373",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69516884",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69516884",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": true
+      },
+      {
+        "claim": "Homeless Person Assistance accounted for 1,137 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69544701",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544701",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69544742",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544742",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "Noise - Helicopter accounted for 6,188 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69544566",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544566",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69516745",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69516745",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      },
+      {
+        "claim": "Noise - Residential accounted for 970 records in the past 12 months.",
+        "checks": {
+          "checks": [
+            {
+              "dataset": "311",
+              "row_id": "69534904",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69534904",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            },
+            {
+              "dataset": "311",
+              "row_id": "69517638",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69517638",
+              "link_ok": true,
+              "link_status": 200,
+              "row_exists": true,
+              "snippet_matches": true,
+              "quote_overlap": false,
+              "ok": true
+            }
+          ]
+        },
+        "manual": false
+      }
+    ]
+  }
+]

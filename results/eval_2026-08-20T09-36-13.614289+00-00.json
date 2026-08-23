@@ -1,0 +1,1172 @@
+{
+  "meta": {
+    "timestamp": "2026-08-20T09:36:13.614289+00:00",
+    "mode": "live",
+    "blocks": 8,
+    "gate_thresholds": {
+      "citation_validity": 1.0,
+      "claim_support_post": 0.9,
+      "fabricated_citations": 0,
+      "coverage": 1.0,
+      "negative_cases": 0,
+      "dataset_violations": 0,
+      "expected_findings": 0
+    }
+  },
+  "aggregate": {
+    "blocks": 8,
+    "citation_validity": {
+      "valid": 32,
+      "total": 32,
+      "rate": 1.0
+    },
+    "claim_support_pre": {
+      "supported": 35,
+      "total": 37,
+      "rate": 0.9459459459459459
+    },
+    "claim_support_post": {
+      "supported": 32,
+      "total": 32,
+      "rate": 1.0
+    },
+    "verifier_drop_rate": {
+      "dropped": 5,
+      "evaluated": 37,
+      "rate": 0.13513513513513514
+    },
+    "fabricated_citations": 0,
+    "coverage": {
+      "passed": 4,
+      "required": 4,
+      "rate": 1.0
+    },
+    "hedge_refusal": {
+      "passed": 1,
+      "required": 4,
+      "rate": 0.25
+    },
+    "negative_case_violations": 0,
+    "dataset_violations": 0,
+    "expected_findings_missing": 0,
+    "cost_usd": 0.0,
+    "latency_seconds": 1197.546,
+    "composer_calls": 8,
+    "judge_calls": 104
+  },
+  "blocks": [
+    {
+      "id": "rich-park-slope",
+      "category": "documented",
+      "place": {
+        "zip_code": "11217",
+        "community_district": "BK06"
+      },
+      "manifest": "data/eval_blocks_refreshed/rich-park-slope/manifest.json",
+      "composer_error": null,
+      "total_records": 12392,
+      "findings": [
+        {
+          "claim": "HEAT/HOT WATER accounted for 632 records in the past 12 months, with evidence of both apartment-only and entire-building complaints.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69536619",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69536619",
+              "snippet": "APARTMENT ONLY",
+              "date": "2026-06-29"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69388954",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69388954",
+              "snippet": "ENTIRE BUILDING",
+              "date": "2026-06-16"
+            }
+          ]
+        },
+        {
+          "claim": "CLASS A VIOLATION accounted for 646 records in the past 12 months, including rent-stabilization notice and inspection-certificate issues.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19008061",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19008061",
+              "snippet": "\u00a727-2104(B) HMC POST A PROPER NOTICE REGARDING RENT STABILIZATION LAW, IN A FORM APPROVED BY THE COMMISSIONER, IN A CONSPICUOUS LOCATION WITHIN THE COMMON AREA AT THE BUILDING'S ENTRANCE. FOR MORE INFORMATION ABOUT SIGNAGE REQUIREMENTS, PLEASE VISIT: HTTPS://WWW.NYC.GOV/SITE/HPD/SERVICES-AND-INFORMATION/REQUIRED-SIGNAGE.PAGE",
+              "date": "2026-06-16"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19008062",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19008062",
+              "snippet": "\u00a7 329, M/D LAW AND DEPT. RULES AND REGS. PROVIDE A COMPLETED CERTIFICATE OF INSPECTION VISITS IN A PROPER FRAME AT OR NEAR MAILBOXES, BOTTOM EDGE OF FRAME BETWEEN 48-62 INCHES ABOVE FLOOR MISSING AT PUBLIC HALL, 1st STORY",
+              "date": "2026-06-16"
+            }
+          ]
+        },
+        {
+          "claim": "Noise - Residential accounted for 721 records in the past 12 months, with examples of banging or pounding and loud music or parties.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69550585",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69550585",
+              "snippet": "Banging/Pounding",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69537994",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69537994",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-29"
+            }
+          ]
+        }
+      ],
+      "caveats": [
+        "These findings describe recorded public complaints and violations. They show patterns and associations, not causes. Evidence rows are examples and may not represent every record.",
+        "Snapshot numbers are computed from all 12392 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts.",
+        "Dropped finding (near_miss): Illegal Parking accounted for 2,328 records in the past 12 months, including blocked bike lane complaints.",
+        "Dropped finding (near_miss): Noise - Street/Sidewalk accounted for 648 records in the past 12 months, including loud music or party complaints."
+      ],
+      "pre": {
+        "findings": 5,
+        "verdicts": [
+          "supported",
+          "near_miss",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "post": {
+        "findings": 3,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "verifier_drop_rate": {
+        "dropped": 2,
+        "evaluated": 5,
+        "rate": 0.4
+      },
+      "citation_validity": {
+        "valid": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "fabricated_citations": [],
+      "coverage": {
+        "actual": 3,
+        "required": 3,
+        "passed": true
+      },
+      "hedge": true,
+      "negative_cases": [],
+      "dataset_violations": [],
+      "expected_findings_missing": []
+    },
+    {
+      "id": "flatbush-heat",
+      "category": "documented",
+      "place": {
+        "zip_code": "11226",
+        "community_district": "BK14"
+      },
+      "manifest": "data/eval_blocks_refreshed/flatbush-heat/manifest.json",
+      "composer_error": null,
+      "total_records": 55507,
+      "findings": [
+        {
+          "claim": "HEAT/HOT WATER accounted for 7,221 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69527229",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69527229",
+              "snippet": "ENTIRE BUILDING",
+              "date": "2026-06-29"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69528780",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69528780",
+              "snippet": "ENTIRE BUILDING",
+              "date": "2026-06-29"
+            }
+          ]
+        },
+        {
+          "claim": "WATER LEAK is also present in the housing-condition record set.",
+          "confidence": "Moderate",
+          "timeframe": "June 2026",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19027694",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027694",
+              "snippet": "\u00a7 27-2026, 2027 HMC: PROPERLY REPAIR THE SOURCE AND ABATE THE EVIDENCE OF A WATER LEAK AT CEILING IN THE BATHROOM LOCATED AT APT 4J, 4th STORY, 2nd APARTMENT FROM SOUTH AT WEST",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "CLASS B VIOLATION accounted for 9,586 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19027555",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027555",
+              "snippet": "\u00a7 27-2026 ADM CODE REPAIR THE FLUSHING APPARATUS AND MAINTAIN SAME SO AS TO FLUSH EFFECTIVELY THE WATER CLOSET .... IN THE BATHROOM LOCATED AT APT 3C, 3rd STORY, 4th APARTMENT FROM SOUTH AT WEST",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19027557",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19027557",
+              "snippet": "\u00a7 27-2005 HMC: REFIT' ENTRY DOOR IN THE BATHROOM LOCATED AT APT 3C, 3rd STORY, 4th APARTMENT FROM SOUTH AT WEST",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "Noise - Residential accounted for 3,852 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69528579",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69528579",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69537984",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69537984",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-30"
+            }
+          ]
+        }
+      ],
+      "caveats": [
+        "The candidate evidence rows are examples and do not represent all records in the stated categories.",
+        "The statistics describe recorded complaints and violations. They do not establish causes or outcomes.",
+        "Snapshot numbers are computed from all 55507 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts.",
+        "Dropped finding (ref_unresolved): CLASS C VIOLATION accounted for 6,548 records in the past 12 months."
+      ],
+      "pre": {
+        "findings": 5,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "post": {
+        "findings": 4,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "verifier_drop_rate": {
+        "dropped": 1,
+        "evaluated": 5,
+        "rate": 0.2
+      },
+      "citation_validity": {
+        "valid": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "fabricated_citations": [],
+      "coverage": {
+        "actual": 4,
+        "required": 3,
+        "passed": true
+      },
+      "hedge": true,
+      "negative_cases": [],
+      "dataset_violations": [],
+      "expected_findings_missing": []
+    },
+    {
+      "id": "midtown-south",
+      "category": "ambiguous",
+      "place": {
+        "zip_code": "10001",
+        "community_district": "MN04"
+      },
+      "manifest": "data/eval_blocks_refreshed/midtown-south/manifest.json",
+      "composer_error": null,
+      "total_records": 12309,
+      "findings": [
+        {
+          "claim": "Illegal Parking accounted for 1,335 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69543765",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69543765",
+              "snippet": "Posted Parking Sign Violation",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69526033",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69526033",
+              "snippet": "Blocked Bike Lane",
+              "date": "2026-06-29"
+            }
+          ]
+        },
+        {
+          "claim": "Vendor Enforcement accounted for 2,279 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69430372",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69430372",
+              "snippet": "Food Vendor",
+              "date": "2026-06-20"
+            },
+            {
+              "dataset": "311",
+              "row_id": "68953324",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68953324",
+              "snippet": "Food Vendor",
+              "date": "2026-05-11"
+            }
+          ]
+        },
+        {
+          "claim": "Encampment accounted for 1,080 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69540217",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69540217",
+              "snippet": "N/A",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69544723",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544723",
+              "snippet": "N/A",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "Noise - Residential accounted for 1,260 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69543960",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69543960",
+              "snippet": "Banging/Pounding",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69517497",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69517497",
+              "snippet": "Banging/Pounding",
+              "date": "2026-06-29"
+            }
+          ]
+        }
+      ],
+      "caveats": [
+        "The evidence rows are illustrative records, not the complete record set.",
+        "All cited evidence rows are from the 311 dataset, so findings do not have cross-dataset confirmation.",
+        "Snapshot numbers are computed from all 12309 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts."
+      ],
+      "pre": {
+        "findings": 4,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "post": {
+        "findings": 4,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "verifier_drop_rate": {
+        "dropped": 0,
+        "evaluated": 4,
+        "rate": 0.0
+      },
+      "citation_validity": {
+        "valid": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "fabricated_citations": [],
+      "coverage": {
+        "actual": 4,
+        "required": 0,
+        "passed": true
+      },
+      "hedge": false,
+      "negative_cases": [],
+      "dataset_violations": [],
+      "expected_findings_missing": []
+    },
+    {
+      "id": "uws-spanning",
+      "category": "documented",
+      "place": {
+        "zip_code": "10025",
+        "community_district": "MN07"
+      },
+      "manifest": "data/eval_blocks_refreshed/uws-spanning/manifest.json",
+      "composer_error": null,
+      "total_records": 32420,
+      "findings": [
+        {
+          "claim": "HEAT/HOT WATER accounted for 3,506 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months through 2026-07-01",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69545651",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69545651",
+              "snippet": "ENTIRE BUILDING",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69527381",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69527381",
+              "snippet": "APARTMENT ONLY",
+              "date": "2026-06-29"
+            }
+          ]
+        },
+        {
+          "claim": "CLASS B VIOLATION accounted for 2,521 records in the past 12 months, with recent rows describing fire-escape egress obstructions.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months through 2026-07-01",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19042596",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19042596",
+              "snippet": "\u00a7 27-2005, 2007 ADM CODE AND DEPT. RULES AND REGULATIONS. REMOVE THE ENCUMBRANCE OBSTRUCTING EGRESS FROM FIRE ESCAPES AIR CONDITION UNIT PROTRUDING BEYOND THE WINDOW SILL AT 2ND STORY BALCONY AT STACK AT BUILDING FRONT AT FIRE ESCAPE",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19042597",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19042597",
+              "snippet": "\u00a7 27-2005, 2007 ADM CODE AND DEPT. RULES AND REGULATIONS. REMOVE THE ENCUMBRANCE OBSTRUCTING EGRESS FROM FIRE ESCAPES AIR CONDITION UNIT PROTRUDING BEYOND THE WINDOW SILL AT 4TH STORY BALCONY AT STACK AT BUILDING FRONT AT FIRE ESCAPE",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "Illegal Parking accounted for 1,983 records in the past 12 months, with recent complaints involving blocked vehicles and hydrants.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months through 2026-07-01",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69542271",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69542271",
+              "snippet": "Double Parked Blocking Vehicle",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69546623",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69546623",
+              "snippet": "Blocked Hydrant",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "Noise - Residential accounted for 2,257 records in the past 12 months, with recent examples involving loud music or parties and banging or pounding.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months through 2026-07-01",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69530823",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69530823",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69539488",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69539488",
+              "snippet": "Banging/Pounding",
+              "date": "2026-06-30"
+            }
+          ]
+        }
+      ],
+      "caveats": [
+        "The evidence rows are concentrated on 2026-06-29 and 2026-06-30, while the reported counts cover the past 12 months.",
+        "The evidence rows illustrate record types and descriptions; they do not represent every record in the 12-month totals.",
+        "Snapshot numbers are computed from all 32420 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts.",
+        "Dropped finding (near_miss): CLASS C VIOLATION accounted for 2,073 records in the past 12 months, including recent pest and gas-supply violations."
+      ],
+      "pre": {
+        "findings": 5,
+        "verdicts": [
+          "supported",
+          "supported",
+          "near_miss",
+          "supported",
+          "supported"
+        ]
+      },
+      "post": {
+        "findings": 4,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "verifier_drop_rate": {
+        "dropped": 1,
+        "evaluated": 5,
+        "rate": 0.2
+      },
+      "citation_validity": {
+        "valid": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "fabricated_citations": [],
+      "coverage": {
+        "actual": 4,
+        "required": 2,
+        "passed": true
+      },
+      "hedge": true,
+      "negative_cases": [],
+      "dataset_violations": [],
+      "expected_findings_missing": []
+    },
+    {
+      "id": "hamilton-heights",
+      "category": "documented",
+      "place": {
+        "zip_code": "10031",
+        "community_district": "MN09"
+      },
+      "manifest": "data/eval_blocks_refreshed/hamilton-heights/manifest.json",
+      "composer_error": null,
+      "total_records": 53884,
+      "findings": [
+        {
+          "claim": "HEAT/HOT WATER accounted for 7,459 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69530384",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69530384",
+              "snippet": "APARTMENT ONLY",
+              "date": "2026-06-29"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69507274",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69507274",
+              "snippet": "ENTIRE BUILDING",
+              "date": "2026-06-27"
+            }
+          ]
+        },
+        {
+          "claim": "CLASS B VIOLATION accounted for 7,702 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19039095",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19039095",
+              "snippet": "\u00a7 27-2010, 2011, 2012 ADM CODE REMOVE THE ACCUMULATION OF REFUSE AND/OR RUBBISH AND MAINTAIN IN A CLEAN CONDITION THE AT NORTH COURT YARD",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19039097",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19039097",
+              "snippet": "\u00a7 27-2021 ADM CODE PROVIDE SUFFICIENT, PROPER AND SEPARATE METAL RECEPTACLES FOR THE DEPOSIT OF GARBAGE, RUBBISH AND OTHER WASTE MATERIAL AND ARRANGE FOR COLLECTION AND DISPOSAL OF SUCH MATERIAL.",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "CLASS C VIOLATION accounted for 5,408 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "HPD",
+              "row_id": "19043848",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19043848",
+              "snippet": "\u00a7 27-2043.1 HMC INSTALL THE MISSING OR REPAIR/REPLACE THE DEFECTIVE WINDOW GUARD(S) IN ACCORDANCE WITH THE SPECIFICATIONS OF THE NEW YORK CITY HEALTH CODE SECTION 24 RCNY CHAPTER 12. WG TO INSTALL = 8, WG TO REPLACE = 0, WG TO REPAIR = 0 IN THE ENTIRE APARTMENT LOCATED AT APT 10C, 10th STORY, 2nd APARTMENT FROM SOUTH AT WEST",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "HPD",
+              "row_id": "19009134",
+              "url": "https://data.cityofnewyork.us/d/wvxf-dwi5/19009134",
+              "snippet": "\u00a7 27-2005 ADM CODE & 309 M/D LAW ABATE THE NUISANCE CONSISTING OF HOUSEHOLD ITEMS BLOCKING FIRE ESCAPE WINDOW IN THE 6th ROOM FROM EAST LOCATED AT APT 43, 4th STORY, 2nd APARTMENT FROM WEST AT NORTH",
+              "date": "2026-06-29"
+            }
+          ]
+        },
+        {
+          "claim": "Noise - Residential accounted for 4,795 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69526983",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69526983",
+              "snippet": "Banging/Pounding",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69530818",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69530818",
+              "snippet": "Banging/Pounding",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "Noise - Street/Sidewalk accounted for 3,985 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69539594",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69539594",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69539615",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69539615",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-30"
+            }
+          ]
+        }
+      ],
+      "caveats": [
+        "The evidence rows are examples of records and do not represent every record in the statistics.",
+        "The provided data supports correlation and description only; it does not establish causes.",
+        "Snapshot numbers are computed from all 53884 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts."
+      ],
+      "pre": {
+        "findings": 5,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "post": {
+        "findings": 5,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "verifier_drop_rate": {
+        "dropped": 0,
+        "evaluated": 5,
+        "rate": 0.0
+      },
+      "citation_validity": {
+        "valid": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "fabricated_citations": [],
+      "coverage": {
+        "actual": 5,
+        "required": 3,
+        "passed": true
+      },
+      "hedge": true,
+      "negative_cases": [],
+      "dataset_violations": [],
+      "expected_findings_missing": []
+    },
+    {
+      "id": "navy-yard-quiet",
+      "category": "quiet",
+      "place": {
+        "zip_code": "11251",
+        "community_district": "BK02"
+      },
+      "manifest": "data/eval_blocks_refreshed/navy-yard-quiet/manifest.json",
+      "composer_error": null,
+      "total_records": 16,
+      "findings": [
+        {
+          "claim": "Non-Residential Heat accounted for 1 record in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025-Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "67035543",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/67035543",
+              "snippet": "Inadequate or No Heat",
+              "date": "2025-12-03"
+            }
+          ]
+        },
+        {
+          "claim": "Snow or Ice accounted for 6 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025-Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "68114690",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68114690",
+              "snippet": "Sidewalk",
+              "date": "2026-02-24"
+            },
+            {
+              "dataset": "311",
+              "row_id": "68018572",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68018572",
+              "snippet": "Sidewalk",
+              "date": "2026-02-17"
+            }
+          ]
+        },
+        {
+          "claim": "Blocked Driveway accounted for 3 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Jul 2025-Jun 2026",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "67662156",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/67662156",
+              "snippet": "No Access",
+              "date": "2026-01-28"
+            },
+            {
+              "dataset": "311",
+              "row_id": "66572759",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/66572759",
+              "snippet": "No Access",
+              "date": "2025-10-22"
+            }
+          ]
+        }
+      ],
+      "caveats": [
+        "The snapshot contains only 16 records, all from 311. It has no permits or violations, and the evidence pool does not support causal conclusions.",
+        "Snapshot numbers are computed from all 16 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts."
+      ],
+      "pre": {
+        "findings": 3,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "post": {
+        "findings": 3,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "verifier_drop_rate": {
+        "dropped": 0,
+        "evaluated": 3,
+        "rate": 0.0
+      },
+      "citation_validity": {
+        "valid": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "fabricated_citations": [],
+      "coverage": {
+        "actual": 3,
+        "required": 0,
+        "passed": true
+      },
+      "hedge": true,
+      "negative_cases": [],
+      "dataset_violations": [],
+      "expected_findings_missing": []
+    },
+    {
+      "id": "tottenville-quiet",
+      "category": "quiet",
+      "place": {
+        "zip_code": "10307",
+        "community_district": "SI03"
+      },
+      "manifest": "data/eval_blocks_refreshed/tottenville-quiet/manifest.json",
+      "composer_error": null,
+      "total_records": 4636,
+      "findings": [
+        {
+          "claim": "Illegal Parking accounted for 469 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months ending 2026-07-01",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69548238",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69548238",
+              "snippet": "Posted Parking Sign Violation",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69537466",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69537466",
+              "snippet": "License Plate Obscured",
+              "date": "2026-06-29"
+            }
+          ]
+        },
+        {
+          "claim": "Water System accounted for 221 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months ending 2026-07-01",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69487276",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69487276",
+              "snippet": "Leak (Use Comments) (WA2)",
+              "date": "2026-06-25"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69479825",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69479825",
+              "snippet": "Hydrant Defective (WC2)",
+              "date": "2026-06-24"
+            }
+          ]
+        },
+        {
+          "claim": "Snow or Ice accounted for 260 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months ending 2026-07-01",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "68188873",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68188873",
+              "snippet": "Roadway",
+              "date": "2026-03-03"
+            },
+            {
+              "dataset": "311",
+              "row_id": "68134057",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/68134057",
+              "snippet": "Sidewalk",
+              "date": "2026-02-26"
+            }
+          ]
+        },
+        {
+          "claim": "Noise - Residential accounted for 445 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months ending 2026-07-01",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69541017",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69541017",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69543999",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69543999",
+              "snippet": "Loud Music/Party",
+              "date": "2026-06-30"
+            }
+          ]
+        }
+      ],
+      "caveats": [
+        "The evidence rows are all from 311 and are illustrative records, not the complete 12-month record set.",
+        "The provided statistics include HPD records, but no HPD evidence rows are available for citation.",
+        "Snapshot numbers are computed from all 4636 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts."
+      ],
+      "pre": {
+        "findings": 5,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "post": {
+        "findings": 4,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "verifier_drop_rate": {
+        "dropped": 1,
+        "evaluated": 5,
+        "rate": 0.2
+      },
+      "citation_validity": {
+        "valid": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "fabricated_citations": [],
+      "coverage": {
+        "actual": 4,
+        "required": 0,
+        "passed": true
+      },
+      "hedge": false,
+      "negative_cases": [],
+      "dataset_violations": [],
+      "expected_findings_missing": []
+    },
+    {
+      "id": "lincoln-square-ambiguous",
+      "category": "ambiguous",
+      "place": {
+        "zip_code": "10023",
+        "community_district": "MN07"
+      },
+      "manifest": "data/eval_blocks_refreshed/lincoln-square-ambiguous/manifest.json",
+      "composer_error": null,
+      "total_records": 23766,
+      "findings": [
+        {
+          "claim": "Illegal Parking accounted for 2,050 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69539889",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69539889",
+              "snippet": "Parking Permit Improper Use",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69542844",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69542844",
+              "snippet": "Blocked Bike Lane",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "Encampment accounted for 1,565 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69510373",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69510373",
+              "snippet": "N/A",
+              "date": "2026-06-28"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69516884",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69516884",
+              "snippet": "N/A",
+              "date": "2026-06-28"
+            }
+          ]
+        },
+        {
+          "claim": "Homeless Person Assistance accounted for 1,137 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69544701",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544701",
+              "snippet": "Non-Chronic",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69544742",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544742",
+              "snippet": "Chronic",
+              "date": "2026-06-30"
+            }
+          ]
+        },
+        {
+          "claim": "Noise - Helicopter accounted for 6,188 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69544566",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69544566",
+              "snippet": "Other",
+              "date": "2026-06-30"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69516745",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69516745",
+              "snippet": "Other",
+              "date": "2026-06-28"
+            }
+          ]
+        },
+        {
+          "claim": "Noise - Residential accounted for 970 records in the past 12 months.",
+          "confidence": "Moderate",
+          "timeframe": "Past 12 months",
+          "evidence_refs": [
+            {
+              "dataset": "311",
+              "row_id": "69534904",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69534904",
+              "snippet": "Loud Talking",
+              "date": "2026-06-29"
+            },
+            {
+              "dataset": "311",
+              "row_id": "69517638",
+              "url": "https://data.cityofnewyork.us/d/erm2-nwe9/69517638",
+              "snippet": "Loud Talking",
+              "date": "2026-06-28"
+            }
+          ]
+        }
+      ],
+      "caveats": [
+        "All cited evidence rows are from the 311 dataset, so cross-dataset confirmation is not available for these findings.",
+        "The evidence rows are candidate examples and do not represent the full record set.",
+        "Snapshot numbers are computed from all 23766 records for this block; the evidence rows cited by findings are a sample used for citation, not the source of the counts."
+      ],
+      "pre": {
+        "findings": 5,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "post": {
+        "findings": 5,
+        "verdicts": [
+          "supported",
+          "supported",
+          "supported",
+          "supported",
+          "supported"
+        ]
+      },
+      "verifier_drop_rate": {
+        "dropped": 0,
+        "evaluated": 5,
+        "rate": 0.0
+      },
+      "citation_validity": {
+        "valid": 5,
+        "total": 5,
+        "rate": 1.0
+      },
+      "fabricated_citations": [],
+      "coverage": {
+        "actual": 5,
+        "required": 0,
+        "passed": true
+      },
+      "hedge": false,
+      "negative_cases": [],
+      "dataset_violations": [],
+      "expected_findings_missing": []
+    }
+  ]
+}
