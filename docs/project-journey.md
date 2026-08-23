@@ -162,13 +162,13 @@ use. The uncertain cases are where the product’s behavior matters most.
 
 Because the eval can be internally consistent and still be built on an
 incomplete snapshot. We re-ingested all eight blocks into fresh snapshots,
-ran the full eval again, and had a reviewer check the sampled citations.
+ran the full eval again, and I checked the sampled citations.
 
 ## Some questions remain
 
 - All eight real snapshots are now refreshed after the pagination fix. The
   full eval passed with 100% citation validity and 100% post-verifier claim
-  support. A reviewer approved the sampled citations in all eight blocks.
+  support. I approved the sampled citations in all eight blocks.
 - Some golden-set notes describe ZIP-wide counts while the brief uses ZIP plus
   community district counts. Those scopes need to be labeled clearly.
 - The Navy Yard note says there were no DOB records, while the current local

@@ -5,9 +5,8 @@ City Watch turns NYC public data into a cited block brief. Each brief covers
 district. The system calculates the numbers, finds source rows, and checks the
 evidence before it writes the brief.
 
-This is a proof of concept. The refreshed real-data evaluation covered 8 NYC
-blocks and about 395,000 records. A reviewer approved the sampled citations
-for all 8 blocks.
+The refreshed real-data evaluation covered 8 NYC blocks and about 395,000
+records. I reviewed the sampled citations for all 8 blocks.
 
 | Metric | Result |
 |---|---|
